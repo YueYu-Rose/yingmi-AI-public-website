@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>盈米MCP · 产品介绍</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --blue:#1b88ee; --blue-dark:#147aca;
+      --line:#eceff3;
+      --ink:#1a1a2e; --muted:#7c8794;
+      --card:#fff;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:'Inter','PingFang SC','Microsoft YaHei',sans-serif;
+      color:var(--ink);
+      background:#f7f9fc;
+      line-height:1.5; -webkit-font-smoothing:antialiased; min-height:100vh;
+    }
+    a{text-decoration:none;color:inherit}
+    .nav-container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+    /* header */
+    .header{background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+    .header .nav-container{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;color:var(--ink);letter-spacing:-.02em}
+    .logo .mark{width:32px;height:32px;border-radius:4px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+    .header nav{display:flex;align-items:center;gap:32px;font-size:15px;color:var(--muted)}
+    .header nav a{transition:color .2s;padding-bottom:2px}
+    .header nav a:hover{color:var(--blue)}
+    .header nav a.active{color:var(--blue);font-weight:600;border-bottom:2px solid var(--blue)}
+    .nav-button{background:var(--blue);color:#fff!important;padding:8px 18px;border-radius:4px;font-size:14px;font-weight:500;transition:.2s}
+    .nav-button:hover{background:var(--blue-dark)}
+
+    /* breadcrumb */
+    .breadcrumb{padding:14px 0;font-size:12px;color:var(--muted)}
+    .breadcrumb .nav-container{display:flex;align-items:center}
+    .breadcrumb a{color:var(--muted)}
+    .breadcrumb span{color:var(--ink)}
+
+    /* page layout */
+    .page{display:flex;gap:32px;max-width:1200px;margin:0 auto;padding:0 24px 64px}
+    .sidebar{width:200px;flex-shrink:0}
+    .sidebar-inner{position:sticky;top:84px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+    .sidebar a{display:block;padding:10px 12px;border-radius:4px;font-size:14px;color:var(--muted);margin-bottom:4px;transition:.15s}
+    .sidebar a:hover{background:rgba(0,0,0,.04);color:var(--ink)}
+    .sidebar a.active{background:rgba(27,136,238,.10);color:var(--blue);font-weight:600}
+    .main{flex:1;min-width:0}
+
+    /* hero */
+    .hero{padding:32px 0 40px}
+    .hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;letter-spacing:-.01em;color:var(--ink);font-weight:700}
+    .hero-sub{font-size:15px;color:var(--muted);max-width:640px}
+    .hero-row{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:32px;flex-wrap:wrap}
+    .btn-primary{background:var(--blue);color:#fff;padding:8px 18px;border-radius:4px;font-size:14px;font-weight:500;transition:.2s;white-space:nowrap}
+    .btn-primary:hover{background:var(--blue-dark)}
+    .hero-stats{display:flex;gap:40px}
+    .hero-stats .num{font-size:26px;font-weight:700;color:var(--blue);line-height:1.2}
+    .hero-stats .num sup{font-size:14px;font-weight:600}
+    .hero-stats .lbl{font-size:13px;color:var(--muted);margin-top:4px}
+
+    /* section head (无标签) */
+    .section-head{margin:0 0 20px}
+    .section-head h2{font-size:22px;margin:0 0 6px;color:var(--ink);font-weight:600;letter-spacing:-.01em}
+    .section-head p{font-size:14px;color:var(--muted)}
+
+    /* intro */
+    .intro-section{padding:8px 0 40px}
+    .intro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .intro-card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+    .intro-card h3{font-size:16px;font-weight:600;margin-bottom:8px;color:var(--ink)}
+    .intro-card p{font-size:13px;line-height:1.7;color:var(--muted)}
+
+    /* capabilities */
+    .capabilities-section{padding:16px 0 48px}
+    .cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .cap-card{display:flex;align-items:flex-start;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;transition:.2s;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+    .cap-card:hover{border-color:rgba(27,136,238,.4);box-shadow:0 4px 16px rgba(27,136,238,.10);transform:translateY(-1px)}
+    .cap-icon{width:36px;height:36px;border-radius:8px;background:rgba(27,136,238,.10);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .cap-icon svg{width:18px;height:18px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .cap-body{flex:1;min-width:0}
+    .cap-body h3{font-size:14px;font-weight:600;margin-bottom:4px;line-height:1.35;color:var(--ink)}
+    .cap-body p{font-size:12.5px;line-height:1.6;color:var(--muted)}
+
+    /* footer */
+    .footer{background:#fff;border-top:1px solid var(--line);padding:28px 0}
+    .footer .content{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+    .footer-brand{font-weight:600;font-size:16px;display:flex;align-items:center;gap:8px;color:var(--ink)}
+    .footer-brand .mark{width:22px;height:22px;border-radius:4px;background:var(--blue)}
+    .footer .contact{font-size:13px;color:var(--muted)}
+    .footer .contact b{color:var(--ink)}
+
+    @media(max-width:860px){
+      .page{flex-direction:column;padding:0 24px 48px}
+      .sidebar{width:100%}
+      .sidebar-inner{position:static;display:flex;gap:8px;overflow-x:auto;padding:8px;border-radius:10px}
+      .sidebar a{white-space:nowrap;margin-bottom:0;font-size:13px;padding:8px 12px}
+      .hero h1{font-size:28px}
+      .hero-row{flex-direction:column;align-items:flex-start}
+      .intro-grid{grid-template-columns:1fr}
+      .cap-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="nav-container">
+      <a href="https://qieman.com/mcp/index" class="logo"><span class="mark">盈</span>盈米AI开放平台</a>
+      <nav>
+        <a href="https://qieman.com/mcp/index">首页</a>
+        <a href="https://qieman.com/mcp/mcp-market" class="active">盈米MCP</a>
+        <a href="https://qieman.com/mcp/skill-market">盈米Skills</a>
+        <a href="https://qieman.com/mcp/index#xiaogu-section">盈米智能体</a>
+        <a href="https://qieman.com/mcp/customer-eg">客户案例</a>
+        <a class="nav-button" href="https://qieman.com/mcp/mcp-market">开通服务</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="breadcrumb">
+    <div class="nav-container"><a href="https://qieman.com/mcp/mcp-market">盈米MCP</a> &gt; <span>产品介绍</span></div>
+  </div>
+
+  <div class="page">
+    <aside class="sidebar">
+      <div class="sidebar-inner">
+        <a class="active" href="#">产品介绍</a>
+        <a href="https://yingmi.feishu.cn/docx/PRPRds5SBo2MITxHJL2cMPminEf" target="_blank" rel="noopener">使用指南 ↗</a>
+        <a href="#">工具清单</a>
+        <a href="../盈米MCP_常见问题/index.html">常见问题</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <h1>为 AI 大模型提供专业金融能力</h1>
+        <p class="hero-sub">面向金融场景的标准化能力接入入口，一键接入盈米全类目数据与服务。</p>
+        <div class="hero-row">
+          <div class="hero-stats">
+            <div><div class="num">8759</div><div class="lbl">服务总人数</div></div>
+            <div><div class="num">9.2M<sup>+</sup></div><div class="lbl">总调用次数</div></div>
+            <div><div class="num">69</div><div class="lbl">API 接口</div></div>
+          </div>
+          <a class="btn-primary" href="https://qieman.com/mcp/mcp-market">立即开通</a>
+        </div>
+      </section>
+
+      <section class="intro-section">
+        <div class="section-head">
+          <h2>认识盈米 MCP</h2>
+        </div>
+        <div class="intro-grid">
+          <article class="intro-card">
+            <h3>它是什么</h3>
+            <p>连接 AI 模型与金融能力的标准化协议，免管道直连盈米全类目能力。</p>
+          </article>
+          <article class="intro-card">
+            <h3>谁该用</h3>
+            <p>技术团队集成、产品经理编排、投研团队取数，免重复造轮子。</p>
+          </article>
+          <article class="intro-card">
+            <h3>为什么选它</h3>
+            <p>协议统一、数据实时、合规可控，一次接入持续迭代。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="capabilities-section">
+        <div class="section-head">
+          <h2>五大核心能力</h2>
+        </div>
+        <div class="cap-grid">
+          <article class="cap-card">
+            <div class="cap-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg></div>
+            <div class="cap-body">
+              <h3>金融数据</h3>
+              <p>整合盈米财富管理数据，为模型提供准确及时的金融数据基础。</p>
+            </div>
+          </article>
+          <article class="cap-card">
+            <div class="cap-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h6"/></svg></div>
+            <div class="cap-body">
+              <h3>投顾内容</h3>
+              <p>聚合研究院分析与且慢投教，让模型具备专业内容输出力。</p>
+            </div>
+          </article>
+          <article class="cap-card">
+            <div class="cap-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M7 21V14M12 21V8M17 21v-5"/></svg></div>
+            <div class="cap-body">
+              <h3>投研能力</h3>
+              <p>提供资产研究、产品对比与测算，支撑专业级投研任务。</p>
+            </div>
+          </article>
+          <article class="cap-card">
+            <div class="cap-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+            <div class="cap-body">
+              <h3>投顾能力</h3>
+              <p>配备资产配置引擎与持仓诊断模型，构建个性化投顾。</p>
+            </div>
+          </article>
+          <article class="cap-card">
+            <div class="cap-icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2-2 2.6-2.6z"/></svg></div>
+            <div class="cap-body">
+              <h3>通用能力</h3>
+              <p>提供可视化、文档生成、交易日查询等基础工具支持。</p>
+            </div>
+          </article>
+          <article class="cap-card">
+            <div class="cap-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+            <div class="cap-body">
+              <h3>一配即用</h3>
+              <p>标准化接入，一次配置持续获取最新能力，自动随迭代升级。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="content">
+      <div class="footer-brand"><span class="mark"></span>盈米AI开放平台</div>
+      <div class="contact">商务合作邮箱：<b>oap@yingmi.cn</b></div>
+    </div>
+  </footer>
+</body>
+</html>

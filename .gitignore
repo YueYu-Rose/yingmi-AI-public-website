@@ -1,0 +1,11 @@
+# 中间产物 / 草稿
+*pilot*.html
+*橙色版*.html
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+~$*
+
+# 本地环境
+.env

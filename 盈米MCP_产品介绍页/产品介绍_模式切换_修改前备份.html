@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>产品介绍 · 模式切换</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; font-family: Inter, system-ui, -apple-system, sans-serif; }
+    .mode-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: none; display: none; }
+    .mode-frame.active { display: block; }
+    .mode-switch { position: fixed; right: 24px; bottom: 24px; z-index: 1000; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+    .mode-tabs { display: flex; gap: 8px; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); padding: 6px; border-radius: 30px; box-shadow: 0 4px 20px rgba(0,0,0,.08); border: 1px solid rgba(0,0,0,.06); }
+    .mode-tab { border: none; background: transparent; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 500; color: #606a76; cursor: pointer; transition: all .2s ease; }
+    .mode-tab:hover { color: #1b88ee; }
+    .mode-tab.active { background: #1b88ee; color: #fff; }
+    .mode-btn { width: 52px; height: 52px; border-radius: 50%; border: none; background: #1b88ee; color: #fff; font-size: 22px; cursor: pointer; box-shadow: 0 6px 20px rgba(27,136,238,.35); display: flex; align-items: center; justify-content: center; transition: transform .2s ease, box-shadow .2s ease; }
+    .mode-btn:hover { transform: scale(1.08); box-shadow: 0 8px 26px rgba(27,136,238,.45); }
+  </style>
+</head>
+<body>
+  <iframe id="flat" class="mode-frame active" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;盈米MCP · 产品介绍&lt;/title&gt;
+  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+  &lt;style&gt;
+    :root{
+      --blue:#1b88ee; --blue-dark:#147aca;
+      --line:#eceff3;
+      --ink:#1a1a2e; --muted:#7c8794;
+      --card:#fff;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:'Inter','PingFang SC','Microsoft YaHei',sans-serif;
+      color:var(--ink);
+      background:#f7f9fc;
+      line-height:1.5; -webkit-font-smoothing:antialiased; min-height:100vh;
+    }
+    a{text-decoration:none;color:inherit}
+    .nav-container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+    /* header */
+    .header{background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+    .header .nav-container{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;color:var(--ink);letter-spacing:-.02em}
+    .logo .mark{width:32px;height:32px;border-radius:4px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+    .header nav{display:flex;align-items:center;gap:32px;font-size:15px;color:var(--muted)}
+    .header nav a{transition:color .2s;padding-bottom:2px}
+    .header nav a:hover{color:var(--blue)}
+    .header nav a.active{color:var(--blue);font-weight:600;border-bottom:2px solid var(--blue)}
+    .nav-button{background:var(--blue);color:#fff!important;padding:8px 18px;border-radius:4px;font-size:14px;font-weight:500;transition:.2s}
+    .nav-button:hover{background:var(--blue-dark)}
+
+    /* breadcrumb */
+    .breadcrumb{padding:14px 0;font-size:12px;color:var(--muted)}
+    .breadcrumb .nav-container{display:flex;align-items:center}
+    .breadcrumb a{color:var(--muted)}
+    .breadcrumb span{color:var(--ink)}
+
+    /* page layout */
+    .page{display:flex;gap:32px;max-width:1200px;margin:0 auto;padding:0 24px 64px}
+    .sidebar{width:200px;flex-shrink:0}
+    .sidebar-inner{position:sticky;top:84px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+    .sidebar a{display:block;padding:10px 12px;border-radius:4px;font-size:14px;color:var(--muted);margin-bottom:4px;transition:.15s}
+    .sidebar a:hover{background:rgba(0,0,0,.04);color:var(--ink)}
+    .sidebar a.active{background:rgba(27,136,238,.10);color:var(--blue);font-weight:600}
+    .main{flex:1;min-width:0}
+
+    /* hero */
+    .hero{padding:32px 0 40px}
+    .hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;letter-spacing:-.01em;color:var(--ink);font-weight:700}
+    .hero-sub{font-size:15px;color:var(--muted);max-width:640px}
+    .hero-row{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:32px;flex-wrap:wrap}
+    .btn-primary{background:var(--blue);color:#fff;padding:8px 18px;border-radius:4px;font-size:14px;font-weight:500;transition:.2s;white-space:nowrap}
+    .btn-primary:hover{background:var(--blue-dark)}
+    .hero-stats{display:flex;gap:40px}
+    .hero-stats .num{font-size:26px;font-weight:700;color:var(--blue);line-height:1.2}
+    .hero-stats .num sup{font-size:14px;font-weight:600}
+    .hero-stats .lbl{font-size:13px;color:var(--muted);margin-top:4px}
+
+    /* section head (无标签) */
+    .section-head{margin:0 0 20px}
+    .section-head h2{font-size:22px;margin:0 0 6px;color:var(--ink);font-weight:600;letter-spacing:-.01em}
+    .section-head p{font-size:14px;color:var(--muted)}
+
+    /* intro */
+    .intro-section{padding:8px 0 40px}
+    .intro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .intro-card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+    .intro-card h3{font-size:16px;font-weight:600;margin-bottom:8px;color:var(--ink)}
+    .intro-card p{font-size:13px;line-height:1.7;color:var(--muted)}
+
+    /* capabilities */
+    .capabilities-section{padding:16px 0 48px}
+    .cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .cap-card{display:flex;align-items:flex-start;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;transition:.2s;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+    .cap-card:hover{border-color:rgba(27,136,238,.4);box-shadow:0 4px 16px rgba(27,136,238,.10);transform:translateY(-1px)}
+    .cap-icon{width:36px;height:36px;border-radius:8px;background:rgba(27,136,238,.10);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .cap-icon svg{width:18px;height:18px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .cap-body{flex:1;min-width:0}
+    .cap-body h3{font-size:14px;font-weight:600;margin-bottom:4px;line-height:1.35;color:var(--ink)}
+    .cap-body p{font-size:12.5px;line-height:1.6;color:var(--muted)}
+
+    /* footer */
+    .footer{background:#fff;border-top:1px solid var(--line);padding:28px 0}
+    .footer .content{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+    .footer-brand{font-weight:600;font-size:16px;display:flex;align-items:center;gap:8px;color:var(--ink)}
+    .footer-brand .mark{width:22px;height:22px;border-radius:4px;background:var(--blue)}
+    .footer .contact{font-size:13px;color:var(--muted)}
+    .footer .contact b{color:var(--ink)}
+
+    @media(max-width:860px){
+      .page{flex-direction:column;padding:0 24px 48px}
+      .sidebar{width:100%}
+      .sidebar-inner{position:static;display:flex;gap:8px;overflow-x:auto;padding:8px;border-radius:10px}
+      .sidebar a{white-space:nowrap;margin-bottom:0;font-size:13px;padding:8px 12px}
+      .hero h1{font-size:28px}
+      .hero-row{flex-direction:column;align-items:flex-start}
+      .intro-grid{grid-template-columns:1fr}
+      .cap-grid{grid-template-columns:1fr}
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class=&quot;header&quot;&gt;
+    &lt;div class=&quot;nav-container&quot;&gt;
+      &lt;a href=&quot;https://qieman.com/mcp/index&quot; class=&quot;logo&quot;&gt;&lt;span class=&quot;mark&quot;&gt;盈&lt;/span&gt;盈米AI开放平台&lt;/a&gt;
+      &lt;nav&gt;
+        &lt;a href=&quot;https://qieman.com/mcp/index&quot;&gt;首页&lt;/a&gt;
+        &lt;a href=&quot;https://qieman.com/mcp/mcp-market&quot; class=&quot;active&quot;&gt;盈米MCP&lt;/a&gt;
+        &lt;a href=&quot;https://qieman.com/mcp/skill-market&quot;&gt;盈米Skills&lt;/a&gt;
+        &lt;a href=&quot;https://qieman.com/mcp/index#xiaogu-section&quot;&gt;盈米智能体&lt;/a&gt;
+        &lt;a href=&quot;https://qieman.com/mcp/customer-eg&quot;&gt;客户案例&lt;/a&gt;
+        &lt;a class=&quot;nav-button&quot; href=&quot;https://qieman.com/mcp/mcp-market&quot;&gt;开通服务&lt;/a&gt;
+      &lt;/nav&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;div class=&quot;breadcrumb&quot;&gt;
+    &lt;div class=&quot;nav-container&quot;&gt;&lt;a href=&quot;https://qieman.com/mcp/mcp-market&quot;&gt;盈米MCP&lt;/a&gt; &amp;gt; &lt;span&gt;产品介绍&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;page&quot;&gt;
+    &lt;aside class=&quot;sidebar&quot;&gt;
+      &lt;div class=&quot;sidebar-inner&quot;&gt;
+        &lt;a class=&quot;active&quot; href=&quot;#&quot;&gt;产品介绍&lt;/a&gt;
+        &lt;a href=&quot;https://yingmi.feishu.cn/docx/PRPRds5SBo2MITxHJL2cMPminEf&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;使用指南 ↗&lt;/a&gt;
+        &lt;a href=&quot;#&quot;&gt;工具清单&lt;/a&gt;
+        &lt;a href=&quot;../盈米MCP_常见问题/index.html&quot;&gt;常见问题&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/aside&gt;
+
+    &lt;main class=&quot;main&quot;&gt;
+      &lt;section class=&quot;hero&quot;&gt;
+        &lt;h1&gt;为 AI 大模型提供专业金融能力&lt;/h1&gt;
+        &lt;p class=&quot;hero-sub&quot;&gt;面向金融场景的标准化能力接入入口，一键接入盈米全类目数据与服务。&lt;/p&gt;
+        &lt;div class=&quot;hero-row&quot;&gt;
+          &lt;div class=&quot;hero-stats&quot;&gt;
+            &lt;div&gt;&lt;div class=&quot;num&quot;&gt;8759&lt;/div&gt;&lt;div class=&quot;lbl&quot;&gt;服务总人数&lt;/div&gt;&lt;/div&gt;
+            &lt;div&gt;&lt;div class=&quot;num&quot;&gt;9.2M&lt;sup&gt;+&lt;/sup&gt;&lt;/div&gt;&lt;div class=&quot;lbl&quot;&gt;总调用次数&lt;/div&gt;&lt;/div&gt;
+            &lt;div&gt;&lt;div class=&quot;num&quot;&gt;69&lt;/div&gt;&lt;div class=&quot;lbl&quot;&gt;API 接口&lt;/div&gt;&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;a class=&quot;btn-primary&quot; href=&quot;https://qieman.com/mcp/mcp-market&quot;&gt;立即开通&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+
+      &lt;section class=&quot;intro-section&quot;&gt;
+        &lt;div class=&quot;section-head&quot;&gt;
+          &lt;h2&gt;认识盈米 MCP&lt;/h2&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;intro-grid&quot;&gt;
+          &lt;article class=&quot;intro-card&quot;&gt;
+            &lt;h3&gt;它是什么&lt;/h3&gt;
+            &lt;p&gt;连接 AI 模型与金融能力的标准化协议，免管道直连盈米全类目能力。&lt;/p&gt;
+          &lt;/article&gt;
+          &lt;article class=&quot;intro-card&quot;&gt;
+            &lt;h3&gt;谁该用&lt;/h3&gt;
+            &lt;p&gt;技术团队集成、产品经理编排、投研团队取数，免重复造轮子。&lt;/p&gt;
+          &lt;/article&gt;
+          &lt;article class=&quot;intro-card&quot;&gt;
+            &lt;h3&gt;为什么选它&lt;/h3&gt;
+            &lt;p&gt;协议统一、数据实时、合规可控，一次接入持续迭代。&lt;/p&gt;
+          &lt;/article&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+
+      &lt;section class=&quot;capabilities-section&quot;&gt;
+        &lt;div class=&quot;section-head&quot;&gt;
+          &lt;h2&gt;五大核心能力&lt;/h2&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;cap-grid&quot;&gt;
+          &lt;article class=&quot;cap-card&quot;&gt;
+            &lt;div class=&quot;cap-icon&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;ellipse cx=&quot;12&quot; cy=&quot;5&quot; rx=&quot;8&quot; ry=&quot;3&quot;/&gt;&lt;path d=&quot;M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5&quot;/&gt;&lt;path d=&quot;M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;
+            &lt;div class=&quot;cap-body&quot;&gt;
+              &lt;h3&gt;金融数据&lt;/h3&gt;
+              &lt;p&gt;整合盈米财富管理数据，为模型提供准确及时的金融数据基础。&lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/article&gt;
+          &lt;article class=&quot;cap-card&quot;&gt;
+            &lt;div class=&quot;cap-icon&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z&quot;/&gt;&lt;path d=&quot;M14 2v6h6&quot;/&gt;&lt;path d=&quot;M8 13h8M8 17h6&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;
+            &lt;div class=&quot;cap-body&quot;&gt;
+              &lt;h3&gt;投顾内容&lt;/h3&gt;
+              &lt;p&gt;聚合研究院分析与且慢投教，让模型具备专业内容输出力。&lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/article&gt;
+          &lt;article class=&quot;cap-card&quot;&gt;
+            &lt;div class=&quot;cap-icon&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M3 21h18&quot;/&gt;&lt;path d=&quot;M7 21V14M12 21V8M17 21v-5&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;
+            &lt;div class=&quot;cap-body&quot;&gt;
+              &lt;h3&gt;投研能力&lt;/h3&gt;
+              &lt;p&gt;提供资产研究、产品对比与测算，支撑专业级投研任务。&lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/article&gt;
+          &lt;article class=&quot;cap-card&quot;&gt;
+            &lt;div class=&quot;cap-icon&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;3&quot;/&gt;&lt;path d=&quot;M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;
+            &lt;div class=&quot;cap-body&quot;&gt;
+              &lt;h3&gt;投顾能力&lt;/h3&gt;
+              &lt;p&gt;配备资产配置引擎与持仓诊断模型，构建个性化投顾。&lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/article&gt;
+          &lt;article class=&quot;cap-card&quot;&gt;
+            &lt;div class=&quot;cap-icon&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2-2 2.6-2.6z&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;
+            &lt;div class=&quot;cap-body&quot;&gt;
+              &lt;h3&gt;通用能力&lt;/h3&gt;
+              &lt;p&gt;提供可视化、文档生成、交易日查询等基础工具支持。&lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/article&gt;
+          &lt;article class=&quot;cap-card&quot;&gt;
+            &lt;div class=&quot;cap-icon&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M13 2L3 14h9l-1 8 10-12h-9l1-8z&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;
+            &lt;div class=&quot;cap-body&quot;&gt;
+              &lt;h3&gt;一配即用&lt;/h3&gt;
+              &lt;p&gt;标准化接入，一次配置持续获取最新能力，自动随迭代升级。&lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/article&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;
+
+  &lt;footer class=&quot;footer&quot;&gt;
+    &lt;div class=&quot;content&quot;&gt;
+      &lt;div class=&quot;footer-brand&quot;&gt;&lt;span class=&quot;mark&quot;&gt;&lt;/span&gt;盈米AI开放平台&lt;/div&gt;
+      &lt;div class=&quot;contact&quot;&gt;商务合作邮箱：&lt;b&gt;oap@yingmi.cn&lt;/b&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+  <iframe id="folder" class="mode-frame" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;盈米MCP · 产品介绍&lt;/title&gt;
+  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+  &lt;style&gt;
+    :root{
+      --blue:#1b88ee; --blue-dark:#147aca;
+      --line:#eceff3;
+      --ink:#1a1a2e; --muted:#7c8794;
+      --card:#fff;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:'Inter','PingFang SC','Microsoft YaHei',sans-serif;
+      color:var(--ink);
+      background:#f7f9fc;
+      line-height:1.5; -webkit-font-smoothing:antialiased; min-height:100vh;
+    }
+    a{text-decoration:none;color:inherit}
+    .nav-container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+    /* header */
+    .header{background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+    .header .nav-container{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;color:var(--ink);letter-spacing:-.02em}
+    .logo .mark{width:32px;height:32px;border-radius:4px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+    .header nav{display:flex;align-items:center;gap:32px;font-size:15px;color:var(--muted)}
+    .header nav a{transition:color .2s;padding-bottom:2px}
+    .header nav a:hover{color:var(--blue)}
+    .header nav a.active{color:var(--blue);font-weight:600;border-bottom:2px solid var(--blue)}
+    .nav-button{background:var(--blue);color:#fff!important;padding:8px 18px;border-radius:4px;font-size:14px;font-weight:500;transition:.2s}
+    .nav-button:hover{background:var(--blue-dark)}
+
+    /* breadcrumb */
+    .breadcrumb{padding:14px 0;font-size:12px;color:var(--muted)}
+    .breadcrumb .nav-container{display:flex;align-items:center}
+    .breadcrumb a{color:var(--muted)}
+    .breadcrumb span{color:var(--ink)}
+
+    /* page layout */
+    .page{display:flex;gap:32px;max-width:1200px;margin:0 auto;padding:0 24px 64px}
+    .sidebar{width:200px;flex-shrink:0}
+    .sidebar-inner{position:sticky;top:84px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+    .sidebar a{display:block;padding:10px 12px;border-radius:4px;font-size:14px;color:var(--muted);margin-bottom:4px;transition:.15s}
+    .sidebar a:hover{background:rgba(0,0,0,.04);color:var(--ink)}
+    .sidebar a.active{background:rgba(27,136,238,.10);color:var(--blue);font-weight:600}
+    .main{flex:1;min-width:0}
+
+    /* hero */
+    .hero{padding:32px 0 40px}
+    .hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;letter-spacing:-.01em;color:var(--ink);font-weight:700}
+    .hero-sub{font-size:15px;color:var(--muted);max-width:640px}
+    .hero-row{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:32px;flex-wrap:wrap}
+    .btn-primary{background:var(--blue);color:#fff;padding:8px 18px;border-radius:4px;font-size:14px;font-weight:500;transition:.2s;white-space:nowrap}
+    .btn-primary:hover{background:var(--blue-dark)}
+    .hero-stats{display:flex;gap:40px}
+    .hero-stats .num{font-size:26px;font-weight:700;color:var(--blue);line-height:1.2}
+    .hero-stats .num sup{font-size:14px;font-weight:600}
+    .hero-stats .lbl{font-size:13px;color:var(--muted);margin-top:4px}
+
+    /* section head (无标签) */
+    .section-head{margin:0 0 20px}
+    .section-head h2{font-size:22px;margin:0 0 6px;color:var(--ink);font-weight:600;letter-spacing:-.01em}
+    .section-head p{font-size:14px;color:var(--muted)}
+
+    /* intro */
+    .intro-section{padding:8px 0 40px}
+    .intro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .intro-card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+    .intro-card h3{font-size:16px;font-weight:600;margin-bottom:8px;color:var(--ink)}
+    .intro-card p{font-size:13px;line-height:1.7;color:var(--muted)}
+
+    /* capabilities */
+    .capabilities-section{padding:16px 0 48px}
+    .cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .cap-card{display:flex;align-items:flex-start;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;transition:.2s;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+    .cap-card:hover{border-color:rgba(27,136,238,.4);box-shadow:0 4px 16px rgba(27,136,238,.10);transform:translateY(-1px)}
+    .cap-icon{width:36px;height:36px;border-radius:8px;background:rgba(27,136,238,.10);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .cap-icon svg{width:18px;height:18px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .cap-body{flex:1;min-width:0}
+    .cap-body h3{font-size:14px;font-weight:600;margin-bottom:4px;line-height:1.35;color:var(--ink)}
+    .cap-body p{font-size:12.5px;line-height:1.6;color:var(--muted)}
+
+    /* footer */
+    .footer{background:#fff;border-top:1px solid var(--line);padding:28px 0}
+    .footer .content{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+    .footer-brand{font-weight:600;font-size:16px;display:flex;align-items:center;gap:8px;color:var(--ink)}
+    .footer-brand .mark{width:22px;height:22px;border-radius:4px;background:var(--blue)}
+    .footer .contact{font-size:13px;color:var(--muted)}
+    .footer .contact b{color:var(--ink)}
+
+    @media(max-width:860px){
+      .page{flex-direction:column;padding:0 24px 48px}
+      .sidebar{width:100%}
+      .sidebar-inner{position:static;display:flex;gap:8px;overflow-x:auto;padding:8px;border-radius:10px}
+      .sidebar a{white-space:nowrap;margin-bottom:0;font-size:13px;padding:8px 12px}
+      .hero h1{font-size:28px}
+      .hero-row{flex-direction:column;align-items:flex-start}
+      .intro-grid{grid-template-columns:1fr}
+      .cap-grid{grid-template-columns:1fr}
+    }
+  &lt;/style&gt;
+
+&lt;style&gt;
+  /* ===== 文件夹模式：双层矩形 + 毛玻璃描述浮层 ===== */
+  .folder-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 40px;
+  }
+  @media (max-width: 900px) {
+    .folder-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  }
+  @media (max-width: 560px) {
+    .folder-grid { grid-template-columns: 1fr; }
+  }
+
+  .folder-card {
+    position: relative;
+    display: block;
+    aspect-ratio: 1 / 1;
+    border-radius: 35px;
+    text-decoration: none;
+    overflow: hidden;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+                box-shadow 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transform-style: preserve-3d;
+  }
+  .folder-card:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.18);
+  }
+
+  /* 后层：纯色背景 */
+  .folder-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 35px;
+    background: var(--cat-color);
+  }
+
+  /* 前层：80% 透明度同色 */
+  .folder-front {
+    position: absolute;
+    inset: 0;
+    border-radius: 35px;
+    background: var(--cat-color-80);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 标题：白色，加阴影保证在浅色背景上可读 */
+  .folder-title {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.25);
+    z-index: 3;
+  }
+
+  /* 白色文件纸 */
+  .folder-paper {
+    position: absolute;
+    top: 14%;
+    right: 8%;
+    width: 54%;
+    aspect-ratio: 0.78;
+    background: #fff;
+    border-radius: 18px;
+    transform: rotate(-14deg);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.10);
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 28px 0 0 0;
+  }
+  .paper-line {
+    height: 10px;
+    width: 66%;
+    margin-left: 18%;
+    background: #e1e4e8;
+    border-radius: 5px;
+  }
+  .paper-line.short { width: 44%; }
+
+  /* 底部毛玻璃描述浮层 */
+  .folder-desc {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 46px;
+    padding: 18px 20px;
+    border-radius: 20px;
+    color: #fff;
+    font-size: 15px;
+    line-height: 1.65;
+    background: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(42px);
+    -webkit-backdrop-filter: blur(42px);
+    box-shadow: inset 8px 8px 14px rgba(255, 255, 255, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    z-index: 4;
+  }
+
+  /* 底部两条装饰线 */
+  .folder-lines {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 3;
+  }
+  .folder-line {
+    height: 2px;
+    background: rgba(255, 255, 255, 0.55);
+    border-radius: 1px;
+  }
+&lt;/style&gt;
+
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class=&quot;header&quot;&gt;
+    &lt;div class=&quot;nav-container&quot;&gt;
+      &lt;a href=&quot;https://qieman.com/mcp/index&quot; class=&quot;logo&quot;&gt;&lt;span class=&quot;mark&quot;&gt;盈&lt;/span&gt;盈米AI开放平台&lt;/a&gt;
+      &lt;nav&gt;
+        &lt;a href=&quot;https://qieman.com/mcp/index&quot;&gt;首页&lt;/a&gt;
+        &lt;a href=&quot;https://qieman.com/mcp/mcp-market&quot; class=&quot;active&quot;&gt;盈米MCP&lt;/a&gt;
+        &lt;a href=&quot;https://qieman.com/mcp/skill-market&quot;&gt;盈米Skills&lt;/a&gt;
+        &lt;a href=&quot;https://qieman.com/mcp/index#xiaogu-section&quot;&gt;盈米智能体&lt;/a&gt;
+        &lt;a href=&quot;https://qieman.com/mcp/customer-eg&quot;&gt;客户案例&lt;/a&gt;
+        &lt;a class=&quot;nav-button&quot; href=&quot;https://qieman.com/mcp/mcp-market&quot;&gt;开通服务&lt;/a&gt;
+      &lt;/nav&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;div class=&quot;breadcrumb&quot;&gt;
+    &lt;div class=&quot;nav-container&quot;&gt;&lt;a href=&quot;https://qieman.com/mcp/mcp-market&quot;&gt;盈米MCP&lt;/a&gt; &amp;gt; &lt;span&gt;产品介绍&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;page&quot;&gt;
+    &lt;aside class=&quot;sidebar&quot;&gt;
+      &lt;div class=&quot;sidebar-inner&quot;&gt;
+        &lt;a class=&quot;active&quot; href=&quot;#&quot;&gt;产品介绍&lt;/a&gt;
+        &lt;a href=&quot;https://yingmi.feishu.cn/docx/PRPRds5SBo2MITxHJL2cMPminEf&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;使用指南 ↗&lt;/a&gt;
+        &lt;a href=&quot;#&quot;&gt;工具清单&lt;/a&gt;
+        &lt;a href=&quot;../盈米MCP_常见问题/index.html&quot;&gt;常见问题&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/aside&gt;
+
+    &lt;main class=&quot;main&quot;&gt;
+      &lt;section class=&quot;hero&quot;&gt;
+        &lt;h1&gt;为 AI 大模型提供专业金融能力&lt;/h1&gt;
+        &lt;p class=&quot;hero-sub&quot;&gt;面向金融场景的标准化能力接入入口，一键接入盈米全类目数据与服务。&lt;/p&gt;
+        &lt;div class=&quot;hero-row&quot;&gt;
+          &lt;div class=&quot;hero-stats&quot;&gt;
+            &lt;div&gt;&lt;div class=&quot;num&quot;&gt;8759&lt;/div&gt;&lt;div class=&quot;lbl&quot;&gt;服务总人数&lt;/div&gt;&lt;/div&gt;
+            &lt;div&gt;&lt;div class=&quot;num&quot;&gt;9.2M&lt;sup&gt;+&lt;/sup&gt;&lt;/div&gt;&lt;div class=&quot;lbl&quot;&gt;总调用次数&lt;/div&gt;&lt;/div&gt;
+            &lt;div&gt;&lt;div class=&quot;num&quot;&gt;69&lt;/div&gt;&lt;div class=&quot;lbl&quot;&gt;API 接口&lt;/div&gt;&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;a class=&quot;btn-primary&quot; href=&quot;https://qieman.com/mcp/mcp-market&quot;&gt;立即开通&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+
+      &lt;section class=&quot;intro-section&quot;&gt;
+        &lt;div class=&quot;section-head&quot;&gt;
+          &lt;h2&gt;认识盈米 MCP&lt;/h2&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;intro-grid&quot;&gt;
+          &lt;article class=&quot;intro-card&quot;&gt;
+            &lt;h3&gt;它是什么&lt;/h3&gt;
+            &lt;p&gt;连接 AI 模型与金融能力的标准化协议，免管道直连盈米全类目能力。&lt;/p&gt;
+          &lt;/article&gt;
+          &lt;article class=&quot;intro-card&quot;&gt;
+            &lt;h3&gt;谁该用&lt;/h3&gt;
+            &lt;p&gt;技术团队集成、产品经理编排、投研团队取数，免重复造轮子。&lt;/p&gt;
+          &lt;/article&gt;
+          &lt;article class=&quot;intro-card&quot;&gt;
+            &lt;h3&gt;为什么选它&lt;/h3&gt;
+            &lt;p&gt;协议统一、数据实时、合规可控，一次接入持续迭代。&lt;/p&gt;
+          &lt;/article&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+
+      &lt;section class=&quot;capabilities-section&quot;&gt;
+        &lt;div class=&quot;section-head&quot;&gt;
+          &lt;h2&gt;五大核心能力&lt;/h2&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;folder-grid&quot;&gt;
+&lt;a class=&quot;folder-card&quot; href=&quot;../盈米MCP_工具清单/index.html#finance&quot; style=&quot;--cat-color:#F3F0EF;--cat-color-80:rgba(243,240,239,0.8);&quot;&gt;
+        &lt;div class=&quot;folder-back&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;folder-front&quot;&gt;
+          &lt;div class=&quot;folder-title&quot;&gt;金融数据&lt;/div&gt;
+          &lt;div class=&quot;folder-paper&quot;&gt;
+            &lt;div class=&quot;paper-line&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;paper-line&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;paper-line short&quot;&gt;&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;folder-desc&quot;&gt;整合盈米财富管理数据，为模型提供准确及时的金融数据基础。&lt;/div&gt;
+          &lt;div class=&quot;folder-lines&quot;&gt;&lt;div class=&quot;folder-line&quot;&gt;&lt;/div&gt;&lt;div class=&quot;folder-line&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/a&gt;
+&lt;a class=&quot;folder-card&quot; href=&quot;../盈米MCP_工具清单/index.html#research&quot; style=&quot;--cat-color:#1C1B1B;--cat-color-80:rgba(28,27,27,0.8);&quot;&gt;
+        &lt;div class=&quot;folder-back&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;folder-front&quot;&gt;
+          &lt;div class=&quot;folder-title&quot;&gt;投研服务&lt;/div&gt;
+          &lt;div class=&quot;folder-paper&quot;&gt;
+            &lt;div class=&quot;paper-line&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;paper-line&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;paper-line short&quot;&gt;&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;folder-desc&quot;&gt;提供资产研究、产品对比与测算，支撑专业级投研任务。&lt;/div&gt;
+          &lt;div class=&quot;folder-lines&quot;&gt;&lt;div class=&quot;folder-line&quot;&gt;&lt;/div&gt;&lt;div class=&quot;folder-line&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/a&gt;
+&lt;a class=&quot;folder-card&quot; href=&quot;../盈米MCP_工具清单/index.html#advisor&quot; style=&quot;--cat-color:#ACCBDD;--cat-color-80:rgba(172,203,221,0.8);&quot;&gt;
+        &lt;div class=&quot;folder-back&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;folder-front&quot;&gt;
+          &lt;div class=&quot;folder-title&quot;&gt;投顾服务&lt;/div&gt;
+          &lt;div class=&quot;folder-paper&quot;&gt;
+            &lt;div class=&quot;paper-line&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;paper-line&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;paper-line short&quot;&gt;&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;folder-desc&quot;&gt;配备资产配置引擎与持仓诊断模型，构建个性化投顾。&lt;/div&gt;
+          &lt;div class=&quot;folder-lines&quot;&gt;&lt;div class=&quot;folder-line&quot;&gt;&lt;/div&gt;&lt;div class=&quot;folder-line&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/a&gt;
+&lt;a class=&quot;folder-card&quot; href=&quot;../盈米MCP_工具清单/index.html#education&quot; style=&quot;--cat-color:#C8E7FA;--cat-color-80:rgba(200,231,250,0.8);&quot;&gt;
+        &lt;div class=&quot;folder-back&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;folder-front&quot;&gt;
+          &lt;div class=&quot;folder-title&quot;&gt;投顾内容&lt;/div&gt;
+          &lt;div class=&quot;folder-paper&quot;&gt;
+            &lt;div class=&quot;paper-line&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;paper-line&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;paper-line short&quot;&gt;&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;folder-desc&quot;&gt;聚合研究院分析与且慢投教，让模型具备专业内容输出力。&lt;/div&gt;
+          &lt;div class=&quot;folder-lines&quot;&gt;&lt;div class=&quot;folder-line&quot;&gt;&lt;/div&gt;&lt;div class=&quot;folder-line&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/a&gt;
+&lt;a class=&quot;folder-card&quot; href=&quot;../盈米MCP_工具清单/index.html#general&quot; style=&quot;--cat-color:#B04B49;--cat-color-80:rgba(176,75,73,0.8);&quot;&gt;
+        &lt;div class=&quot;folder-back&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;folder-front&quot;&gt;
+          &lt;div class=&quot;folder-title&quot;&gt;通用服务&lt;/div&gt;
+          &lt;div class=&quot;folder-paper&quot;&gt;
+            &lt;div class=&quot;paper-line&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;paper-line&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;paper-line short&quot;&gt;&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;folder-desc&quot;&gt;提供可视化、文档生成、交易日查询等基础工具支持。&lt;/div&gt;
+          &lt;div class=&quot;folder-lines&quot;&gt;&lt;div class=&quot;folder-line&quot;&gt;&lt;/div&gt;&lt;div class=&quot;folder-line&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/a&gt;
+&lt;/div&gt;
+      &lt;/section&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;
+
+  &lt;footer class=&quot;footer&quot;&gt;
+    &lt;div class=&quot;content&quot;&gt;
+      &lt;div class=&quot;footer-brand&quot;&gt;&lt;span class=&quot;mark&quot;&gt;&lt;/span&gt;盈米AI开放平台&lt;/div&gt;
+      &lt;div class=&quot;contact&quot;&gt;商务合作邮箱：&lt;b&gt;oap@yingmi.cn&lt;/b&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+  <iframe id="designer" class="mode-frame" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;设计师Skills · 占位&lt;/title&gt;
+&lt;style&gt;
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{height:100vh;display:flex;align-items:center;justify-content:center;background:#f7f9fc;font-family:Inter,system-ui,sans-serif;color:#606a76}
+  .placeholder-card{text-align:center;padding:48px 56px;background:#fff;border:1px solid #eceff3;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.04)}
+  .placeholder-card h2{font-size:22px;font-weight:600;color:#102449;margin-bottom:12px}
+  .placeholder-card p{font-size:15px;line-height:1.6}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class=&quot;placeholder-card&quot;&gt;
+    &lt;h2&gt;设计师Skills&lt;/h2&gt;
+    &lt;p&gt;此 mode 尚未制作，后续可基于 qieman-ui-design 令牌生成。&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+
+  <div class="mode-switch">
+    <div class="mode-tabs">
+      <button class="mode-tab active" data-mode="flat">扁平风</button>
+      <button class="mode-tab" data-mode="folder">文件夹</button>
+      <button class="mode-tab" data-mode="designer">设计师skills</button>
+    </div>
+    <button class="mode-btn" id="cycleBtn" title="切换 mode">⇄</button>
+  </div>
+
+  <script>
+    const modes = ['flat', 'folder', 'designer'];
+    let idx = 0;
+    const frames = {};
+    const tabs = {};
+    modes.forEach(m => { frames[m] = document.getElementById(m); tabs[m] = document.querySelector('.mode-tab[data-mode="' + m + '"]'); });
+    function setMode(m) {
+      idx = modes.indexOf(m);
+      modes.forEach(x => { frames[x].classList.remove('active'); tabs[x].classList.remove('active'); });
+      frames[m].classList.add('active'); tabs[m].classList.add('active');
+    }
+    document.getElementById('cycleBtn').addEventListener('click', () => {
+      idx = (idx + 1) % modes.length;
+      setMode(modes[idx]);
+    });
+    Object.values(tabs).forEach(tab => tab.addEventListener('click', () => setMode(tab.dataset.mode)));
+  </script>
+</body>
+</html>

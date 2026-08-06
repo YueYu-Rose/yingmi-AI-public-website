@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>盈米MCP · 工具清单</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --blue:#1b88ee; --blue-dark:#147aca;
+      --line:#eceff3;
+      --ink:#1a1a2e; --muted:#7c8794;
+      --folder-bg:#456272;
+      --folder-text:#FFFFFF;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:'Inter','PingFang SC','Microsoft YaHei',sans-serif;
+      color:var(--ink);
+      background:#f7f9fc;
+      line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh;
+    }
+    a{text-decoration:none;color:inherit}
+    .nav-container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+    /* header */
+    .header{background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+    .header .nav-container{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;color:var(--ink);letter-spacing:-.02em}
+    .logo .mark{width:32px;height:32px;border-radius:8px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+    .header nav{display:flex;align-items:center;gap:32px;font-size:14px;color:var(--muted)}
+    .header nav a{position:relative;transition:.2s}
+    .header nav a:hover{color:var(--ink)}
+    .header nav a.active{color:var(--blue);font-weight:600}
+    .header nav a.active::after{content:"";position:absolute;left:0;right:0;bottom:-22px;height:2px;background:var(--blue);border-radius:2px}
+    .header .cta{background:var(--blue);color:#fff;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;transition:.2s}
+    .header .cta:hover{background:var(--blue-dark)}
+
+    /* layout */
+    .page{max-width:1200px;margin:0 auto;padding:32px 24px 80px;display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:start}
+    .sidebar{position:sticky;top:88px}
+    .sidebar-inner{display:flex;flex-direction:column;gap:6px}
+    .sidebar-inner a{font-size:14px;color:var(--muted);padding:8px 12px;border-radius:8px;transition:.2s;display:flex;align-items:center;justify-content:space-between}
+    .sidebar-inner a:hover{color:var(--ink);background:#fff}
+    .sidebar-inner a.active{color:var(--blue);background:#fff;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+    .sidebar-inner a[target="_blank"]::after{content:"↗";font-size:12px;margin-left:4px}
+
+        /* folder page — 多层文件夹前后叠放 */
+    main{min-width:0}
+    .page-title{font-size:26px;font-weight:700;margin-bottom:8px;letter-spacing:-.02em}
+    .page-desc{color:var(--muted);font-size:14px;margin-bottom:20px}
+    .folder-page{position:relative}
+    .folder-stack{position:relative;padding-top:48px;margin-top:30px}
+    .folder{
+      position:absolute;left:0;right:0;top:90px;
+      transition:transform .42s cubic-bezier(.4,0,.2,1);
+      will-change:transform;
+    }
+    .folder-tab{
+      position:absolute;left:0;top:-46px;
+      min-width:92px;height:34px;padding:0 18px;border:none;font-size:14px;cursor:pointer;
+      font-weight:500;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;
+      background:var(--c);color:var(--t);
+      clip-path:polygon(12px 0, calc(100% - 12px) 0, 100% 100%, 0 100%);
+      filter:drop-shadow(0 -2px 5px rgba(0,0,0,.18));
+      transition:left .42s cubic-bezier(.4,0,.2,1), height .28s ease, filter .28s ease;
+    }
+    .folder.active .folder-tab{
+      font-weight:600;z-index:101;
+      filter:drop-shadow(0 -6px 14px rgba(0,0,0,.28));
+    }
+    .folder-tab .count{margin-left:5px;opacity:.85;font-size:12px}
+    .folder-rim{
+      height:14px;width:100%;
+      background:var(--c);
+      box-shadow:0 1px 3px rgba(0,0,0,.12);
+    }
+    .folder-body{
+      background:var(--c);color:var(--t);
+      padding:24px;
+      box-shadow:0 10px 40px rgba(0,0,0,.12);
+      clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,22px 100%);
+    }
+    .folder:not(.active) .folder-body{
+      height:0;padding-top:0;padding-bottom:0;overflow:hidden;
+    }
+    .folder-content{position:relative}
+    .folder-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:16px;flex-wrap:wrap}
+    .folder-search{position:relative}
+    .folder-search input{
+      width:220px;padding:9px 34px 9px 14px;border:none;border-radius:10px;
+      font-size:13px;outline:none;background:#fff;color:#1C1B1B;
+      box-shadow:0 1px 4px rgba(0,0,0,.12);
+    }
+    .folder-search::after{content:"\1F50D";position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;opacity:.5}
+
+    /* sub tabs: paperclip holding a rectangular paper */
+    .sub-tabs{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;padding-top:10px}
+    .sub-tab{
+      position:relative;padding:8px 16px 8px 16px;background:#fff;color:#1C1B1B;
+      border-radius:0;font-size:13px;cursor:pointer;transition:.2s;text-align:center;
+      box-shadow:0 1px 4px rgba(0,0,0,.12);border:none;font-weight:500;
+      margin-top:8px;
+    }
+    .sub-tab:not([data-sub="all"]){padding-left:16px}
+    .sub-tab:not([data-sub="all"])::before{
+      content:"";position:absolute;left:-10px;top:-14px;
+      width:28px;height:42px;
+      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 36' fill='none' stroke='%23999' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 12V8a4 4 0 0 1 8 0v16a6 6 0 0 1-12 0V12'/%3E%3C/svg%3E") no-repeat center/contain;
+      transform:rotate(-30deg);
+      z-index:2;
+      pointer-events:none;
+      filter:drop-shadow(1px 2px 2px rgba(0,0,0,.25));
+    }
+    .sub-tab:hover{transform:translateY(-1px);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+    .sub-tab.active{background:var(--folder-text);color:var(--folder-bg);font-weight:600}
+    .sub-tab.hidden{display:none}
+
+    /* tool grid & cards */
+    .tool-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:4px}
+    .tool-card{
+      display:block;background:#fff;border-radius:15px;padding:18px;color:#1C1B1B;
+      box-shadow:0 2px 10px rgba(0,0,0,.1);transition:.2s;text-decoration:none;
+    }
+    .tool-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.16)}
+    .tool-card.hidden{display:none}
+    .card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+    .tag{font-size:11px;font-weight:600;color:#1b88ee;background:#f0f7ff;padding:3px 8px;border-radius:0}
+    .calls{font-size:12px;color:#606A76;white-space:nowrap}
+    .calls b,.calls .unit{color:#1C1B1B;font-weight:400}
+    .tool-name{font-size:16px;font-weight:700;margin-bottom:4px;color:#1C1B1B;line-height:1.35}
+    .code-name{font-family:'JetBrains Mono',monospace;font-size:13px;color:#2563eb;margin-bottom:10px}
+    .tool-desc{font-size:13px;color:#606A76;line-height:1.55}
+
+    .hidden{display:none}
+    .empty{padding:60px 0;text-align:center;color:var(--folder-text);font-size:14px;opacity:.85}
+
+    /* pagination */
+    .pagination{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:32px;flex-wrap:wrap}
+    .pagination button{
+      min-width:34px;height:34px;padding:0 8px;border:1px solid rgba(0,0,0,.08);background:#fff;color:#1C1B1B;
+      font-size:13px;font-weight:500;cursor:pointer;transition:.15s;display:flex;align-items:center;justify-content:center;
+    }
+    .pagination button:hover:not(:disabled){background:#f5f7fa;border-color:rgba(0,0,0,.14)}
+    .pagination button.active{background:var(--folder-bg);color:var(--folder-text);border-color:transparent;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+    .pagination button:disabled{opacity:.4;cursor:not-allowed}
+    .pagination .prev,.pagination .next{padding:0 12px}
+
+    /* footer */
+    footer{border-top:1px solid var(--line);margin-top:80px;background:#fff}
+    .footer-inner{max-width:1200px;margin:0 auto;padding:28px 24px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+
+        @media(max-width:900px){
+      .page{grid-template-columns:1fr;padding-top:20px}
+      .sidebar{display:none}
+      .tool-grid{grid-template-columns:1fr}
+      .folder-stack{padding-top:0;margin-top:0}
+      .folder{position:relative!important;top:auto;left:auto;right:auto;transform:none!important;margin-bottom:12px}
+      .folder-tab{position:static;clip-path:none;width:100%;height:44px;justify-content:center}
+      .folder:not(.active) .folder-body{height:0;padding-top:0;padding-bottom:0;overflow:hidden}
+      .folder-header{flex-direction:column;align-items:flex-start}
+      .folder-search input{width:100%}
+    }</style>
+</head>
+<body>
+  <header class="header">
+    <div class="nav-container">
+      <a class="logo" href="https://qieman.com/mcp/index">
+        <span class="mark">盈</span>
+        <span>盈米AI开放平台</span>
+      </a>
+      <nav>
+        <a href="https://qieman.com/mcp/index">首页</a>
+        <a href="https://qieman.com/mcp/mcp-market">盈米MCP</a>
+        <a href="https://qieman.com/mcp/skill-market">盈米Skills</a>
+        <a href="#">盈米智能体</a>
+        <a href="#">客户案例</a>
+      </nav>
+      <a class="cta" href="https://qieman.com/mcp/mcp-market">开通服务</a>
+    </div>
+  </header>
+
+  <div class="page">
+    <aside class="sidebar">
+      <div class="sidebar-inner">
+        <a href="../盈米MCP_产品介绍页/index.html">产品介绍</a>
+        <a href="https://yingmi.feishu.cn/docx/PRPRds5SBo2MITxHJL2cMPminEf" target="_blank" rel="noopener">使用指南</a>
+        <a class="active" href="#">工具清单</a>
+        <a href="../盈米MCP_常见问题/index.html">常见问题</a>
+      </div>
+    </aside>
+
+    <main>
+      <h1 class="page-title">工具清单</h1>
+      <p class="page-desc">盈米 MCP 已开放 69 个标准化工具，覆盖金融数据、投研、投顾与通用服务。</p>
+
+      <div class="folder-page">
+  <div class="folder-stack" id="stack">
+    <div class="folder active" data-cat="all" data-bg="#456272" data-text="#FFFFFF" style="--c:#456272;--t:#FFFFFF">
+      <button class="folder-tab" type="button">全部工具 <span class="count">69</span></button>
+      <div class="folder-rim"></div>
+      <div class="folder-body">
+        <div class="folder-content">
+          <div class="folder-header">
+            <div class="sub-tabs" data-cat="all"></div>
+            <div class="folder-search"><input type="text" placeholder="搜索工具名 / 代码名"></div>
+          </div>
+          <div class="tool-grid"></div>
+          <div class="empty hidden">未找到匹配的工具</div>
+          <div class="pagination"></div>
+        </div>
+      </div>
+    </div>
+    <div class="folder" data-cat="financial" data-bg="#B04B49" data-text="#FFFFFF" style="--c:#B04B49;--t:#FFFFFF">
+      <button class="folder-tab" type="button">金融数据 <span class="count">35</span></button>
+      <div class="folder-rim"></div>
+      <div class="folder-body">
+        <div class="folder-content">
+          <div class="folder-header">
+            <div class="sub-tabs" data-cat="financial"></div>
+            <div class="folder-search"><input type="text" placeholder="搜索工具名 / 代码名"></div>
+          </div>
+          <div class="tool-grid"></div>
+          <div class="empty hidden">未找到匹配的工具</div>
+          <div class="pagination"></div>
+        </div>
+      </div>
+    </div>
+    <div class="folder" data-cat="research" data-bg="#1C1B1B" data-text="#FFFFFF" style="--c:#1C1B1B;--t:#FFFFFF">
+      <button class="folder-tab" type="button">投研服务 <span class="count">13</span></button>
+      <div class="folder-rim"></div>
+      <div class="folder-body">
+        <div class="folder-content">
+          <div class="folder-header">
+            <div class="sub-tabs" data-cat="research"></div>
+            <div class="folder-search"><input type="text" placeholder="搜索工具名 / 代码名"></div>
+          </div>
+          <div class="tool-grid"></div>
+          <div class="empty hidden">未找到匹配的工具</div>
+          <div class="pagination"></div>
+        </div>
+      </div>
+    </div>
+    <div class="folder" data-cat="common" data-bg="#C8E7FA" data-text="#1C1B1B" style="--c:#C8E7FA;--t:#1C1B1B">
+      <button class="folder-tab" type="button">通用服务 <span class="count">5</span></button>
+      <div class="folder-rim"></div>
+      <div class="folder-body">
+        <div class="folder-content">
+          <div class="folder-header">
+            <div class="sub-tabs" data-cat="common"></div>
+            <div class="folder-search"><input type="text" placeholder="搜索工具名 / 代码名"></div>
+          </div>
+          <div class="tool-grid"></div>
+          <div class="empty hidden">未找到匹配的工具</div>
+          <div class="pagination"></div>
+        </div>
+      </div>
+    </div>
+    <div class="folder" data-cat="advisory" data-bg="#ACCBDD" data-text="#1C1B1B" style="--c:#ACCBDD;--t:#1C1B1B">
+      <button class="folder-tab" type="button">投顾服务 <span class="count">11</span></button>
+      <div class="folder-rim"></div>
+      <div class="folder-body">
+        <div class="folder-content">
+          <div class="folder-header">
+            <div class="sub-tabs" data-cat="advisory"></div>
+            <div class="folder-search"><input type="text" placeholder="搜索工具名 / 代码名"></div>
+          </div>
+          <div class="tool-grid"></div>
+          <div class="empty hidden">未找到匹配的工具</div>
+          <div class="pagination"></div>
+        </div>
+      </div>
+    </div>
+    <div class="folder" data-cat="content" data-bg="#F3F0EF" data-text="#1C1B1B" style="--c:#F3F0EF;--t:#1C1B1B">
+      <button class="folder-tab" type="button">投顾内容 <span class="count">5</span></button>
+      <div class="folder-rim"></div>
+      <div class="folder-body">
+        <div class="folder-content">
+          <div class="folder-header">
+            <div class="sub-tabs" data-cat="content"></div>
+            <div class="folder-search"><input type="text" placeholder="搜索工具名 / 代码名"></div>
+          </div>
+          <div class="tool-grid"></div>
+          <div class="empty hidden">未找到匹配的工具</div>
+          <div class="pagination"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<template id="cardTpl">
+<a class="tool-card" data-cat="financial" data-sub="fund" href="../盈米MCP_工具详情页/SearchFunds.html">
+<div class="card-head">
+<span class="tag">基金数据</span>
+<span class="calls">被调用 <b>124.2</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">搜索基金</div>
+<div class="code-name">SearchFunds</div>
+<div class="tool-desc">按多维条件搜索筛选目标基金产品清单</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="fund" href="../盈米MCP_工具详情页/BatchGetFundNavHistory.html">
+<div class="card-head">
+<span class="tag">基金数据</span>
+<span class="calls">被调用 <b>45.1</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">基金净值历史</div>
+<div class="code-name">BatchGetFundNavHistory</div>
+<div class="tool-desc">批量获取基金历史净值走势及区间表现数据</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="fund" href="../盈米MCP_工具详情页/BatchGetFundsDetail.html">
+<div class="card-head">
+<span class="tag">基金数据</span>
+<span class="calls">被调用 <b>30.5</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">批量获取基金详情</div>
+<div class="code-name">BatchGetFundsDetail</div>
+<div class="tool-desc">批量获取基金基础详情及产品属性信息</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="fund" href="../盈米MCP_工具详情页/GetBatchFundPerformance.html">
+<div class="card-head">
+<span class="tag">基金数据</span>
+<span class="calls">被调用 <b>12.5</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">批量获取基金业绩表现</div>
+<div class="code-name">GetBatchFundPerformance</div>
+<div class="tool-desc">批量对比基金业绩表现及收益风险指标情况</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="fund" href="../盈米MCP_工具详情页/AnalyzeFundRisk.html">
+<div class="card-head">
+<span class="tag">基金数据</span>
+<span class="calls">被调用 <b>9.6</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">基金风险分析</div>
+<div class="code-name">AnalyzeFundRisk</div>
+<div class="tool-desc">评估单只或多只基金的风险收益特征与暴露</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="fund" href="../盈米MCP_工具详情页/BatchGetFundTradeLimit.html">
+<div class="card-head">
+<span class="tag">基金数据</span>
+<span class="calls">被调用 <b>4.6</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">基金交易限制信息</div>
+<div class="code-name">BatchGetFundTradeLimit</div>
+<div class="tool-desc">批量查询基金交易状态限额及申赎限制信息</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="fund" href="../盈米MCP_工具详情页/fund-equity-position.html">
+<div class="card-head">
+<span class="tag">基金数据</span>
+<span class="calls">被调用 <b>3.4</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">权益仓位偏好</div>
+<div class="code-name">fund-equity-position</div>
+<div class="tool-desc">测算基金长期权益仓位及攻守属性</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="fund" href="../盈米MCP_工具详情页/BatchGetFundsDividendRecord.html">
+<div class="card-head">
+<span class="tag">基金数据</span>
+<span class="calls">被调用 <b>3.4</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">基金分红记录</div>
+<div class="code-name">BatchGetFundsDividendRecord</div>
+<div class="tool-desc">批量获取基金历史分红记录及分红明细信息</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="fund" href="../盈米MCP_工具详情页/getFundIndustryAllocation.html">
+<div class="card-head">
+<span class="tag">基金数据</span>
+<span class="calls">被调用 <b>3.1</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">行业配置比例</div>
+<div class="code-name">getFundIndustryAllocation</div>
+<div class="tool-desc">解析基金当前或历史季度的行业配置比例分布</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="fund" href="../盈米MCP_工具详情页/BatchGetFundTradeRules.html">
+<div class="card-head">
+<span class="tag">基金数据</span>
+<span class="calls">被调用 <b>2.9</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">基金交易规则</div>
+<div class="code-name">BatchGetFundTradeRules</div>
+<div class="tool-desc">查询基金申购赎回确认时间及费率交易规则</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="fund" href="../盈米MCP_工具详情页/getFundTurnoverRate.html">
+<div class="card-head">
+<span class="tag">基金数据</span>
+<span class="calls">被调用 <b>1.6</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">基金换手率（调仓频率）</div>
+<div class="code-name">getFundTurnoverRate</div>
+<div class="tool-desc">计算基金在指定区间内的实际持仓换手率</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="fund" href="../盈米MCP_工具详情页/getFundBenchmarkInfo.html">
+<div class="card-head">
+<span class="tag">基金数据</span>
+<span class="calls">被调用 <b>1.4</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">业绩基准（合同基准）</div>
+<div class="code-name">getFundBenchmarkInfo</div>
+<div class="tool-desc">查询基金法定业绩比较基准及指数构成权重</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="fund" href="../盈米MCP_工具详情页/getFundBrinsonIndicator.html">
+<div class="card-head">
+<span class="tag">基金数据</span>
+<span class="calls">被调用 <b>1.2</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">Brinson归因</div>
+<div class="code-name">getFundBrinsonIndicator</div>
+<div class="tool-desc">基于Brinson模型拆解基金超额收益来源</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="fund" href="../盈米MCP_工具详情页/GetFundAssetClassAnalysis.html">
+<div class="card-head">
+<span class="tag">基金数据</span>
+<span class="calls">被调用 <b>1.1</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">资产大类分布</div>
+<div class="code-name">GetFundAssetClassAnalysis</div>
+<div class="tool-desc">穿透基金组合表层并分析底层大类资产结构</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="fund" href="../盈米MCP_工具详情页/getStockAllocationAndMetricsByFundCode.html">
+<div class="card-head">
+<span class="tag">基金数据</span>
+<span class="calls">被调用 <b>1.1</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">估值盈利指标（市盈率/市净率/净资产收益率）</div>
+<div class="code-name">getStockAllocationAndMetricsByFundCode</div>
+<div class="tool-desc">穿透基金持仓并输出九大股票指标</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="fund" href="../盈米MCP_工具详情页/fund-recovery-ability.html">
+<div class="card-head">
+<span class="tag">基金数据</span>
+<span class="calls">被调用 <b>7427</b> 次</span>
+</div>
+<div class="tool-name">回撤修复能力</div>
+<div class="code-name">fund-recovery-ability</div>
+<div class="tool-desc">评估基金回撤后的净值修复能力</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="fund" href="../盈米MCP_工具详情页/getFundIndustryConcentration.html">
+<div class="card-head">
+<span class="tag">基金数据</span>
+<span class="calls">被调用 <b>8560</b> 次</span>
+</div>
+<div class="tool-name">基金行业持仓集中度</div>
+<div class="code-name">getFundIndustryConcentration</div>
+<div class="tool-desc">计算基金前N大行业合计占比与集中度水平</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="fund" href="../盈米MCP_工具详情页/getBondIndicator.html">
+<div class="card-head">
+<span class="tag">基金数据</span>
+<span class="calls">被调用 <b>6169</b> 次</span>
+</div>
+<div class="tool-name">债基风险（杠杆、敏感性久期、持仓集中度）查询</div>
+<div class="code-name">getBondIndicator</div>
+<div class="tool-desc">提取债基久期杠杆率集中度等核心风险指标</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="fund" href="../盈米MCP_工具详情页/getFundIndustryReturns.html">
+<div class="card-head">
+<span class="tag">基金数据</span>
+<span class="calls">被调用 <b>5145</b> 次</span>
+</div>
+<div class="tool-name">行业收益</div>
+<div class="code-name">getFundIndustryReturns</div>
+<div class="tool-desc">拆解基金收益在不同行业层面的具体贡献来源</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="fund" href="../盈米MCP_工具详情页/getFundIndustryPreference.html">
+<div class="card-head">
+<span class="tag">基金数据</span>
+<span class="calls">被调用 <b>4014</b> 次</span>
+</div>
+<div class="tool-name">基金行业偏好</div>
+<div class="code-name">getFundIndustryPreference</div>
+<div class="tool-desc">提取基金经理长期稳定偏好的重点行业方向</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="fund" href="../盈米MCP_工具详情页/getFundCampisiIndicator.html">
+<div class="card-head">
+<span class="tag">基金数据</span>
+<span class="calls">被调用 <b>3994</b> 次</span>
+</div>
+<div class="tool-name">Campisi归因</div>
+<div class="code-name">getFundCampisiIndicator</div>
+<div class="tool-desc">基于Campisi模型拆解债基收益结构来源</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="fund" href="../盈米MCP_工具详情页/getBondAllocationByFundCode.html">
+<div class="card-head">
+<span class="tag">基金数据</span>
+<span class="calls">被调用 <b>3923</b> 次</span>
+</div>
+<div class="tool-name">券种配置情况</div>
+<div class="code-name">getBondAllocationByFundCode</div>
+<div class="tool-desc">解析债基底层券种配置比例及主要收益来源</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="fund" href="../盈米MCP_工具详情页/fund-sector-preference.html">
+<div class="card-head">
+<span class="tag">基金数据</span>
+<span class="calls">被调用 <b>3814</b> 次</span>
+</div>
+<div class="tool-name">基金板块偏好</div>
+<div class="code-name">fund-sector-preference</div>
+<div class="tool-desc">解析基金特定周期的板块配置偏好</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="fund" href="../盈米MCP_工具详情页/getMarketTimingIndicator.html">
+<div class="card-head">
+<span class="tag">基金数据</span>
+<span class="calls">被调用 <b>2144</b> 次</span>
+</div>
+<div class="tool-name">权益仓位择时</div>
+<div class="code-name">getMarketTimingIndicator</div>
+<div class="tool-desc">评估基金经理的市场择时胜率与收益贡献表现</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="fund" href="../盈米MCP_工具详情页/getQdFundAreaAllocation.html">
+<div class="card-head">
+<span class="tag">基金数据</span>
+<span class="calls">被调用 <b>1818</b> 次</span>
+</div>
+<div class="tool-name">QDII地区配置</div>
+<div class="code-name">getQdFundAreaAllocation</div>
+<div class="tool-desc">解析QDII基金的全球地区配置分布</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="fund" href="../盈米MCP_工具详情页/BatchGetFundsSplitHistory.html">
+<div class="card-head">
+<span class="tag">基金数据</span>
+<span class="calls">被调用 <b>1676</b> 次</span>
+</div>
+<div class="tool-name">基金拆分记录</div>
+<div class="code-name">BatchGetFundsSplitHistory</div>
+<div class="tool-desc">获取基金历史拆分折算记录及相关时间节点</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="fund" href="../盈米MCP_工具详情页/getFundDiveCount.html">
+<div class="card-head">
+<span class="tag">基金数据</span>
+<span class="calls">被调用 <b>1215</b> 次</span>
+</div>
+<div class="tool-name">债基异动</div>
+<div class="code-name">getFundDiveCount</div>
+<div class="tool-desc">统计基金在指定周期内的净值异常跳水次数</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="fund" href="../盈米MCP_工具详情页/getBondFundCreditRatingLevel.html">
+<div class="card-head">
+<span class="tag">基金数据</span>
+<span class="calls">被调用 <b>1143</b> 次</span>
+</div>
+<div class="tool-name">债基评级查询</div>
+<div class="code-name">getBondFundCreditRatingLevel</div>
+<div class="tool-desc">拆解债券基金底层持仓的信用评级结构分布</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="strategy" href="../盈米MCP_工具详情页/GetStrategyDetails.html">
+<div class="card-head">
+<span class="tag">策略数据</span>
+<span class="calls">被调用 <b>3.3</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">策略详情查询</div>
+<div class="code-name">GetStrategyDetails</div>
+<div class="tool-desc">一站式查询投顾策略的全量详情与核心信息</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="strategy" href="../盈米MCP_工具详情页/GetStrategyAssetClassAnalysis.html">
+<div class="card-head">
+<span class="tag">策略数据</span>
+<span class="calls">被调用 <b>2.7</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">策略大类资产分布</div>
+<div class="code-name">GetStrategyAssetClassAnalysis</div>
+<div class="tool-desc">穿透投顾策略组合并分析底层大类资产结构</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="strategy" href="../盈米MCP_工具详情页/GetStrategyRiskInfo.html">
+<div class="card-head">
+<span class="tag">策略数据</span>
+<span class="calls">被调用 <b>2.2</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">策略风险</div>
+<div class="code-name">GetStrategyRiskInfo</div>
+<div class="tool-desc">获取单个投顾策略的风险等级画像与持有建议</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="strategy" href="../盈米MCP_工具详情页/BatchGetStrategiesComposition.html">
+<div class="card-head">
+<span class="tag">策略数据</span>
+<span class="calls">被调用 <b>2.2</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">批量查询策略持仓</div>
+<div class="code-name">BatchGetStrategiesComposition</div>
+<div class="tool-desc">批量获取多个投顾策略的底层持仓组成明细</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="strategy" href="../盈米MCP_工具详情页/GetStrategyBenchmark.html">
+<div class="card-head">
+<span class="tag">策略数据</span>
+<span class="calls">被调用 <b>1.3</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">查询策略业绩基准</div>
+<div class="code-name">GetStrategyBenchmark</div>
+<div class="tool-desc">查询投顾策略官方业绩基准及其指数权重构成</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="strategy" href="../盈米MCP_工具详情页/GetPortfolioNavHistory.html">
+<div class="card-head">
+<span class="tag">策略数据</span>
+<span class="calls">被调用 <b>1.3</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">组合历史净值</div>
+<div class="code-name">GetPortfolioNavHistory</div>
+<div class="tool-desc">获取投顾策略历史净值走势及收益变化轨迹</div>
+</a>
+<a class="tool-card" data-cat="financial" data-sub="strategy" href="../盈米MCP_工具详情页/BatchGetPoTradeComposition.html">
+<div class="card-head">
+<span class="tag">策略数据</span>
+<span class="calls">被调用 <b>2381</b> 次</span>
+</div>
+<div class="tool-name">策略交易成分</div>
+<div class="code-name">BatchGetPoTradeComposition</div>
+<div class="tool-desc">获取策略实际交易成分及对应配置比例信息</div>
+</a>
+<a class="tool-card" data-cat="research" data-sub="research_front" href="../盈米MCP_工具详情页/GetFundDiagnosis.html">
+<div class="card-head">
+<span class="tag">投前分析</span>
+<span class="calls">被调用 <b>25.0</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">基金诊断</div>
+<div class="code-name">GetFundDiagnosis</div>
+<div class="tool-desc">对单只基金进行多维度的全景量化诊断分析</div>
+</a>
+<a class="tool-card" data-cat="research" data-sub="research_front" href="../盈米MCP_工具详情页/GetLatestQuotations.html">
+<div class="card-head">
+<span class="tag">投前分析</span>
+<span class="calls">被调用 <b>6.5</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">市场温度计</div>
+<div class="code-name">GetLatestQuotations</div>
+<div class="tool-desc">输出市场温度指标及核心宽基指数行情快照</div>
+</a>
+<a class="tool-card" data-cat="research" data-sub="research_front" href="../盈米MCP_工具详情页/getBondFundWithAlertRecord.html">
+<div class="card-head">
+<span class="tag">投前分析</span>
+<span class="calls">被调用 <b>635</b> 次</span>
+</div>
+<div class="tool-name">查询发生净值异动的债基</div>
+<div class="code-name">getBondFundWithAlertRecord</div>
+<div class="tool-desc">检索近期触发净值跳水或异动告警的债基产品</div>
+</a>
+<a class="tool-card" data-cat="research" data-sub="research_front" href="../盈米MCP_工具详情页/filterBondFundByCreditRating.html">
+<div class="card-head">
+<span class="tag">投前分析</span>
+<span class="calls">被调用 <b>475</b> 次</span>
+</div>
+<div class="tool-name">根据信用评级筛选基金</div>
+<div class="code-name">filterBondFundByCreditRating</div>
+<div class="tool-desc">按信用评级占比条件筛选符合要求的债券基金</div>
+</a>
+<a class="tool-card" data-cat="research" data-sub="research_front" href="../盈米MCP_工具详情页/GetPopularFund.html">
+<div class="card-head">
+<span class="tag">投前分析</span>
+<span class="calls">被调用 <b>12.3</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">获取近期热门基金</div>
+<div class="code-name">GetPopularFund</div>
+<div class="tool-desc">获取当前市场热度较高的热门基金产品列表</div>
+</a>
+<a class="tool-card" data-cat="research" data-sub="research_front" href="../盈米MCP_工具详情页/GetFundRelatedStrategies.html">
+<div class="card-head">
+<span class="tag">投前分析</span>
+<span class="calls">被调用 <b>2714</b> 次</span>
+</div>
+<div class="tool-name">按重仓基金筛选投顾策略</div>
+<div class="code-name">GetFundRelatedStrategies</div>
+<div class="tool-desc">反向检索重仓持有某只基金的投顾策略列表</div>
+</a>
+<a class="tool-card" data-cat="research" data-sub="research_front" href="../盈米MCP_工具详情页/filterBondFundByBondType.html">
+<div class="card-head">
+<span class="tag">投前分析</span>
+<span class="calls">被调用 <b>504</b> 次</span>
+</div>
+<div class="tool-name">券种风格筛选基金</div>
+<div class="code-name">filterBondFundByBondType</div>
+<div class="tool-desc">按券种占比条件筛选债券基金</div>
+</a>
+<a class="tool-card" data-cat="research" data-sub="research_front" href="../盈米MCP_工具详情页/filterStockFundByStockTurnover.html">
+<div class="card-head">
+<span class="tag">投前分析</span>
+<span class="calls">被调用 <b>388</b> 次</span>
+</div>
+<div class="tool-name">股票换手率筛选基金</div>
+<div class="code-name">filterStockFundByStockTurnover</div>
+<div class="tool-desc">按股票换手率筛选权益基金</div>
+</a>
+<a class="tool-card" data-cat="research" data-sub="research_calc" href="../盈米MCP_工具详情页/GetFundsBackTest.html">
+<div class="card-head">
+<span class="tag">测算能力</span>
+<span class="calls">被调用 <b>2.6</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">回测分析</div>
+<div class="code-name">GetFundsBackTest</div>
+<div class="tool-desc">回测基金或基金组合的历史表现与风险特征</div>
+</a>
+<a class="tool-card" data-cat="research" data-sub="research_calc" href="../盈米MCP_工具详情页/MonteCarloSimulate.html">
+<div class="card-head">
+<span class="tag">测算能力</span>
+<span class="calls">被调用 <b>1.2</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">组合预期收益测算（蒙特卡洛）</div>
+<div class="code-name">MonteCarloSimulate</div>
+<div class="tool-desc">模拟组合未来收益路径及概率分布区间表现</div>
+</a>
+<a class="tool-card" data-cat="research" data-sub="research_diag" href="../盈米MCP_工具详情页/AnalyzePortfolioRisk.html">
+<div class="card-head">
+<span class="tag">投后诊断</span>
+<span class="calls">被调用 <b>2.0</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">投后风险分析</div>
+<div class="code-name">AnalyzePortfolioRisk</div>
+<div class="tool-desc">评估基金组合整体风险水平及波动回撤特征</div>
+</a>
+<a class="tool-card" data-cat="research" data-sub="research_diag" href="../盈米MCP_工具详情页/GetAssetAllocation.html">
+<div class="card-head">
+<span class="tag">投后诊断</span>
+<span class="calls">被调用 <b>1.5</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">资产配置分析</div>
+<div class="code-name">GetAssetAllocation</div>
+<div class="tool-desc">穿透基金组合底层并分析大类资产配置比例</div>
+</a>
+<a class="tool-card" data-cat="research" data-sub="research_diag" href="../盈米MCP_工具详情页/GetFundsCorrelation.html">
+<div class="card-head">
+<span class="tag">投后诊断</span>
+<span class="calls">被调用 <b>1.4</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">基金相关性分析</div>
+<div class="code-name">GetFundsCorrelation</div>
+<div class="tool-desc">计算多只基金之间的收益相关性与联动关系</div>
+</a>
+<a class="tool-card" data-cat="common" data-sub="common_fin" href="../盈米MCP_工具详情页/GuessFundCode.html">
+<div class="card-head">
+<span class="tag">金融工具</span>
+<span class="calls">被调用 <b>38.4</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">基金代码模糊匹配</div>
+<div class="code-name">GuessFundCode</div>
+<div class="tool-desc">将模糊基金名称智能匹配为准确基金代码</div>
+</a>
+<a class="tool-card" data-cat="common" data-sub="common_util" href="../盈米MCP_工具详情页/GetCurrentTime.html">
+<div class="card-head">
+<span class="tag">常用工具</span>
+<span class="calls">被调用 <b>4.9</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">获取当前时间</div>
+<div class="code-name">GetCurrentTime</div>
+<div class="tool-desc">获取系统当前时间及相关基准时间信息</div>
+</a>
+<a class="tool-card" data-cat="common" data-sub="common_util" href="../盈米MCP_工具详情页/RenderEchart.html">
+<div class="card-head">
+<span class="tag">常用工具</span>
+<span class="calls">被调用 <b>1.8</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">ECharts图表渲染</div>
+<div class="code-name">RenderEchart</div>
+<div class="tool-desc">将ECharts图表配置渲染为可展示图像</div>
+</a>
+<a class="tool-card" data-cat="common" data-sub="common_util" href="../盈米MCP_工具详情页/RenderHtmlToPdf.html">
+<div class="card-head">
+<span class="tag">常用工具</span>
+<span class="calls">被调用 <b>1.6</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">HTML转PDF</div>
+<div class="code-name">RenderHtmlToPdf</div>
+<div class="tool-desc">将HTML内容高质量渲染并导出为PDF文档</div>
+</a>
+<a class="tool-card" data-cat="common" data-sub="common_util" href="../盈米MCP_工具详情页/GetTxnDayRange.html">
+<div class="card-head">
+<span class="tag">常用工具</span>
+<span class="calls">被调用 <b>1.1</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">交易日查询</div>
+<div class="code-name">GetTxnDayRange</div>
+<div class="tool-desc">计算指定区间内的有效交易日</div>
+</a>
+<a class="tool-card" data-cat="advisory" data-sub="advisory_adv" href="../盈米MCP_工具详情页/GetAssetAllocationPlan.html">
+<div class="card-head">
+<span class="tag">投资顾问</span>
+<span class="calls">被调用 <b>21.6</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">获取资产配置方案</div>
+<div class="code-name">GetAssetAllocationPlan</div>
+<div class="tool-desc">基于目标需求生成匹配的资产配置规划方案</div>
+</a>
+<a class="tool-card" data-cat="advisory" data-sub="advisory_adv" href="../盈米MCP_工具详情页/StrategySearchByKeyword.html">
+<div class="card-head">
+<span class="tag">投资顾问</span>
+<span class="calls">被调用 <b>5.7</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">策略关键词搜索</div>
+<div class="code-name">StrategySearchByKeyword</div>
+<div class="tool-desc">按关键词快速搜索匹配相关投顾策略产品</div>
+</a>
+<a class="tool-card" data-cat="advisory" data-sub="advisory_adv" href="../盈米MCP_工具详情页/AnalyzeFinancialIndicators.html">
+<div class="card-head">
+<span class="tag">投资顾问</span>
+<span class="calls">被调用 <b>2.3</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">财务状况分析</div>
+<div class="code-name">AnalyzeFinancialIndicators</div>
+<div class="tool-desc">计算家庭核心财务健康指标并形成诊断结果</div>
+</a>
+<a class="tool-card" data-cat="advisory" data-sub="advisory_adv" href="../盈米MCP_工具详情页/DiagnoseFundPortfolio.html">
+<div class="card-head">
+<span class="tag">投资顾问</span>
+<span class="calls">被调用 <b>1.6</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">账户诊断</div>
+<div class="code-name">DiagnoseFundPortfolio</div>
+<div class="tool-desc">对基金组合进行穿透式综合诊断与风险评估</div>
+</a>
+<a class="tool-card" data-cat="advisory" data-sub="advisory_adv" href="../盈米MCP_工具详情页/GetCompositeModel.html">
+<div class="card-head">
+<span class="tag">投资顾问</span>
+<span class="calls">被调用 <b>1.2</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">获取基金投资方案</div>
+<div class="code-name">GetCompositeModel</div>
+<div class="tool-desc">按配置目标生成对应的底层基金组合方案</div>
+</a>
+<a class="tool-card" data-cat="advisory" data-sub="advisory_adv" href="../盈米MCP_工具详情页/BatchGetStrategyRiskInfo.html">
+<div class="card-head">
+<span class="tag">投资顾问</span>
+<span class="calls">被调用 <b>7336</b> 次</span>
+</div>
+<div class="tool-name">策略风险匹配</div>
+<div class="code-name">BatchGetStrategyRiskInfo</div>
+<div class="tool-desc">批量获取多个投顾策略的风险画像与持有建议</div>
+</a>
+<a class="tool-card" data-cat="advisory" data-sub="advisory_adv" href="../盈米MCP_工具详情页/AnalyzeInvestmentPerformance.html">
+<div class="card-head">
+<span class="tag">投资顾问</span>
+<span class="calls">被调用 <b>1702</b> 次</span>
+</div>
+<div class="tool-name">投资方案表现分析</div>
+<div class="code-name">AnalyzeInvestmentPerformance</div>
+<div class="tool-desc">测算投资方案对目标收益或目标达成的可行性</div>
+</a>
+<a class="tool-card" data-cat="advisory" data-sub="advisory_adv" href="../盈米MCP_工具详情页/AnalyzeFamilyMembers.html">
+<div class="card-head">
+<span class="tag">投资顾问</span>
+<span class="calls">被调用 <b>1365</b> 次</span>
+</div>
+<div class="tool-name">家庭结构分析</div>
+<div class="code-name">AnalyzeFamilyMembers</div>
+<div class="tool-desc">识别家庭成员结构及所处生命周期阶段特征</div>
+</a>
+<a class="tool-card" data-cat="advisory" data-sub="advisory_adv" href="../盈米MCP_工具详情页/AnalyzeCashFlow.html">
+<div class="card-head">
+<span class="tag">投资顾问</span>
+<span class="calls">被调用 <b>1290</b> 次</span>
+</div>
+<div class="tool-name">现金流分析与财务规划</div>
+<div class="code-name">AnalyzeCashFlow</div>
+<div class="tool-desc">预测家庭未来跨周期现金流变化与资金缺口</div>
+</a>
+<a class="tool-card" data-cat="advisory" data-sub="advisory_adv" href="../盈米MCP_工具详情页/AnalyzeAssetLiability.html">
+<div class="card-head">
+<span class="tag">投资顾问</span>
+<span class="calls">被调用 <b>1047</b> 次</span>
+</div>
+<div class="tool-name">资产负债分析</div>
+<div class="code-name">AnalyzeAssetLiability</div>
+<div class="tool-desc">分析家庭资产负债结构及整体偿债压力水平</div>
+</a>
+<a class="tool-card" data-cat="advisory" data-sub="advisory_adv" href="../盈米MCP_工具详情页/AnalyzeIncomeExpense.html">
+<div class="card-head">
+<span class="tag">投资顾问</span>
+<span class="calls">被调用 <b>720</b> 次</span>
+</div>
+<div class="tool-name">收入支出分析接口</div>
+<div class="code-name">AnalyzeIncomeExpense</div>
+<div class="tool-desc">分析家庭收入支出结构及结余变化情况</div>
+</a>
+<a class="tool-card" data-cat="content" data-sub="content_public" href="../盈米MCP_工具详情页/SearchFinancialNews.html">
+<div class="card-head">
+<span class="tag">公开内容</span>
+<span class="calls">被调用 <b>364.4</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">财经资讯</div>
+<div class="code-name">SearchFinancialNews</div>
+<div class="tool-desc">检索财经资讯内容并提取核心事件摘要信息</div>
+</a>
+<a class="tool-card" data-cat="content" data-sub="content_public" href="../盈米MCP_工具详情页/SearchHotTopic.html">
+<div class="card-head">
+<span class="tag">公开内容</span>
+<span class="calls">被调用 <b>3.3</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">热点财经话题榜单</div>
+<div class="code-name">SearchHotTopic</div>
+<div class="tool-desc">聚合当前市场热点话题并提炼背后驱动逻辑</div>
+</a>
+<a class="tool-card" data-cat="content" data-sub="content_ym" href="../盈米MCP_工具详情页/SearchManagerViewpoint.html">
+<div class="card-head">
+<span class="tag">盈米生产</span>
+<span class="calls">被调用 <b>83.8</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">基金经理观点</div>
+<div class="code-name">SearchManagerViewpoint</div>
+<div class="tool-desc">检索基金经理公开观点表态及市场看法内容</div>
+</a>
+<a class="tool-card" data-cat="content" data-sub="content_ym" href="../盈米MCP_工具详情页/searchInvestAdvisorContent.html">
+<div class="card-head">
+<span class="tag">盈米生产</span>
+<span class="calls">被调用 <b>3.4</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">搜索投顾内容</div>
+<div class="code-name">searchInvestAdvisorContent</div>
+<div class="tool-desc">检索投顾观点研报内容及相关策略解读信息</div>
+</a>
+<a class="tool-card" data-cat="content" data-sub="content_ym" href="../盈米MCP_工具详情页/searchRealtimeAiAnalysis.html">
+<div class="card-head">
+<span class="tag">盈米生产</span>
+<span class="calls">被调用 <b>2.0</b><span class="unit">万</span> 次</span>
+</div>
+<div class="tool-name">实时资讯AI解读</div>
+<div class="code-name">searchRealtimeAiAnalysis</div>
+<div class="tool-desc">提炼实时财经资讯并生成结构化AI解读摘要</div>
+</a>
+</template>
+  </main>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© 2026 盈米基金</div>
+      <div>AI 开放平台 · MCP · Skills</div>
+    </div>
+  </footer>
+
+    <script>
+    const folders=[...document.querySelectorAll('.folder')];
+    const cardEls=[...document.querySelectorAll('#cardTpl .tool-card')];
+    const PAGE_SIZE=6;
+    let activeCat='all';
+    let currentPage=1;
+    let kw='';
+
+    const subConfig={
+      financial:[['all','全部',35],['fund','基金数据',28],['strategy','策略数据',7]],
+      research:[['all','全部',13],['research_front','投前分析',8],['research_calc','测算能力',2],['research_diag','投后诊断',3]],
+      common:[['all','全部',5],['common_fin','金融工具',1],['common_util','常用工具',4]],
+      advisory:[['all','全部',11],['advisory_adv','投资顾问',11]],
+      content:[['all','全部',5],['content_public','公开内容',2],['content_ym','盈米生产',3]],
+    };
+
+    function activeFolder(){return folders.find(f=>f.classList.contains('active'));}
+
+    function buildSubTabs(f){
+      const cat=f.dataset.cat;
+      const wrap=f.querySelector('.sub-tabs');
+      if(cat==='all' || !subConfig[cat]){wrap.style.display='none';wrap.innerHTML='';return;}
+      wrap.style.display='flex';
+      wrap.innerHTML=subConfig[cat].map(([sub,label,count],i)=>
+        `<button class="sub-tab${i===0?' active':''}" data-cat="${cat}" data-sub="${sub}">${label} <span class="count">${count}</span></button>`
+      ).join('');
+    }
+
+    // 层叠布局：选中文件夹在最前，后方文件夹依次上移露出标签+横向顶边
+    function layout(){
+      if(window.innerWidth<=900){
+        folders.forEach(f=>{f.style.transform='';f.style.zIndex='';f.querySelector('.folder-tab').style.left='';});
+        return;
+      }
+      const activeIdx=folders.findIndex(f=>f.classList.contains('active'));
+      folders.forEach((f,i)=>{
+        const dist=(i-activeIdx+folders.length)%folders.length;
+        if(i===activeIdx){
+          f.style.zIndex='100';
+          f.style.transform='translate(0,0)';
+        } else {
+          f.style.zIndex=String(100-dist);
+          f.style.transform=`translate(${dist*34}px,${-dist*15}px)`;
+        }
+      });
+    }
+
+    function render(){
+      const f=activeFolder();
+      const cat=f.dataset.cat;
+      const sub=f.querySelector('.sub-tab.active')?.dataset.sub||'all';
+      const grid=f.querySelector('.tool-grid');
+      const empty=f.querySelector('.empty');
+      const pag=f.querySelector('.pagination');
+      const matched=cardEls.filter(c=>{
+        const mcat=cat==='all'||c.dataset.cat===cat;
+        const msub=cat==='all'||sub==='all'||c.dataset.sub===sub;
+        const text=(c.querySelector('.tool-name').textContent+' '+c.querySelector('.code-name').textContent+' '+c.querySelector('.tool-desc').textContent).toLowerCase();
+        const mkw=!kw||text.includes(kw);
+        return mcat&&msub&&mkw;
+      });
+      const totalPages=Math.max(1,Math.ceil(matched.length/PAGE_SIZE));
+      if(currentPage>totalPages) currentPage=totalPages;
+      grid.innerHTML='';
+      matched.slice((currentPage-1)*PAGE_SIZE,currentPage*PAGE_SIZE).forEach(c=>grid.appendChild(c.cloneNode(true)));
+      empty.classList.toggle('hidden',matched.length>0);
+      renderPagination(pag,totalPages);
+    }
+
+    function renderPagination(pag,totalPages){
+      pag.innerHTML='';
+      if(totalPages<=1) return;
+      const prev=document.createElement('button');
+      prev.className='prev';prev.textContent='<';prev.disabled=currentPage===1;
+      prev.addEventListener('click',()=>{currentPage--;render();});
+      pag.appendChild(prev);
+      for(let i=1;i<=totalPages;i++){
+        const b=document.createElement('button');
+        b.textContent=i;
+        if(i===currentPage) b.classList.add('active');
+        b.addEventListener('click',()=>{currentPage=i;render();});
+        pag.appendChild(b);
+      }
+      const next=document.createElement('button');
+      next.className='next';next.textContent='>';next.disabled=currentPage===totalPages;
+      next.addEventListener('click',()=>{currentPage++;render();});
+      pag.appendChild(next);
+    }
+
+    // 绑定文件夹切换
+    folders.forEach(f=>{
+      f.querySelector('.folder-tab').addEventListener('click',()=>{
+        if(f.classList.contains('active')) return;
+        folders.forEach(x=>x.classList.remove('active'));
+        f.classList.add('active');
+        document.documentElement.style.setProperty('--folder-bg',f.dataset.bg);
+        document.documentElement.style.setProperty('--folder-text',f.dataset.text);
+        activeCat=f.dataset.cat;
+        buildSubTabs(f);
+        currentPage=1;
+        layout();
+        render();
+      });
+    });
+
+    // 绑定子分类
+    document.addEventListener('click',e=>{
+      const st=e.target.closest('.sub-tab');
+      if(!st) return;
+      const f=activeFolder();
+      if(st.dataset.cat!==f.dataset.cat) return;
+      f.querySelectorAll('.sub-tab').forEach(t=>t.classList.remove('active'));
+      st.classList.add('active');
+      currentPage=1;
+      render();
+    });
+
+    // 绑定搜索（所有文件夹同步）
+    folders.forEach(f=>{
+      const inp=f.querySelector('.folder-search input');
+      inp.addEventListener('input',()=>{
+        kw=inp.value.trim().toLowerCase();
+        folders.forEach(o=>o.querySelector('.folder-search input').value=inp.value);
+        currentPage=1;
+        render();
+      });
+    });
+
+    // 初始化
+    folders.forEach(f=>buildSubTabs(f));
+    layout();
+    render();
+  </script>
+</body>
+</html>

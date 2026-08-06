@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>盈米MCP · 工具清单（对齐样稿）</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      /* 沿用我们已定稿的 MCP 调色板，不改动 */
+      --bg:#f7f9fc;
+      --card:#ffffff;
+      --line:#eceff3;
+      --primary:#1b88ee;
+      --primary-hover:#147aca;
+      --primary-soft:#f0f6ff;
+      --ink:#1a1a2e;
+      --muted:#7c8794;
+      --radius:8px;
+      --shadow-sm:0 1px 2px rgba(16,36,73,.04);
+      --shadow-md:0 4px 16px rgba(16,36,73,.06);
+      /* qieman-ui-design 间距节律：8 / 12 / 16 / 24 / 32 */
+      --s1:8px; --s2:12px; --s3:16px; --s4:24px; --s5:32px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:'Inter','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+      color:var(--ink);background:var(--bg);line-height:1.5;
+      -webkit-font-smoothing:antialiased;min-height:100vh;
+    }
+    a{text-decoration:none;color:inherit}
+    .nav-container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+    /* ===== 顶栏（沿用现有结构） ===== */
+    .header{background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+    .header .nav-container{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;color:var(--ink);letter-spacing:-.02em}
+    .logo .mark{width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+    .header nav{display:flex;align-items:center;gap:32px;font-size:14px;color:var(--muted)}
+    .header nav a{position:relative;transition:.2s}
+    .header nav a:hover{color:var(--ink)}
+    .header nav a.active{color:var(--primary);font-weight:600}
+    .header nav a.active::after{content:"";position:absolute;left:0;right:0;bottom:-22px;height:2px;background:var(--primary);border-radius:2px}
+    .header .cta{background:var(--primary);color:#fff;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;transition:.2s}
+    .header .cta:hover{background:var(--primary-hover)}
+
+    /* ===== 主体布局：左导航 + 右内容 ===== */
+    .page{max-width:1200px;margin:0 auto;padding:var(--s5) 24px 80px;display:grid;grid-template-columns:220px 1fr;gap:var(--s5);align-items:start}
+    .sidebar{position:sticky;top:88px}
+    .sidebar .side-title{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.04em;margin-bottom:var(--s2);padding-left:12px}
+    .side-list{display:flex;flex-direction:column;gap:4px}
+    .side-list a{font-size:14px;color:var(--muted);padding:9px 12px;border-radius:8px;transition:.18s;display:flex;align-items:center;justify-content:space-between}
+    .side-list a:hover{color:var(--ink);background:#fff}
+    .side-list a.active{color:var(--primary);background:var(--primary-soft);font-weight:600}
+    .side-list a .num{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+    .side-list a.active .num{color:var(--primary)}
+    .side-list a[target="_blank"]::after{content:"↗";font-size:12px;margin-left:4px;color:var(--muted)}
+
+    main{min-width:0}
+    .page-title{font-size:26px;font-weight:700;margin-bottom:var(--s1);letter-spacing:-.02em}
+    .page-desc{color:var(--muted);font-size:14px;margin-bottom:var(--s4)}
+
+    /* 工具区工具条：搜索 + 计数 */
+    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:var(--s4);flex-wrap:wrap}
+    .search{position:relative;flex:0 0 280px}
+    .search input{width:100%;padding:9px 14px 9px 36px;border:1px solid var(--line);border-radius:8px;font-size:13px;outline:none;background:#fff;color:var(--ink);transition:.18s}
+    .search input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+    .search::before{content:"\1F50D";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:13px;opacity:.45}
+    .result-count{font-size:13px;color:var(--muted)}
+
+    /* 分类分组标题（仅"全部"视图下显示） */
+    .group{margin-bottom:var(--s5)}
+    .group-head{display:flex;align-items:baseline;gap:10px;margin-bottom:var(--s3);padding-bottom:var(--s2);border-bottom:1px solid var(--line)}
+    .group-head h2{font-size:16px;font-weight:600;letter-spacing:-.01em}
+    .group-head .g-num{font-size:12px;color:var(--muted)}
+
+    /* 工具卡片网格（qieman-ui-design 风格：白卡 / 1px 边框 / 8px 圆角 / 极淡阴影） */
+    .tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--s3)}
+    .tool-card{
+      display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
+      border-radius:var(--radius);padding:var(--s3);box-shadow:var(--shadow-sm);
+      transition:border-color .18s, box-shadow .18s, transform .18s;
+    }
+    .tool-card:hover{border-color:var(--primary);box-shadow:var(--shadow-md);transform:translateY(-2px)}
+    .tool-name{font-size:16px;font-weight:700;line-height:1.35;margin-bottom:4px}
+    .code-name{font-family:'JetBrains Mono','SFMono-Regular',Consolas,monospace;font-size:12px;color:var(--primary);margin-bottom:10px;word-break:break-all}
+    .tool-desc{font-size:13px;color:var(--muted);line-height:1.55;flex:1}
+    .card-meta{margin-top:var(--s3);padding-top:var(--s2);border-top:1px solid var(--line);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+    .card-meta b{color:var(--ink);font-weight:600}
+
+    .empty{padding:60px 0;text-align:center;color:var(--muted);font-size:14px}
+
+    footer{border-top:1px solid var(--line);margin-top:80px;background:#fff}
+    .footer-inner{max-width:1200px;margin:0 auto;padding:28px 24px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+
+    @media(max-width:900px){
+      .page{grid-template-columns:1fr;padding-top:20px}
+      .sidebar{display:none}
+      .tool-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="nav-container">
+      <a class="logo" href="https://qieman.com/mcp/index">
+        <span class="mark">盈</span>
+        <span>盈米AI开放平台</span>
+      </a>
+      <nav>
+        <a href="https://qieman.com/mcp/index">首页</a>
+        <a href="https://qieman.com/mcp/mcp-market">盈米MCP</a>
+        <a href="https://qieman.com/mcp/skill-market">盈米Skills</a>
+        <a href="#">盈米智能体</a>
+        <a href="#">客户案例</a>
+      </nav>
+      <a class="cta" href="https://qieman.com/mcp/mcp-market">开通服务</a>
+    </div>
+  </header>
+
+  <div class="page">
+    <aside class="sidebar">
+      <div class="side-title">页面导航</div>
+      <div class="side-list">
+        <a href="../盈米MCP_产品介绍页/index.html">产品介绍</a>
+        <a href="https://yingmi.feishu.cn/docx/PRPRds5SBo2MITxHJL2cMPminEf" target="_blank" rel="noopener">使用指南</a>
+        <a class="active" href="#">工具清单</a>
+        <a href="../盈米MCP_常见问题/index.html">常见问题</a>
+      </div>
+      <div class="side-title" style="margin-top:var(--s5)">工具分类</div>
+      <div class="side-list" id="catNav">
+        <a class="active" href="#" data-cat="all">全部工具 <span class="num">69</span></a>
+        <a href="#" data-cat="financial">金融数据 <span class="num">35</span></a>
+        <a href="#" data-cat="research">投研服务 <span class="num">13</span></a>
+        <a href="#" data-cat="advisory">投顾服务 <span class="num">11</span></a>
+        <a href="#" data-cat="content">投顾内容 <span class="num">5</span></a>
+        <a href="#" data-cat="common">通用服务 <span class="num">5</span></a>
+      </div>
+    </aside>
+
+    <main>
+      <h1 class="page-title">工具清单</h1>
+      <p class="page-desc">盈米 MCP 已开放 69 个标准化工具，覆盖金融数据、投研、投顾与通用服务。</p>
+
+      <div class="toolbar">
+        <div class="search"><input type="text" id="search" placeholder="搜索工具名 / 代码名"></div>
+        <div class="result-count" id="count">共 69 个工具</div>
+      </div>
+
+      <div id="content"><!-- JS 渲染 --></div>
+    </main>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <span>盈米 AI 开放平台 · MCP 工具清单（对齐样稿）</span>
+      <span>样稿数据为代表样例，最终以线上为准</span>
+    </div>
+  </footer>
+
+  <script>
+    // 代表样例数据：金融数据为真实工具名，其余分类为示例占位（最终从原页模板抽取）
+    const TOOLS = [
+      // 金融数据（真实）
+      {cat:'financial', name:'搜索基金', code:'SearchFunds', desc:'按多维条件搜索筛选目标基金产品清单', calls:'124.2万'},
+      {cat:'financial', name:'基金净值历史', code:'BatchGetFundNavHistory', desc:'批量获取基金历史净值走势及区间表现数据', calls:'45.1万'},
+      {cat:'financial', name:'批量获取基金详情', code:'BatchGetFundsDetail', desc:'批量获取基金基础详情及产品属性信息', calls:'30.5万'},
+      {cat:'financial', name:'批量获取基金业绩表现', code:'GetBatchFundPerformance', desc:'批量对比基金业绩表现及收益风险指标情况', calls:'12.5万'},
+      {cat:'financial', name:'基金风险分析', code:'AnalyzeFundRisk', desc:'评估单只或多只基金的风险收益特征与暴露', calls:'9.6万'},
+      {cat:'financial', name:'基金交易限制信息', code:'BatchGetFundTradeLimit', desc:'批量查询基金交易状态限额及申赎限制信息', calls:'4.6万'},
+      {cat:'financial', name:'权益仓位偏好', code:'fund-equity-position', desc:'测算基金长期权益仓位及攻守属性', calls:'3.4万'},
+      {cat:'financial', name:'基金分红记录', code:'BatchGetFundsDividendRecord', desc:'批量获取基金历史分红记录及分红明细信息', calls:'3.4万'},
+      {cat:'financial', name:'行业配置比例', code:'getFundIndustryAllocation', desc:'解析基金当前或历史季度的行业配置比例分布', calls:'3.1万'},
+      {cat:'financial', name:'基金交易规则', code:'BatchGetFundTradeRules', desc:'查询基金申购赎回确认时间及费率交易规则', calls:'2.9万'},
+
+      // 投研服务（示例）
+      {cat:'research', name:'研报摘要生成', code:'ResearchSummary', desc:'提炼研报核心观点与关键结论', calls:'8.2万'},
+      {cat:'research', name:'财务数据透视', code:'GetFinancials', desc:'获取上市公司财务三表与关键指标', calls:'6.5万'},
+      {cat:'research', name:'盈利预测', code:'EarningsEstimate', desc:'一致预期与盈利调整趋势分析', calls:'4.1万'},
+      {cat:'research', name:'行业比较', code:'CompareIndustries', desc:'跨行业基本面与估值横向对比', calls:'3.0万'},
+
+      // 投顾服务（示例）
+      {cat:'advisory', name:'风险测评', code:'RiskAssessment', desc:'评估投资者风险偏好与承受等级', calls:'5.8万'},
+      {cat:'advisory', name:'资产配置建议', code:'AssetAllocationAdvice', desc:'基于目标与风险生成配置方案', calls:'4.3万'},
+      {cat:'advisory', name:'定投计划生成', code:'DCAPlan', desc:'按现金流生成定期定额投资计划', calls:'2.7万'},
+      {cat:'advisory', name:'目标规划', code:'GoalPlanning', desc:'购房、教育、养老等目标路径规划', calls:'1.9万'},
+
+      // 投顾内容（示例）
+      {cat:'content', name:'投顾观点生成', code:'AdvisoryViewpoint', desc:'生成可对外表达的投顾市场观点', calls:'3.2万'},
+      {cat:'content', name:'市场日报', code:'MarketDaily', desc:'自动汇总当日市场要闻与解读', calls:'2.4万'},
+      {cat:'content', name:'策略解读', code:'StrategyExplain', desc:'将复杂策略转化为通俗说明', calls:'1.6万'},
+      {cat:'content', name:'组合建议书', code:'PortfolioProposal', desc:'生成面向客户的投资组合建议书', calls:'1.1万'},
+
+      // 通用服务（示例）
+      {cat:'common', name:'文档解析', code:'ParseDocument', desc:'提取 PDF / Word / 网页结构化内容', calls:'7.0万'},
+      {cat:'common', name:'网页抓取', code:'WebFetch', desc:'抓取并清洗指定网页正文', calls:'5.2万'},
+      {cat:'common', name:'表格计算', code:'SheetCalc', desc:'对表格数据做清洗与公式计算', calls:'3.3万'},
+      {cat:'common', name:'定时任务', code:'ScheduleTask', desc:'按计划触发工具调用与推送', calls:'2.1万'},
+    ];
+
+    const CAT_LABEL = {financial:'金融数据', research:'投研服务', advisory:'投顾服务', content:'投顾内容', common:'通用服务'};
+    const content = document.getElementById('content');
+    const countEl = document.getElementById('count');
+    const searchEl = document.getElementById('search');
+    let curCat = 'all';
+    let curQuery = '';
+
+    function cardHTML(t){
+      return `<a class="tool-card" href="#">
+        <div class="tool-name">${t.name}</div>
+        <div class="code-name">${t.code}</div>
+        <div class="tool-desc">${t.desc}</div>
+        <div class="card-meta">被调用 <b>${t.calls}</b> 次</div>
+      </a>`;
+    }
+
+    function render(){
+      const q = curQuery.trim().toLowerCase();
+      const list = TOOLS.filter(t =>
+        (curCat==='all' || t.cat===curCat) &&
+        (!q || t.name.toLowerCase().includes(q) || t.code.toLowerCase().includes(q))
+      );
+
+      if(curCat==='all'){
+        // 按分类分组展示
+        const groups = Object.keys(CAT_LABEL).filter(c => list.some(t=>t.cat===c));
+        content.innerHTML = groups.map(c=>{
+          const items = list.filter(t=>t.cat===c);
+          return `<section class="group">
+            <div class="group-head"><h2>${CAT_LABEL[c]}</h2><span class="g-num">${items.length} 个</span></div>
+            <div class="tool-grid">${items.map(cardHTML).join('')}</div>
+          </section>`;
+        }).join('') || `<div class="empty">未找到匹配的工具</div>`;
+      } else {
+        content.innerHTML = list.length
+          ? `<div class="tool-grid">${list.map(cardHTML).join('')}</div>`
+          : `<div class="empty">未找到匹配的工具</div>`;
+      }
+      countEl.textContent = `共 ${list.length} 个工具`;
+    }
+
+    document.getElementById('catNav').addEventListener('click', e=>{
+      const a = e.target.closest('a'); if(!a) return;
+      e.preventDefault();
+      document.querySelectorAll('#catNav a').forEach(x=>x.classList.remove('active'));
+      a.classList.add('active');
+      curCat = a.dataset.cat;
+      render();
+    });
+    searchEl.addEventListener('input', e=>{ curQuery = e.target.value; render(); });
+
+    render();
+  </script>
+</body>
+</html>
