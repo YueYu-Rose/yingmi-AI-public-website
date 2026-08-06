@@ -1,0 +1,3632 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>客户案例 · 多模式对比（方案B / 经典环形 / 玻璃粒子版）</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font-family: 'Inter','PingFang SC','Microsoft YaHei',sans-serif; }
+  body { display: flex; flex-direction: column; background: #f4f7fb; }
+  .mode-bar {
+    flex: 0 0 auto; height: 53px; display: flex; align-items: center; gap: 8px;
+    padding: 0 18px; background: #fff; border-bottom: 1px solid rgba(0,0,0,0.08);
+    box-shadow: 0 2px 10px rgba(20,40,70,0.06); z-index: 10;
+  }
+  .mode-bar .brand { font-weight: 700; color: #1b88ee; margin-right: 14px; font-size: 15px; letter-spacing: .02em; }
+  .mode-btn {
+    border: 1px solid rgba(27,136,238,0.25); background: #f5faff; color: #166fd0;
+    padding: 7px 14px; border-radius: 999px; cursor: pointer; font-size: 13px; font-weight: 600;
+    transition: all .18s ease;
+  }
+  .mode-btn:hover { background: #e8f4fd; }
+  .mode-btn.active { background: #1b88ee; color: #fff; border-color: #1b88ee; }
+  .mode-tip { margin-left: auto; font-size: 12px; color: #8a93a0; }
+  .frame-wrap { flex: 1 1 auto; position: relative; min-height: 0; }
+  .frame-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: none; }
+  .frame-wrap iframe.show { display: block; }
+</style>
+</head>
+<body>
+  <div class="mode-bar">
+    <span class="brand">客户案例 · 模式对比</span>
+    <button class="mode-btn active" data-mode="b" onclick="switchMode('b')">方案B · 点击聚焦</button>
+    <button class="mode-btn" data-mode="classic" onclick="switchMode('classic')">经典环形 · 横卡</button>
+    <button class="mode-btn" data-mode="glass" onclick="switchMode('glass')">玻璃粒子版 · 蓝调波浪</button>
+    <span class="mode-tip">点击顶部按钮切换模式对比</span>
+  </div>
+  <div class="frame-wrap">
+    <iframe id="f-b" class="show" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;环形展开 · 客户案例 | 盈米 AI 开放平台&lt;/title&gt;
+  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+  &lt;style&gt;
+    :root {
+      --yingmi-blue: #1b88ee;
+      --yingmi-blue-dark: #147aca;
+      --page-cream: #fffdf8;
+      --page-cream-left: #fefbf3;
+      --gutter-color: #e8e4dc;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at center, #def0f9 0%, #c5e4f7 100%);
+      font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      color: #1c1b1b;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* --- 盈米官方导航 --- */
+    .yingmi-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      height: 64px;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .yingmi-nav-inner {
+      width: 100%; max-width: 1200px;
+      padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .yingmi-logo { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .yingmi-logo-mark {
+      width: 32px; height: 32px; border-radius: 4px;
+      background: var(--yingmi-blue);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 18px;
+    }
+    .yingmi-logo-text { font-size: 17px; font-weight: 600; color: #1c1b1b; letter-spacing: -0.02em; }
+    .yingmi-nav-links { display: flex; align-items: center; gap: 32px; }
+    .yingmi-nav-links a {
+      font-size: 15px; color: #606a76; text-decoration: none;
+      transition: color 0.2s; padding-bottom: 2px;
+    }
+    .yingmi-nav-links a:hover { color: var(--yingmi-blue); }
+    .yingmi-nav-links a.active { color: var(--yingmi-blue); font-weight: 600; border-bottom: 2px solid var(--yingmi-blue); }
+    .yingmi-cta {
+      font-size: 14px; color: #fff; background: var(--yingmi-blue);
+      padding: 8px 18px; border-radius: 4px; text-decoration: none;
+      transition: background 0.2s;
+    }
+    .yingmi-cta:hover { background: var(--yingmi-blue-dark); }
+
+    /* --- 舞台 --- */
+    .stage {
+      position: fixed; inset: 0; top: 64px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      transition: opacity 0.7s cubic-bezier(0.23,1,0.32,1), visibility 0.7s;
+    }
+    .stage.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    /* ===== 封面舞台（点击案例查看） ===== */
+    .cover-stage { z-index: 100; perspective: 1400px; }
+    .cover-wrapper {
+      --cover-base-h: min(70vh, 640px);
+      --cover-scale: 1;
+      --cover-aspect: 0.75;
+      height: calc(var(--cover-base-h) * var(--cover-scale));
+      aspect-ratio: var(--cover-aspect);
+      max-width: 92vw;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateY(-18deg) rotateX(4deg);
+      transition: transform 0.8s cubic-bezier(0.23,1,0.32,1);
+      cursor: pointer;
+    }
+    .cover-wrapper:hover { transform: rotateY(0deg) rotateX(0deg) scale(1.02); }
+    .cover-wrapper.flipping {
+      transform-origin: left center !important;
+      transform: rotateY(-172deg) !important;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.85s cubic-bezier(0.23,1,0.32,1), opacity 0.45s ease 0.4s !important;
+    }
+    .cover-face {
+      position: absolute; inset: 0;
+      border-radius: 4px 10px 10px 4px;
+      overflow: hidden;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.28);
+      backface-visibility: hidden;
+    }
+    .cover-front {
+      transform: translateZ(28px);
+      background: var(--book-color);
+      display: flex; align-items: center; justify-content: center;
+      padding: 0; overflow: hidden;
+    }
+    .cover-back {
+      transform: translateZ(-28px) rotateY(180deg);
+      background: var(--book-color);
+    }
+    .cover-spine-side {
+      position: absolute; top: 0; bottom: 0; left: 0; width: 56px;
+      transform: rotateY(-90deg); transform-origin: left;
+      background: linear-gradient(to right, rgba(0,0,0,0.18), rgba(0,0,0,0)), var(--book-color);
+      border-radius: 4px 0 0 4px;
+    }
+    .ornament-frame {
+      width: 100%; height: 100%;
+      border: 2px solid rgba(255,255,255,0.75);
+      padding: 28px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+    .ornament-frame.dark-border { border-color: rgba(28,27,27,0.35); }
+    .corner-ornament {
+      position: absolute; width: 28px; height: 28px;
+      border: 2px solid currentColor; opacity: 0.7;
+    }
+    .corner-ornament.tl { top: 6px; left: 6px; border-right: none; border-bottom: none; }
+    .corner-ornament.tr { top: 6px; right: 6px; border-left: none; border-bottom: none; }
+    .corner-ornament.bl { bottom: 6px; left: 6px; border-right: none; border-top: none; }
+    .corner-ornament.br { bottom: 6px; right: 6px; border-left: none; border-top: none; }
+    .center-ornament {
+      position: absolute; left: 50%; transform: translateX(-50%);
+      width: 60px; height: 2px; background: currentColor; opacity: 0.5;
+    }
+    .center-ornament.top { top: 14px; }
+    .center-ornament.bottom { bottom: 14px; }
+    .cover-category {
+      font-size: 12px; letter-spacing: 0.2em; opacity: 0.85;
+      margin-bottom: 36px; font-weight: 500;
+    }
+    .cover-title {
+      font-family: 'Noto Serif SC', 'SimSun', serif;
+      font-size: clamp(22px, 2.6vw, 32px);
+      line-height: 1.45;
+      font-weight: 700;
+      margin: 0 0 28px;
+    }
+    .cover-divider {
+      width: 50px; height: 2px; background: currentColor; opacity: 0.5; margin-bottom: 28px;
+    }
+    .cover-sub {
+      font-size: 13px; letter-spacing: 0.08em; opacity: 0.8;
+    }
+    .cover-hint {
+      position: absolute; bottom: 28px;
+      font-size: 12px; letter-spacing: 0.1em; color: #606a76;
+    }
+    .back-link {
+      position: absolute; top: 28px; left: 28px;
+      font-size: 13px; color: #606a76; cursor: pointer;
+      display: flex; align-items: center; gap: 6px;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--yingmi-blue); }
+
+    /* ===== 翻开内页舞台 ===== */
+    .spread-stage { z-index: 200; background: rgba(0,0,0,0.42); backdrop-filter: blur(8px); padding: 20px; perspective: 1800px; transition: opacity .3s ease, visibility .3s ease; }
+    .book-spread {
+      width: min(1120px, 96vw); height: min(740px, 88vh);
+      display: flex;
+      background: var(--page-cream);
+      border-radius: 6px;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.32);
+      overflow: hidden;
+      position: relative;
+      transform-style: preserve-3d;
+    }
+    .book-spread.opening .page-left  { animation: pageLeftIn 0.78s cubic-bezier(0.23,1,0.32,1) both; }
+    .book-spread.opening .page-right { animation: pageRightIn 0.78s cubic-bezier(0.23,1,0.32,1) both; }
+    @keyframes pageLeftIn {
+      from { opacity: 0; transform: rotateY(34deg); transform-origin: right center; }
+      to   { opacity: 1; transform: rotateY(0deg); }
+    }
+    @keyframes pageRightIn {
+      from { opacity: 0; transform: rotateY(-34deg); transform-origin: left center; }
+      to   { opacity: 1; transform: rotateY(0deg); }
+    }
+    .page-left {
+      flex: 1; padding: 56px 60px;
+      background: #fcfbf7;
+      border-right: 1px solid rgba(0,0,0,0.06);
+      display: flex; flex-direction: column; justify-content: center;
+      overflow-y: auto;
+    }
+    .page-gutter { display: none; }
+    .page-right {
+      flex: 1; padding: 56px 60px;
+      background: #fcfbf7;
+      display: flex; flex-direction: column; justify-content: center; gap: 28px;
+      overflow-y: auto;
+    }
+    .page-tag {
+      display: inline-block; width: fit-content;
+      font-size: 12px; letter-spacing: 0.12em; color: var(--yingmi-blue);
+      border: 1px solid rgba(27,136,238,0.35); padding: 5px 12px; border-radius: 2px;
+      margin-bottom: 20px;
+    }
+    .page-title {
+      font-family: 'Noto Serif SC', 'SimSun', serif;
+      font-size: clamp(26px, 3vw, 34px); line-height: 1.35;
+      font-weight: 700; color: #1c1b1b; margin: 0 0 28px;
+      word-break: keep-all; overflow-wrap: break-word;
+    }
+    .page-intro {
+      font-size: 16px; line-height: 1.8; color: #4a4a4a;
+      word-break: keep-all; overflow-wrap: break-word;
+    }
+    .nw { white-space: nowrap; }
+    .metric-card {
+      background: #fff; border: 1px solid var(--gutter-color);
+      border-radius: 4px; padding: 18px 16px; text-align: left;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .metric-card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,0.06); }
+    .metric-num {
+      font-size: 17px; font-weight: 700;
+      color: var(--yingmi-blue); line-height: 1.3; margin-bottom: 6px;
+      font-family: 'Inter', 'PingFang SC', sans-serif;
+    }
+    .metric-label { font-size: 12px; line-height: 1.5; color: #606a76; }
+    .metric-cards { display: flex; flex-direction: column; width: 100%; gap: 18px; }
+    .metric-section-title {
+      font-size: 18px; font-weight: 700; color: #1c1b1b;
+      margin: 0 0 4px; font-family: 'Noto Serif SC', 'SimSun', serif;
+    }
+    .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; }
+    .metric-empty { grid-column: 1 / -1; text-align: center; color: #9aa3ad; font-size: 14px; letter-spacing: 0.08em; padding: 40px 0; }
+    .draft-badge {
+      position: absolute; top: 18px; right: 18px; z-index: 10;
+      background: #f59e0b; color: #fff; font-size: 11px;
+      letter-spacing: 0.08em; padding: 4px 10px; border-radius: 2px;
+    }
+    .spread-close {
+      position: absolute; top: 18px; left: 18px; z-index: 30;
+      height: 34px; padding: 0 15px; border-radius: 999px; gap: 7px;
+      background: rgba(27,136,238,0.10); color: #166fd0;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.2s; font-size: 16px; font-weight: 600;
+    }
+    .spread-close::after { content: &quot;返回案例&quot;; font-size: 13px; font-weight: 500; letter-spacing: 0.02em; }
+    .spread-close:hover { background: rgba(27,136,238,0.20); color: #147aca; }
+
+    @media (max-width: 768px) {
+      .cover-wrapper { height: calc(min(58vh, 380px) * var(--cover-scale)); max-width: 90vw; }
+      .book-spread { flex-direction: column; height: auto; overflow-y: auto; }
+      .page-gutter { display: none; }
+      .page-left, .page-right { padding: 36px 28px; }
+      .yingmi-nav-links { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cover-wrapper.flipping { transition: opacity 0.3s ease !important; transform: none !important; }
+      .book-spread.opening .page-left, .book-spread.opening .page-right { animation: none !important; }
+    }
+
+    /* ===== 环形展开模式 (ring) ===== */
+    .ring-stage { display: none; position: absolute; inset: 0; z-index: 5; overflow: hidden; }
+    #shelfStage.ring-mode .ring-stage { display: block; }
+    #shelfStage.ring-mode .hint,
+    #shelfStage.ring-mode .shelf-scroll,
+    #shelfStage.ring-mode .shelf-base-bar { display: none !important; }
+
+    .ring-drag-layer {
+      position: absolute; left: 50%; top: 50%;
+      width: 0; height: 0; transform: translate(-50%, -50%);
+      perspective: 1600px; perspective-origin: 50% 50%;
+      will-change: transform; user-select: none;
+    }
+    .ring {
+      position: absolute; left: 0; top: 0;
+      width: 0; height: 0; transform-origin: 0 0;
+      transform-style: preserve-3d; will-change: transform;
+    }
+    .ring-book {
+      position: absolute; left: 0; top: 0;
+      width: 280px; height: 196px;
+      margin-left: -140px; margin-top: -98px;
+      transform: rotate(var(--a)) translateX(var(--r));
+      transform-style: preserve-3d;
+      transition: transform 1.15s cubic-bezier(0.16,1,0.3,1), opacity 0.6s ease;
+      cursor: pointer; will-change: transform;
+    }
+    /* 展开态：凸形弧形轮播（中间最高最前最大，两侧向后、向下、缩小；卡片有间距不重叠） */
+    #shelfStage.ring-open .ring-book {
+      transform: translateX(var(--hx)) translateY(var(--ty,0px)) translateZ(var(--tz,0px)) rotateY(var(--ry,0deg)) scale(var(--sc,1)) scaleY(var(--sy,1));
+      opacity: var(--op, 1);
+    }
+    #shelfStage.ring-settled .ring-book { transition: none; }
+    /* 悬停放大提示：蓝色描边 + 抬升阴影，配合 layoutLoop 的 --sc 放大，告知用户当前可点击的书 */
+    .ring-book.ring-hover .rb-cover {
+      box-shadow: 0 0 0 2px rgba(27,136,238,0.95), 0 18px 42px rgba(27,136,238,0.32);
+      border-color: rgba(255,255,255,0.55);
+      transform: translateY(-12px);
+    }
+
+    .rb-cover {
+      position: absolute; inset: 0;
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0) 42%), var(--book-color, #2c41a0);
+      color: var(--cover-text, #fff);
+      box-shadow: 0 12px 34px rgba(20,30,50,0.24);
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 20px;
+      border: 1px solid rgba(255,255,255,0.16);
+      transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .rb-cover::after {
+      content: &quot;&quot;; position: absolute; left: 0; top: 0; bottom: 0; width: 8px;
+      background: linear-gradient(to right, rgba(255,255,255,0.20), rgba(255,255,255,0));
+    }
+    .rb-cat {
+      font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+      opacity: 0.85; font-family: 'Inter','PingFang SC',sans-serif;
+    }
+    .ring-book .rb-title {
+      margin-top: 0;
+      writing-mode: horizontal-tb; text-orientation: mixed;
+      font-family: 'Noto Serif SC','SimSun',serif;
+      font-weight: 700; font-size: 17px; line-height: 1.38; letter-spacing: 0.02em;
+      text-align: center;
+      display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical;
+      -webkit-box-pack: center; overflow: hidden;
+      word-break: keep-all; overflow-wrap: break-word;
+    }
+    .rb-biz {
+      margin-top: 0; font-size: 10px; letter-spacing: 0.1em; opacity: 0.78;
+      font-family: 'Inter','PingFang SC',sans-serif;
+    }
+    .rb-draft {
+      position: absolute; right: 10px; top: 10px;
+      font-size: 9px; padding: 2px 7px; border-radius: 999px;
+      background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.3);
+      font-family: 'Inter','PingFang SC',sans-serif;
+    }
+
+    .ring-back {
+      position: absolute; right: 26px; top: 50%; transform: translateY(-50%);
+      z-index: 20; display: none;
+      padding: 8px 16px; border-radius: 999px;
+      background: #111; color: #fff; border: none; cursor: pointer;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+    }
+    #shelfStage.ring-open .ring-back { display: block; }
+
+    .ring-prompt {
+      position: absolute; left: 50%; bottom: 56px; transform: translateX(-50%);
+      z-index: 20; font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+      color: #606a76; pointer-events: none; transition: opacity .4s ease;
+    }
+    #shelfStage.ring-open .ring-prompt { opacity: 0; }
+
+    .ring-view-cursor {
+      position: fixed; left: 0; top: 0; z-index: 200;
+      display: flex; align-items: center; gap: 6px;
+      padding: 9px 15px; border-radius: 999px;
+      background: #111; color: #fff;
+      font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      pointer-events: none; white-space: nowrap;
+      opacity: 0; transform: translate(-120px,-120px) translate(-50%,-50%);
+      transition: opacity .2s ease, transform .1s linear;
+    }
+    .ring-view-cursor.visible { opacity: 1; }
+    .ring-view-cursor::after { content: '↗'; font-size: 12px; }
+    .ring-title-tag {
+      position: fixed; bottom: 92px; left: 50%; z-index: 200;
+      transform: translateX(-50%);
+      padding: 7px 16px; border-radius: 999px;
+      background: #111; color: #fff;
+      font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      pointer-events: none; white-space: nowrap; opacity: 0; transition: opacity .25s ease;
+    }
+    .ring-title-tag.visible { opacity: 1; }
+  &lt;/style&gt;
+  &lt;style&gt;
+    /* 方案 B：悬停只反馈可点击，点击后才进入案例聚焦场景 */
+    body {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(215,236,255,.82), transparent 34%),
+        linear-gradient(180deg, #fbfdff 0%, #eef6ff 100%);
+      color: #102449;
+    }
+    .yingmi-nav {
+      background: rgba(255,255,255,.78);
+      border-bottom-color: rgba(28,90,166,.09);
+      backdrop-filter: blur(18px) saturate(145%);
+    }
+    #particleCanvas {
+      position: fixed; inset: 64px 0 0; z-index: 0;
+      width: 100%; height: calc(100vh - 64px);
+      pointer-events: none; opacity: 0;
+      transition: filter .7s ease, opacity .55s ease;
+    }
+    body.ring-expanded #particleCanvas { opacity: 1; }
+    body.case-focused #particleCanvas { filter: blur(1px); opacity: .62; }
+    .stage { z-index: 2; }
+    .case-heading {
+      position: fixed; z-index: 12; top: 104px; left: clamp(28px, 5vw, 76px);
+      pointer-events: none; transition: opacity .35s ease;
+    }
+    body.case-focused .case-heading { opacity: 0; }
+    .case-heading .eyebrow {
+      margin: 0 0 9px; color: #1b88ee; font-size: 11px;
+      font-weight: 700; letter-spacing: .18em;
+    }
+    .case-heading h1 {
+      margin: 0; font-size: clamp(28px, 3vw, 42px);
+      font-family: 'Noto Serif SC','SimSun',serif; letter-spacing: -.03em;
+    }
+    .case-heading p { margin: 9px 0 0; color: #6a7a91; font-size: 14px; }
+    .ring-drag-layer { top: 50%; }
+    .ring-book { width: 322px; height: 225.4px; margin-left: -161px; margin-top: -112.7px; }
+    .rb-cover {
+      color: var(--cover-text, #fff) !important;
+      background: linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,0) 42%), var(--book-color, #2c41a0) !important;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 8px;
+      box-shadow: 0 12px 34px rgba(20,30,50,.24);
+      backdrop-filter: none;
+      padding: 21px 23px;
+    }
+    .rb-cover::before {
+      content: none;
+    }
+    .rb-cover::after {
+      width: 8px; left: 0; top: 0; bottom: 0;
+      background: linear-gradient(to right, rgba(255,255,255,.20), rgba(255,255,255,0));
+      border-radius: 0;
+    }
+    .ring-book .rb-title {
+      font-family: 'Noto Serif SC','SimSun',serif;
+      font-size: 19.9px; font-weight: 700; text-align: center; line-height: 1.38;
+    }
+    .rb-cat { color: inherit; opacity: .85; font-size: 11.7px; }
+    .rb-biz { color: inherit; opacity: .78; font-size: 11.7px; }
+    .rb-draft { font-size: 10.5px; }
+    .ring-book.ring-hover .rb-cover {
+      border-color: rgba(255,255,255,.55);
+      box-shadow: 0 0 0 2px rgba(27,136,238,.95), 0 18px 42px rgba(27,136,238,.32);
+      transform: translateY(-12px);
+    }
+    .ring-title-tag {
+      bottom: 48px; background: rgba(16,36,73,.9); backdrop-filter: blur(10px);
+    }
+    .ring-view-cursor {
+      background: rgba(16,36,73,.94); box-shadow: 0 10px 30px rgba(16,36,73,.22);
+    }
+    .ring-prompt { bottom: 30px; color: #71829a; letter-spacing: .08em; }
+    .ring-back { display: none !important; }
+
+    /* ===== 内页背景改用玻璃粒子版同款：浅蓝透遮罩 + 实色奶油书，整体通透、背景粒子可透出 ===== */
+    .spread-stage { z-index: 200; background: rgba(20,40,70,0.28); backdrop-filter: blur(8px); padding: 20px; perspective: 1800px; transition: opacity .3s ease, visibility .3s ease; }
+    .book-spread {
+      width: min(1120px, 96vw); height: min(740px, 88vh);
+      display: flex;
+      background: var(--page-cream);
+      border-radius: 6px;
+      box-shadow: 0 40px 100px rgba(20,40,70,0.28);
+      overflow: hidden;
+      position: relative;
+      transform-style: preserve-3d;
+    }
+    .book-spread.opening .page-left  { animation: pageLeftIn 0.78s cubic-bezier(0.23,1,0.32,1) both; }
+    .book-spread.opening .page-right { animation: pageRightIn 0.78s cubic-bezier(0.23,1,0.32,1) both; }
+    .page-left {
+      flex: 1; padding: 56px 60px;
+      background: #fcfbf7;
+      border-right: 1px solid rgba(0,0,0,0.06);
+      display: flex; flex-direction: column; justify-content: center;
+      overflow-y: auto;
+    }
+    .page-gutter { display: none; }
+    .page-right {
+      flex: 1; padding: 56px 60px;
+      background: #fcfbf7;
+      display: flex; flex-direction: column; justify-content: center; gap: 28px;
+      overflow-y: auto;
+    }
+    .page-tag {
+      display: inline-block; width: fit-content;
+      font-size: 12px; letter-spacing: 0.12em; color: var(--yingmi-blue);
+      border: 1px solid rgba(27,136,238,0.35); padding: 5px 12px; border-radius: 2px;
+      margin-bottom: 20px;
+    }
+    .page-title {
+      font-family: 'Noto Serif SC', 'SimSun', serif;
+      font-size: clamp(26px, 3vw, 34px); line-height: 1.35;
+      font-weight: 700; color: #1c1b1b; margin: 0 0 28px;
+      word-break: keep-all; overflow-wrap: break-word;
+    }
+    .page-intro {
+      font-size: 16px; line-height: 1.8; color: #4a4a4a;
+      word-break: keep-all; overflow-wrap: break-word;
+    }
+    .nw { white-space: nowrap; }
+    .metric-card {
+      background: #fff; border: 1px solid var(--gutter-color);
+      border-radius: 4px; padding: 18px 16px; text-align: left;
+      box-shadow: 0 2px 8px rgba(20,40,70,0.04);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .metric-card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(20,40,70,0.08); }
+    .metric-num {
+      font-size: 17px; font-weight: 700;
+      color: var(--yingmi-blue); line-height: 1.3; margin-bottom: 6px;
+      font-family: 'Inter', 'PingFang SC', sans-serif;
+    }
+    .metric-label { font-size: 12px; line-height: 1.5; color: #606a76; }
+    .metric-cards { display: flex; flex-direction: column; width: 100%; gap: 18px; }
+    .metric-section-title {
+      font-size: 18px; font-weight: 700; color: #1c1b1b;
+      margin: 0 0 4px; font-family: 'Noto Serif SC', 'SimSun', serif;
+    }
+    .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; }
+    .metric-empty { grid-column: 1 / -1; text-align: center; color: #9aa3ad; font-size: 14px; letter-spacing: 0.08em; padding: 40px 0; }
+    .draft-badge {
+      position: absolute; top: 18px; right: 18px; z-index: 10;
+      background: #f59e0b; color: #fff; font-size: 11px;
+      letter-spacing: 0.08em; padding: 4px 10px; border-radius: 2px;
+    }
+    /* 保留你认可的蓝色胶囊“返回案例”按钮 */
+    .spread-close {
+      position: absolute; top: 18px; left: 18px; z-index: 30;
+      height: 34px; padding: 0 15px; border-radius: 999px; gap: 7px;
+      background: rgba(27,136,238,0.10); color: #166fd0;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.2s; font-size: 16px; font-weight: 600;
+    }
+    .spread-close::after { content: &quot;返回案例&quot;; font-size: 13px; font-weight: 500; letter-spacing: 0.02em; }
+    .spread-close:hover { background: rgba(27,136,238,0.20); color: #147aca; }
+
+    @media (max-width: 768px) {
+      .book-spread { flex-direction: column; height: auto; overflow-y: auto; }
+      .page-gutter { display: none; }
+      .page-left, .page-right { padding: 36px 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .book-spread.opening .page-left, .book-spread.opening .page-right { animation: none !important; }
+    }
+    @media (max-width: 900px) {
+      .case-heading { top: 84px; }
+      .book-spread { height: min(780px,88vh); display: block; overflow-y: auto; }
+      .page-left,.page-right { padding: 62px 30px 32px; }
+      .page-right { padding-top: 30px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ring-book,.rb-cover,#particleCanvas { transition-duration: .01ms !important; }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;!-- 盈米官方导航 --&gt;
+&lt;header class=&quot;yingmi-nav&quot;&gt;
+  &lt;div class=&quot;yingmi-nav-inner&quot;&gt;
+    &lt;div class=&quot;yingmi-logo&quot;&gt;
+      &lt;div class=&quot;yingmi-logo-mark&quot;&gt;盈&lt;/div&gt;
+      &lt;span class=&quot;yingmi-logo-text&quot;&gt;盈米 AI 开放平台&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;nav class=&quot;yingmi-nav-links&quot;&gt;
+      &lt;a href=&quot;#&quot;&gt;首页&lt;/a&gt;
+      &lt;a href=&quot;#&quot;&gt;MCP&lt;/a&gt;
+      &lt;a href=&quot;#&quot;&gt;Skills&lt;/a&gt;
+      &lt;a href=&quot;#&quot;&gt;智能体&lt;/a&gt;
+      &lt;a href=&quot;#&quot; class=&quot;active&quot;&gt;客户案例&lt;/a&gt;
+    &lt;/nav&gt;
+    &lt;a href=&quot;#&quot; class=&quot;yingmi-cta&quot;&gt;开通服务&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+
+&lt;!-- Stage 1: 书架（环形展开） --&gt;
+&lt;div class=&quot;stage&quot; id=&quot;shelfStage&quot;&gt;
+  &lt;!-- 普通书架容器：环形模式不使用，仅保留空节点 --&gt;
+  &lt;div class=&quot;shelf-scroll&quot; style=&quot;display:none&quot;&gt;&lt;div class=&quot;bookshelf-track&quot; id=&quot;bookshelf&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+
+  &lt;!-- 环形展开模式 (ring)：初始为环形旋转，自动展开为横向封面书廊 --&gt;
+  &lt;div class=&quot;ring-stage&quot; id=&quot;ringStage&quot;&gt;
+    &lt;div class=&quot;ring-drag-layer&quot; id=&quot;ringDragLayer&quot;&gt;
+      &lt;div class=&quot;ring&quot; id=&quot;ring&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;button class=&quot;ring-back&quot; id=&quot;ringBack&quot;&gt;← 环形&lt;/button&gt;
+    &lt;div class=&quot;ring-prompt&quot; id=&quot;ringPrompt&quot;&gt;展开为横向书廊&lt;/div&gt;
+    &lt;div class=&quot;ring-view-cursor&quot; id=&quot;ringViewCursor&quot;&gt;查看案例&lt;/div&gt;
+    &lt;div class=&quot;ring-title-tag&quot; id=&quot;ringTitleTag&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Stage 2: 左右两栏内页（点击卡片直接进入，无封面步骤） --&gt;
+&lt;div class=&quot;stage spread-stage hidden&quot; id=&quot;spreadStage&quot; onclick=&quot;maybeCloseSpread(event)&quot;&gt;
+  &lt;div class=&quot;book-spread&quot; id=&quot;bookSpread&quot; onclick=&quot;event.stopPropagation()&quot;&gt;
+    &lt;div class=&quot;spread-close&quot; onclick=&quot;backToShelf()&quot; title=&quot;返回书廊&quot;&gt;←&lt;/div&gt;
+    &lt;div class=&quot;page-left&quot;&gt;
+      &lt;span class=&quot;page-tag&quot; id=&quot;spreadTag&quot;&gt;&lt;/span&gt;
+      &lt;h1 class=&quot;page-title&quot; id=&quot;spreadTitle&quot;&gt;&lt;/h1&gt;
+      &lt;p class=&quot;page-intro&quot; id=&quot;spreadIntro&quot;&gt;&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;page-gutter&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;page-right&quot;&gt;
+      &lt;div class=&quot;metric-cards&quot; id=&quot;metricCards&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;draft-badge hidden&quot; id=&quot;draftBadge&quot;&gt;草稿待审&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  const cases = [
+    {
+      spine: '且慢AI小顾',
+      category: '智能投顾',
+      bucket: '盈米智能体场景',
+      title: '且慢AI小顾如何为成长型投资者提供 7×24 智能投顾？',
+      intro: '且慢APP 聚集大量成长型投资者，但传统人工投顾响应慢、覆盖窄，难以服务投前、投中、投后的海量长尾问题。盈米基于 MCP 与大模型能力打造 7×24 小时智能投顾助手且慢AI小顾，用自动化问答与个性化陪伴替代人工响应瓶颈，已验证 AI 投顾在真实投资场景中的服务规模与转化效率。',
+      metrics: [
+        { num: '220万+', label: '累计解决投资者问题' },
+        { num: '17万+', label: 'AI小顾累计服务用户' },
+        { num: '95%+', label: '回答通过率' }
+      ],
+      color: '#456272',
+      coverScale: 1.12, coverAspect: 0.75,
+      spreadStyle: 1,
+      status: 'completed'
+    },
+    {
+      spine: '盈米AI图书馆',
+      category: '内容生产',
+      bucket: '盈米 Skills 应用',
+      title: '某金融机构如何用 AI 打通投教内容全链路？',
+      intro: '【待补素材】该机构有大量投教与市场素材需求，但内容从入库、创作到审核、分发环节割裂。盈米提供的方案与落地方式待 mentor 补充。',
+      metrics: [],
+      color: '#f3f0ef',
+      coverScale: 0.96, coverAspect: 0.81,
+      spreadStyle: 2,
+      status: 'draft'
+    },
+    {
+      spine: '投顾内容生产',
+      category: '智能投顾',
+      bucket: '盈米 MCP 接入',
+      title: '某头部投顾平台如何用 AI 重塑投顾报告生产？',
+      intro: '该平台服务大量投顾与终端投资者，但人工撰写投顾报告耗时长、难以规模化，优质内容供给受限。盈米提供 MCP 与大模型能力，帮助其搭建自动化报告生成流程，投顾只需确认关键参数即可产出结构化报告，把人力释放到高价值服务上。',
+      metrics: [
+        { num: '5倍', label: '投顾报告生产效率提升' },
+        { num: '1份 → 5份/天', label: '单个投顾每日报告产量' },
+        { num: '15% → 30%', label: '开户入金转化率' }
+      ],
+      color: '#1c1b1b',
+      coverScale: 1.0, coverAspect: 0.76,
+      spreadStyle: 3,
+      status: 'completed'
+    },
+    {
+      spine: '智能搜索问答',
+      category: '内容生产',
+      bucket: '盈米 MCP 接入',
+      title: '某头部搜索平台如何为金融问答补上实时数据能力？',
+      intro: '该平台每天承接海量金融问答，但通用搜索难以稳定提供实时、可溯源的金融数据，回答质量受限。盈米通过 MCP 接入实时金融数据源与检索能力，让平台在原有搜索体系中直接调用结构化金融数据，自动整理并带来源的回答。',
+      metrics: [
+        { num: '日均数十万次', label: '金融问题调用量' },
+        { num: '100%', label: '产品与业绩数据来自实时金融数据源' },
+        { num: '全程可追溯', label: '回答附带数据来源与更新时间' }
+      ],
+      color: '#2c4a59',
+      coverScale: 0.92, coverAspect: 0.78,
+      spreadStyle: 4,
+      status: 'completed'
+    },
+    {
+      spine: '金融大模型训练',
+      category: '大模型合作',
+      bucket: '盈米 MCP 接入',
+      title: '某大模型平台如何打磨出可用的金融垂类能力？',
+      intro: '【待补素材】该平台具备通用大模型能力，但金融任务对专业性与准确性要求高，需要真实金融数据与评测闭环来验证能力。盈米提供的方案与落地方式待 mentor 补充。',
+      metrics: [
+        { num: '2类评测数据', label: '评测问题集与标准答案集' },
+        { num: '2个核心环节', label: '模型评测与结果验证' },
+        { num: '1套评测闭环', label: '从问题输入到标准答案校验' }
+      ],
+      color: '#506168',
+      coverScale: 0.85, coverAspect: 0.73,
+      spreadStyle: 5,
+      status: 'draft'
+    },
+    {
+      spine: '财富健康诊断',
+      category: '财富管理',
+      bucket: '盈米 MCP 接入',
+      title: '某财富管理平台如何上线家庭财务健康诊断？',
+      intro: '【待补素材】该平台希望为家庭用户提供财务健康诊断，但缺乏将资产、负债、现金流整合为可执行建议的能力。盈米提供的方案与落地方式待 mentor 补充。',
+      metrics: [
+        { num: '2类核心分析', label: '资产负债与现金流诊断' },
+        { num: '2类家庭输入', label: '家庭收支与财富目标' },
+        { num: '1份投资建议报告', label: '从诊断延伸至配置建议' }
+      ],
+      color: '#b04b49',
+      coverScale: 0.85, coverAspect: 0.80,
+      spreadStyle: 1,
+      status: 'draft'
+    },
+    {
+      spine: '热点内容营销',
+      category: '内容生产',
+      bucket: '盈米 Skills 应用',
+      title: '某运营团队如何用 AI 把热点快速变成营销内容？',
+      intro: '【待补素材】运营团队需围绕市场热点快速产出解读与营销内容，但选题、成稿、多渠道分发耗时。盈米提供的方案与落地方式待 mentor 补充。',
+      metrics: [],
+      color: '#accbdd',
+      coverScale: 0.97, coverAspect: 0.77,
+      spreadStyle: 2,
+      status: 'draft'
+    },
+    {
+      spine: '基金转换报告',
+      category: '智能投顾',
+      bucket: '盈米 MCP 接入',
+      title: '某头部银行如何用 AI 重塑理财经理的报告工作流？',
+      intro: '【待补素材】该银行理财经理需为客户频繁制作基金转换报告，原流程依赖人工整合持仓、行情与产品信息，耗时长、易出错。盈米提供的方案与落地方式待 mentor 补充。',
+      metrics: [
+        { num: '半天 → 20分钟内', label: '报告生产时间' },
+        { num: '3类核心数据', label: '持仓、行情与产品资料一站式整合' },
+        { num: '1份完整报告', label: '覆盖配置、风险与产品对比' }
+      ],
+      color: '#9f3e3d',
+      coverScale: 1.04, coverAspect: 0.75,
+      spreadStyle: 3,
+      status: 'draft'
+    },
+    {
+      spine: '小顾账户诊断',
+      category: '智能投顾',
+      bucket: '盈米智能体场景',
+      title: '小顾账户诊断如何通过一次对话就生成整合诊断报告？',
+      intro: '投资者面对分散的持仓与复杂市场，往往不知道账户哪里有风险、该如何调整。盈米将账户诊断能力整合进小顾，覆盖多维度诊断模块，用户一次对话即可获得整合诊断报告与可执行的调整建议，把专业投顾的复盘能力普惠化。',
+      metrics: [
+        { num: '9项/9大模块', label: '家庭财务健康诊断指标或报告模块' },
+        { num: '1次对话', label: '完成账户诊断与家庭规划' },
+        { num: '1份完整HTML报告', label: '输出整合型规划报告' },
+        { num: '2条并行分析线', label: '账户诊断与家庭财务规划' }
+      ],
+      color: '#c8e7fa',
+      coverScale: 1.08, coverAspect: 0.79,
+      spreadStyle: 4,
+      status: 'completed'
+    }
+  ];
+
+  // 每本书的&quot;真实书&quot;装帧：字体、装饰样式、点缀色、书页顶边色（封面标题字体取用）
+  const shelfStyle = [
+    { font: &quot;'SimSun','Noto Serif SC',serif&quot;,                  style: 'headband', accent: '#d4af37', edge: '#e9dcc0' },
+    { font: &quot;'Microsoft YaHei',sans-serif&quot;,                    style: 'ribbon',   accent: '#b04b49', edge: '#f0e6d2' },
+    { font: &quot;'KaiTi','STKaiti',serif&quot;,                        style: 'banded',   accent: '#d4af37', edge: '#d4af37' },
+    { font: &quot;'FangSong','FangSong_GB2312',serif&quot;,             style: 'emblem',   accent: '#c8e7fa', edge: '#e9dcc0' },
+    { font: &quot;'SimHei','Heiti SC',sans-serif&quot;,                 style: 'banded',   accent: '#aebfc8', edge: '#e9dcc0' },
+    { font: &quot;'LiSu','STLisu',serif&quot;,                          style: 'headband', accent: '#f3d27a', edge: '#e9dcc0' },
+    { font: &quot;'YouYuan','YouYuan',sans-serif&quot;,                 style: 'block',    accent: '#ffffff', edge: '#f0e6d2' },
+    { font: &quot;'SimSun','Noto Serif SC',serif&quot;,                 style: 'headband', accent: '#d4af37', edge: '#e9dcc0' },
+    { font: &quot;'KaiTi','STKaiti',serif&quot;,                        style: 'ribbon',   accent: '#1b88ee', edge: '#f0e6d2' }
+  ];
+
+  let activeIndex = null;
+  let currentMode = 'ring';
+  let ringController = null;
+  let shelfHoverController = null; // 仅作 backToShelf 守卫
+  let activePreviewIndex = null;  // 仅作 backToShelf 守卫
+
+  function getTextColor(hex) {
+    const r = parseInt(hex.slice(1,3), 16);
+    const g = parseInt(hex.slice(3,5), 16);
+    const b = parseInt(hex.slice(5,7), 16);
+    const luminance = (0.299*r + 0.587*g + 0.114*b) / 255;
+    return luminance &gt; 0.62 ? '#1c1b1b' : '#ffffff';
+  }
+
+  function buildMetricCards(metrics) {
+    if (!metrics || metrics.length === 0) {
+      return '&lt;div class=&quot;metric-section-title&quot;&gt;成果与价值&lt;/div&gt;&lt;div class=&quot;metric-grid&quot;&gt;&lt;div class=&quot;metric-empty&quot;&gt;指标数据待补充&lt;/div&gt;&lt;/div&gt;';
+    }
+    const cards = metrics.map(m =&gt; {
+      const parsed = parseMetric(m.num);
+      if (parsed) {
+        return `
+        &lt;div class=&quot;metric-card&quot;&gt;
+          &lt;div class=&quot;metric-num&quot; data-count=&quot;${parsed.num}&quot; data-suffix=&quot;${parsed.suffix}&quot;&gt;0${parsed.suffix}&lt;/div&gt;
+          &lt;div class=&quot;metric-label&quot;&gt;${m.label}&lt;/div&gt;
+        &lt;/div&gt;`;
+      }
+      return `
+        &lt;div class=&quot;metric-card&quot;&gt;
+          &lt;div class=&quot;metric-num&quot;&gt;${m.num}&lt;/div&gt;
+          &lt;div class=&quot;metric-label&quot;&gt;${m.label}&lt;/div&gt;
+        &lt;/div&gt;`;
+    }).join('');
+    return `&lt;div class=&quot;metric-section-title&quot;&gt;成果与价值&lt;/div&gt;&lt;div class=&quot;metric-grid&quot;&gt;${cards}&lt;/div&gt;`;
+  }
+
+  function parseMetric(str) {
+    if (!str) return null;
+    const m = String(str).match(/^[\d,]+(\.\d+)?/);
+    if (!m) return null;
+    const num = parseFloat(m[0].replace(/,/g, ''));
+    if (isNaN(num)) return null;
+    return { num: num, suffix: String(str).slice(m[0].length) };
+  }
+
+  function animateCountUp(el) {
+    if (!el) return;
+    const target = parseFloat(el.dataset.count);
+    const suffix = el.dataset.suffix || '';
+    const dec = (el.dataset.count &amp;&amp; el.dataset.count.indexOf('.') &gt;= 0) ? el.dataset.count.split('.')[1].length : 0;
+    if (isNaN(target)) return;
+    if (window.matchMedia &amp;&amp; window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      el.textContent = (dec ? target.toFixed(dec) : Math.round(target)) + suffix;
+      return;
+    }
+    if (el._raf) cancelAnimationFrame(el._raf);
+    const dur = 1300;
+    const start = performance.now();
+    function tick(now) {
+      const p = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = target * eased;
+      el.textContent = (dec ? val.toFixed(dec) : Math.round(val)) + suffix;
+      if (p &lt; 1) el._raf = requestAnimationFrame(tick);
+      else el.textContent = (dec ? target.toFixed(dec) : Math.round(target)) + suffix;
+    }
+    el._raf = requestAnimationFrame(tick);
+  }
+
+  // 点击卡片：直接展开左右两栏内页（跳过书本封面那一步）
+  function openCase(i) {
+    activeIndex = i;
+    const c = cases[i];
+
+    document.getElementById('spreadTag').textContent = c.category;
+    document.getElementById('spreadTitle').innerHTML = wrapWords(c.title);
+    document.getElementById('spreadIntro').innerHTML = wrapWords(c.intro);
+    document.getElementById('metricCards').innerHTML = buildMetricCards(c.metrics);
+
+    const badge = document.getElementById('draftBadge');
+    badge.classList.toggle('hidden', c.status !== 'draft');
+
+    const bookSpread = document.getElementById('bookSpread');
+    bookSpread.classList.remove('opening');
+    void bookSpread.offsetWidth;
+    bookSpread.classList.add('opening');
+
+    document.getElementById('shelfStage').classList.add('hidden');
+    document.getElementById('spreadStage').classList.remove('hidden');
+    document.getElementById('spreadStage').querySelectorAll('.metric-num').forEach(animateCountUp);
+  }
+
+  // 从内页返回环形书廊
+  function backToShelf() {
+    const spread = document.getElementById('spreadStage');
+    // 清掉 GSAP 可能残留的内联 opacity/visibility，确保 .hidden 类能真正把遮罩藏起来
+    if (window.gsap) gsap.set(spread, { clearProps: 'opacity,visibility' });
+    spread.classList.add('hidden');
+    document.getElementById('shelfStage').classList.remove('hidden');
+    activeIndex = null;
+  }
+
+  function maybeCloseSpread(e) {
+    if (e.target === document.getElementById('spreadStage')) backToShelf();
+  }
+
+  window.addEventListener('keydown', (e) =&gt; {
+    if (e.key === 'Escape') {
+      if (!document.getElementById('spreadStage').classList.contains('hidden')) backToShelf();
+    }
+  });
+
+  /* 中文分词：
+     1) 先用受保护短语表把&quot;投资者/家庭财务健康诊断/可用的/对话&quot;等整体包成 nowrap；
+     2) 其余文本用 Intl.Segmenter 做词义合并（≤8字整体），长句仍可在整体间断行 */
+  const NO_BREAK = [
+    '家庭财务健康诊断', '成长型投资者', '金融垂类能力', '财富管理平台', '智能投顾',
+    '热点内容营销', '转化导向', '账户诊断', '金融数据', '知识资产', '投顾报告',
+    '银行理财', '运营团队', 'AI图书馆', '大模型平台', '成长型', '投资者', '可用的',
+    '对话', '盈米', '叩富', '百度', '且慢', '投顾', '财富', '热点', '营销', '技能',
+    '接入', '借助', '资产', '数据', '能力'
+  ];
+  function wrapWords(text) {
+    const esc = (s) =&gt; s.replace(/&amp;/g, '&amp;amp;').replace(/&lt;/g, '&amp;lt;').replace(/&gt;/g, '&amp;gt;');
+    const wrapRest = (seg) =&gt; {
+      if (typeof Intl !== 'undefined' &amp;&amp; Intl.Segmenter) {
+        try {
+          const s = new Intl.Segmenter('zh', { granularity: 'word' });
+          const CAP = 8;                        // 单原子单元最大汉字数
+          let html = '', buf = '';
+          const flush = () =&gt; { if (buf) { html += '&lt;span class=&quot;nw&quot;&gt;' + esc(buf) + '&lt;/span&gt;'; buf = ''; } };
+          for (const p of s.segment(seg)) {
+            const w = p.segment;
+            if (!p.isWordLike) { flush(); html += esc(w); continue; }   // 标点/空白：可断行
+            if (/^[\u4e00-\u9fff]+$/.test(w)) {                         // 纯汉字片段
+              if (buf.length + w.length &gt; CAP) flush();
+              buf += w;
+            } else {                                                    // 拉丁/数字：独立整体
+              flush();
+              html += '&lt;span class=&quot;nw&quot;&gt;' + esc(w) + '&lt;/span&gt;';
+            }
+          }
+          flush();
+          return html;
+        } catch (e) { /* 分词失败退回原文本 */ }
+      }
+      return esc(seg);
+    };
+    let html = '', i = 0;
+    const findNext = (from) =&gt; {
+      let best = null;
+      for (const ph of NO_BREAK) {
+        const idx = text.indexOf(ph, from);
+        if (idx &gt;= 0 &amp;&amp; (!best || idx &lt; best.idx || (idx === best.idx &amp;&amp; ph.length &gt; best.ph.length)))
+          best = { idx, ph };
+      }
+      return best;
+    };
+    while (i &lt; text.length) {
+      const m = findNext(i);
+      if (!m) { html += wrapRest(text.slice(i)); break; }
+      if (m.idx &gt; i) html += wrapRest(text.slice(i, m.idx));
+      html += '&lt;span class=&quot;nw&quot;&gt;' + esc(m.ph) + '&lt;/span&gt;';
+      i = m.idx + m.ph.length;
+    }
+    return html;
+  }
+
+  /* ===== 环形展开模式：环形旋转的书 → 自动展开为横向封面书廊 ===== */
+  function buildRingBook(c, i) {
+    const text = getTextColor(c.color);
+    const draft = c.status === 'draft' ? '&lt;span class=&quot;rb-draft&quot;&gt;草稿&lt;/span&gt;' : '';
+    return `&lt;div class=&quot;rb-cover&quot; style=&quot;--book-color:${c.color};--cover-text:${text};&quot;&gt;
+      ${draft}
+      &lt;div class=&quot;rb-cat&quot;&gt;${c.bucket}&lt;/div&gt;
+      &lt;div class=&quot;rb-title&quot;&gt;${wrapWords(c.title)}&lt;/div&gt;
+      &lt;div class=&quot;rb-biz&quot;&gt;${c.category}&lt;/div&gt;
+    &lt;/div&gt;`;
+  }
+
+  function initRingMode() {
+    const stage = document.getElementById('shelfStage');
+    const ring = document.getElementById('ring');
+    const ringStage = document.getElementById('ringStage');
+    const backBtn = document.getElementById('ringBack');
+    const viewCursor = document.getElementById('ringViewCursor');
+    const titleTag = document.getElementById('ringTitleTag');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const N = cases.length;
+    const RADIUS = 300;              // 放大卡片后仍让初始环形完整留在视口内
+    const H_GAP = 460;              // 卡片放大 15% 后同步扩大环形半径与水平间距
+    const STEP = 360 / N;
+    const LOOP_W = N * H_GAP;
+
+    const cardEls = [];
+    ring.innerHTML = '';
+    cases.forEach((c, i) =&gt; {
+      const el = document.createElement('article');
+      el.className = 'ring-book';
+      const angle = i * STEP;
+      const hx = (i - (N - 1) / 2) * H_GAP;
+      el.style.setProperty('--a', angle + 'deg');
+      el.style.setProperty('--r', RADIUS + 'px');
+      el.style.setProperty('--hx', hx + 'px');
+      el.innerHTML = buildRingBook(c, i);
+      ring.appendChild(el);
+      cardEls.push(el);
+    });
+    stage.classList.remove('ring-open', 'ring-settled');
+
+    let ringAngle = 0, spinning = true, rafId = null;
+    let isOpen = false, scroll = 0, targetScroll = 0;
+    const AUTO_SPEED = 0.35;
+    let isDown = false, startX = 0, dragStartScroll = 0;
+    let hoveredIndex = -1, lastPX = -100, lastPY = -100;
+    let loopRafId = null, settleTimer = null, bend = 0, prevScroll = 0;
+
+    function spin() {
+      if (!spinning) return;
+      ringAngle += 3; // 顺时针（展开前快速自转，字模糊到看不清）
+      ring.style.transform = `rotate(${ringAngle}deg)`;
+      rafId = requestAnimationFrame(spin);
+    }
+
+    function layoutLoop() {
+      const half = window.innerWidth / 2;
+      // 先确定正中心（正面）卡片：apx 最小的那个
+      let frontIndex = 0, frontAp = Infinity;
+      for (let i = 0; i &lt; N; i++) {
+        let x = (i * H_GAP + scroll) % LOOP_W;
+        if (x &lt; -LOOP_W / 2) x += LOOP_W;
+        if (x &gt;= LOOP_W / 2) x -= LOOP_W;
+        let px = x / half;
+        if (px &gt; 1.5) px = 1.5; else if (px &lt; -1.5) px = -1.5;
+        const apx = Math.abs(px);
+        if (apx &lt; frontAp) { frontAp = apx; frontIndex = i; }
+      }
+      for (let i = 0; i &lt; N; i++) {
+        let x = (i * H_GAP + scroll) % LOOP_W;
+        if (x &lt; -LOOP_W / 2) x += LOOP_W;
+        if (x &gt;= LOOP_W / 2) x -= LOOP_W;
+        let px = x / half;
+        if (px &gt; 1.5) px = 1.5; else if (px &lt; -1.5) px = -1.5;
+        const apx = Math.abs(px);
+        // 凸形弧形：中间最高最前最大，两侧向下、向后、缩小；卡片间保留可见间距
+        const ry = (-px * 12).toFixed(2);       // 轻微侧转，让投影宽度尽量接近真实宽度
+        let sc = (1 - 0.22 * apx) * 1.16;       // 默认即旧 hover 大小，两侧随距离明显缩小
+        const tz = (100 - apx * 480).toFixed(1); // 中心 +100px 靠前，边缘大幅后退
+        const ty = (-apx * apx * 120).toFixed(1); // 两侧向上翘，中心最低：新卡片从左上方滑入正中心（非左下方）
+        let op = Math.max(0.25, 1 - apx * 0.45);
+        const sy = (1 - bend).toFixed(3);
+        const el = cardEls[i];
+        // hover 后放大：仅当「正面卡片 + 被 hover」时，在当前放大基础上再缩小 30%（解决正面 hover 太大）
+        if (i === hoveredIndex) {
+          if (i === frontIndex) sc *= 1.12 * 0.7;
+          else sc *= 1.12;
+          op = 1;
+        }
+        el.style.setProperty('--hx', x.toFixed(1) + 'px');
+        el.style.setProperty('--ty', ty + 'px');
+        el.style.setProperty('--ry', ry + 'deg');
+        el.style.setProperty('--sc', sc.toFixed(3));
+        el.style.setProperty('--tz', tz + 'px');
+        el.style.setProperty('--op', op.toFixed(3));
+        el.style.setProperty('--sy', sy);
+        el.style.zIndex = Math.round(1000 - apx * 200) + (i === hoveredIndex ? 600 : 0);
+      }
+    }
+
+    function loopTick() {
+      if (!isOpen) return;
+      // 打开后不再自动漂移：书本稳定停在视口，点击/悬停命中更可靠（对齐“之前的设计”）
+      const easing = isDown ? 0.22 : 0.075;
+      scroll += (targetScroll - scroll) * easing;
+      const speed = Math.abs(scroll - prevScroll);
+      prevScroll = scroll;
+      bend = Math.min(0.16, speed * 0.014);
+      if (hoveredIndex &gt;= 0) {
+        const hx = parseFloat(cardEls[hoveredIndex].style.getPropertyValue('--hx')) || 0;
+        titleTag.style.left = (window.innerWidth / 2 + hx) + 'px';
+      }
+      layoutLoop();
+      loopRafId = requestAnimationFrame(loopTick);
+    }
+
+    function openRing() {
+      if (isOpen) return;
+      isOpen = true;
+      spinning = false;
+      cancelAnimationFrame(rafId);
+      clearTimeout(autoOpenTimer);
+      ring.style.transition = 'transform 0.5s cubic-bezier(0.16,1,0.3,1)';
+      ring.style.transform = 'rotate(0deg)';
+      stage.classList.add('ring-open');
+      scroll = 0; targetScroll = 0;
+      layoutLoop();
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(() =&gt; {
+        if (!isOpen) return;
+        stage.classList.add('ring-settled');
+        if (!reduceMotion) loopTick();
+      }, reduceMotion ? 0 : 500);
+    }
+
+    function closeRing() {
+      if (!isOpen) return;
+      isOpen = false;
+      clearTimeout(settleTimer);
+      cancelAnimationFrame(loopRafId);
+      stage.classList.remove('ring-settled');
+      stage.classList.remove('ring-open');
+      scroll = 0; targetScroll = 0;
+      hideHover();
+      cardEls.forEach((el, i) =&gt; {
+        el.style.setProperty('--hx', (i - (N - 1) / 2) * H_GAP + 'px');
+      });
+      spinning = true;
+      ring.style.transition = 'none';
+      ring.style.transform = `rotate(${ringAngle}deg)`;
+      if (!reduceMotion) spin();
+    }
+
+    function showHover(i) {
+      hoveredIndex = i;
+      titleTag.textContent = cases[i].spine || cases[i].title;
+      viewCursor.style.transform = `translate(${lastPX}px, ${lastPY}px) translate(-50%,-50%)`;
+      viewCursor.classList.add('visible');
+      titleTag.classList.add('visible');
+      cardEls[i].classList.add('ring-hover');
+      if (reduceMotion) layoutLoop();
+    }
+    function hideHover() {
+      if (hoveredIndex &gt;= 0) cardEls[hoveredIndex]?.classList.remove('ring-hover');
+      hoveredIndex = -1;
+      viewCursor.classList.remove('visible');
+      titleTag.classList.remove('visible');
+      if (reduceMotion) layoutLoop();
+    }
+
+    cardEls.forEach((el, i) =&gt; {
+      el.addEventListener('pointerenter', () =&gt; { if (isOpen) showHover(i); });
+      el.addEventListener('pointerleave', () =&gt; { if (hoveredIndex === i) hideHover(); });
+      el.addEventListener('click', () =&gt; {
+        if (isOpen) openCase(i);
+        else openRing();
+      });
+    });
+    backBtn.addEventListener('click', (e) =&gt; { e.stopPropagation(); closeRing(); });
+
+    let ringPointerId = null, ringMoved = false, startY = 0;
+    const onDown = (e) =&gt; {
+      if (!isOpen) { openRing(); return; }
+      isDown = false; ringMoved = false;
+      ringPointerId = e.pointerId;
+      startX = e.pageX; startY = e.pageY; dragStartScroll = targetScroll;
+    };
+    const onUp = () =&gt; { isDown = false; ringMoved = false; ringPointerId = null; };
+    const onCancel = () =&gt; { isDown = false; ringMoved = false; ringPointerId = null; };
+    const onMove = (e) =&gt; {
+      lastPX = e.pageX; lastPY = e.pageY;
+      if (hoveredIndex &gt;= 0) viewCursor.style.transform = `translate(${e.pageX}px,${e.pageY}px) translate(-50%,-50%)`;
+      // 仅在发生实际拖拽位移后才捕获指针，避免按下即捕获吞掉书本的 click 事件
+      if (ringPointerId !== null &amp;&amp; !isDown) {
+        const dist = Math.hypot(e.pageX - startX, e.pageY - startY);
+        if (dist &gt; 6) { isDown = true; ringMoved = true; ringStage.setPointerCapture?.(e.pointerId); }
+      }
+      if (isDown &amp;&amp; isOpen) targetScroll = dragStartScroll + (e.pageX - startX);
+    };
+    const onWheel = (e) =&gt; {
+      if (!isOpen) { openRing(); return; }
+      const delta = Math.abs(e.deltaX) &gt; Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      targetScroll -= delta;   // 自然滚动：向右滑(deltaX&lt;0)→scroll增大→左书呈现，与拖拽一致
+      e.preventDefault();
+    };
+    const onLeave = () =&gt; { if (hoveredIndex &gt;= 0) hideHover(); };
+
+    ringStage.addEventListener('pointerdown', onDown);
+    ringStage.addEventListener('wheel', onWheel, { passive: false });
+    ringStage.addEventListener('pointerleave', onLeave);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onCancel);
+    window.addEventListener('pointermove', onMove);
+
+    let autoOpenTimer = null;
+    if (reduceMotion) {
+      openRing();
+    } else {
+      spin();
+      autoOpenTimer = setTimeout(openRing, 700);   // 短暂快速自转后自动展开，无需用户点击
+    }
+
+    return {
+      openRing, closeRing,
+      destroy() {
+        cancelAnimationFrame(rafId);
+        cancelAnimationFrame(loopRafId);
+        clearTimeout(settleTimer);
+        clearTimeout(autoOpenTimer);
+        ringStage.removeEventListener('pointerdown', onDown);
+        ringStage.removeEventListener('wheel', onWheel);
+        ringStage.removeEventListener('pointerleave', onLeave);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onCancel);
+        window.removeEventListener('pointermove', onMove);
+        stage.classList.remove('ring-open', 'ring-settled');
+        ring.innerHTML = '';
+        hideHover();
+      }
+    };
+  }
+
+  // ===== 启动：仅环形展开模式 =====
+  function startRing() {
+    const stage = document.getElementById('shelfStage');
+    stage.classList.add('ring-mode');
+    ringController = initRingMode();
+  }
+  window.addEventListener('DOMContentLoaded', startRing);
+&lt;/script&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+  /* 方案 B 增强层：浏览态无信息预览，点击后聚焦原有案例摘要 */
+  (() =&gt; {
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function addShell() {
+      document.body.insertAdjacentHTML('afterbegin', `
+        &lt;canvas id=&quot;particleCanvas&quot; aria-hidden=&quot;true&quot;&gt;&lt;/canvas&gt;`);
+    }
+    function initParticles() {
+      const canvas = document.getElementById('particleCanvas');
+      const ctx = canvas.getContext('2d');
+      const pointer = { x:-9999, y:-9999, active:false };
+      const palette = [
+        [43,111,245], [44,198,224], [108,91,230],
+        [239,120,163], [244,165,86], [61,151,236]
+      ];
+      let w=0, h=0, raf=0, focused=false;
+      let waveParticles=[], wordParticles=[];
+
+      const colorFor = (index, alpha) =&gt; {
+        const c = palette[index % palette.length];
+        return `rgba(${c[0]},${c[1]},${c[2]},${alpha})`;
+      };
+
+      function buildWave() {
+        waveParticles = Array.from({length: 3600}, (_,i) =&gt; {
+          const t = Math.random();
+          const band = (Math.random()+Math.random()+Math.random()-1.5) / 1.5;
+          return {
+            t, band, strand:i%3, phase: Math.random()*Math.PI*2,
+            speed: .000012 + Math.random()*.000022,
+            size: .65 + Math.random()*1.2,
+            color: (Math.floor(t*9) + (i%3)*2) % palette.length,
+            alpha: .24 + Math.random()*.44
+          };
+        });
+      }
+
+      function buildWord() {
+        const mask = document.createElement('canvas');
+        const mctx = mask.getContext('2d',{willReadFrequently:true});
+        mask.width = Math.max(1,Math.round(w));
+        mask.height = Math.max(1,Math.round(h));
+        const fontSize = Math.min(190, Math.max(118,w*.145));
+        mctx.clearRect(0,0,w,h);
+        mctx.fillStyle='#000';
+        mctx.font=`800 ${fontSize}px &quot;Microsoft YaHei&quot;,&quot;PingFang SC&quot;,sans-serif`;
+        mctx.textAlign='center';
+        mctx.textBaseline='middle';
+        mctx.fillText('盈米',w*.5,h*.18);
+        const data=mctx.getImageData(0,0,mask.width,mask.height).data;
+        const step=w&lt;900?7:6;
+        const points=[];
+        for(let y=0;y&lt;mask.height;y+=step){
+          for(let x=0;x&lt;mask.width;x+=step){
+            if(data[(y*mask.width+x)*4+3]&gt;120 &amp;&amp; Math.random()&gt;.08){
+              points.push({
+                bx:x+(Math.random()-.5)*2.5, by:y+(Math.random()-.5)*2.5,
+                x, y, vx:0, vy:0,
+                size:.7+Math.random()*1.15,
+                color: Math.floor((x/w)*palette.length+Math.random()*1.5),
+                alpha:.48+Math.random()*.42,
+                phase:Math.random()*Math.PI*2
+              });
+            }
+          }
+        }
+        wordParticles=points;
+      }
+
+      function resize() {
+        const dpr=Math.min(devicePixelRatio||1,1.5);
+        w=canvas.clientWidth; h=canvas.clientHeight;
+        canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
+        ctx.setTransform(dpr,0,0,dpr,0,0);
+        buildWave(); buildWord();
+      }
+
+      function repel(x,y,radius,strength) {
+        if(!pointer.active) return {x,y};
+        const dx=x-pointer.x, dy=y-pointer.y;
+        const dist=Math.hypot(dx,dy);
+        if(dist&gt;=radius || dist&lt;.01) return {x,y};
+        const force=(1-dist/radius)*strength;
+        return {x:x+(dx/dist)*force,y:y+(dy/dist)*force};
+      }
+
+      function draw(now) {
+        ctx.clearRect(0,0,w,h);
+        const time=reduceMotion?0:now;
+
+        waveParticles.forEach((p,i)=&gt;{
+          const t=(p.t+time*p.speed)%1;
+          const x=t*(w+240)-120;
+          const envelope=.42+.58*Math.sin(Math.PI*t);
+          const braid=(p.strand-1)*28*Math.cos(t*Math.PI*2.15-time*.00028);
+          const center=h*.72
+            + Math.sin((t-.5)*Math.PI*1.55)*78*envelope
+            + Math.sin(t*Math.PI*3.1-time*.00022)*20
+            + braid;
+          let y=center+p.band*(30+48*Math.abs(t-.5))+Math.sin(time*.0006+p.phase)*4;
+          const moved=repel(x,y,125,74);
+          const edge=Math.max(.18,1-Math.abs(t-.5)*1.72);
+          ctx.beginPath();
+          ctx.fillStyle=colorFor(p.color,p.alpha*edge*(focused?.42:1));
+          ctx.arc(moved.x,moved.y,p.size,0,Math.PI*2);
+          ctx.fill();
+        });
+
+        wordParticles.forEach((p,i)=&gt;{
+          if(pointer.active&amp;&amp;!focused){
+            const dx=p.x-pointer.x,dy=p.y-pointer.y,dist=Math.hypot(dx,dy);
+            if(dist&lt;135&amp;&amp;dist&gt;.01){
+              const force=(1-dist/135)*1.85;
+              p.vx+=(dx/dist)*force;
+              p.vy+=(dy/dist)*force;
+            }
+          }
+          p.vx+=(p.bx-p.x)*.035; p.vy+=(p.by-p.y)*.035;
+          p.vx*=.88; p.vy*=.88;
+          p.x+=p.vx; p.y+=p.vy;
+          const shimmer=.78+Math.sin(time*.0012+p.phase)*.22;
+          ctx.beginPath();
+          ctx.fillStyle=colorFor(p.color,p.alpha*shimmer*(focused?.52:1));
+          ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+          ctx.fill();
+        });
+
+        if(!reduceMotion) raf=requestAnimationFrame(draw);
+      }
+
+      const setFocused=value=&gt;{focused=value;};
+      addEventListener('resize',resize);
+      addEventListener('pointermove',e=&gt;{
+        pointer.x=e.clientX; pointer.y=e.clientY-64; pointer.active=true;
+      },{passive:true});
+      document.addEventListener('pointerleave',()=&gt;{pointer.active=false;});
+      resize(); draw(0);
+      return {setFocused};
+    }
+    function initClickScene(particles){
+      const spread=document.getElementById('spreadStage');
+      const card=document.getElementById('bookSpread');
+      const shelf=document.getElementById('shelfStage');
+      const syncRingState=()=&gt;{
+        document.body.classList.toggle('ring-expanded',shelf.classList.contains('ring-open'));
+      };
+      const ringObserver=new MutationObserver(syncRingState);
+      ringObserver.observe(shelf,{attributes:true,attributeFilter:['class']});
+      syncRingState();
+      const observer=new MutationObserver(()=&gt;{
+        const open=!spread.classList.contains('hidden');
+        document.body.classList.toggle('case-focused',open);
+        particles.setFocused(open);
+        if(open&amp;&amp;window.gsap&amp;&amp;!reduceMotion){
+          const tl=gsap.timeline({defaults:{ease:'power3.out'}});
+          // 注意：舞台(spread)的显隐只由 .hidden 类 + CSS 控制，这里不碰它的 opacity/visibility，
+          // 否则 GSAP 写入的内联样式会盖掉 .hidden，导致关闭后遮罩消不掉、点不了别的书
+          tl.fromTo(card,{y:46,scale:.92,rotationX:4},{y:0,scale:1,rotationX:0,duration:.72},0)
+            .fromTo('.page-left &gt; *',{y:18,autoAlpha:0},{y:0,autoAlpha:1,duration:.48,stagger:.07},.22)
+            .fromTo('.page-right .metric-card',{x:24,autoAlpha:0},{x:0,autoAlpha:1,duration:.42,stagger:.08},.3);
+        } else if(open&amp;&amp;!reduceMotion) {
+          card.animate(
+            [{transform:'translateY(46px) scale(.92)',opacity:.2},{transform:'translateY(0) scale(1)',opacity:1}],
+            {duration:720,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'}
+          );
+          [...document.querySelectorAll('.page-left &gt; *,.page-right .metric-card')].forEach((el,i)=&gt;{
+            el.animate(
+              [{transform:'translateY(16px)',opacity:0},{transform:'translateY(0)',opacity:1}],
+              {duration:430,delay:160+i*55,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'}
+            );
+          });
+        }
+      });
+      observer.observe(spread,{attributes:true,attributeFilter:['class']});
+      document.getElementById('ringViewCursor').textContent='点击聚焦';
+      document.getElementById('ringPrompt').textContent='拖动浏览 · 点击查看';
+      document.querySelectorAll('.ring-book').forEach((card,i)=&gt;{
+        card.tabIndex=0;card.setAttribute('role','button');
+        card.setAttribute('aria-label',`打开案例：${cases[i].spine}`);
+        card.addEventListener('keydown',e=&gt;{
+          if(e.key==='Enter'||e.key===' '){e.preventDefault();openCase(i);}
+        });
+      });
+    }
+    addEventListener('DOMContentLoaded',()=&gt;{
+      addShell();
+      const particles=initParticles();
+      requestAnimationFrame(()=&gt;initClickScene(particles));
+      if(new URLSearchParams(location.search).get('qa')==='open'){
+        requestAnimationFrame(()=&gt;requestAnimationFrame(()=&gt;openCase(0)));
+      }
+    });
+  })();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+    <iframe id="f-classic" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;环形展开 · 客户案例 | 盈米 AI 开放平台&lt;/title&gt;
+  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+  &lt;style&gt;
+    :root {
+      --yingmi-blue: #1b88ee;
+      --yingmi-blue-dark: #147aca;
+      --page-cream: #fffdf8;
+      --page-cream-left: #fefbf3;
+      --gutter-color: #e8e4dc;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at center, #def0f9 0%, #c5e4f7 100%);
+      font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      color: #1c1b1b;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* --- 盈米官方导航 --- */
+    .yingmi-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      height: 64px;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .yingmi-nav-inner {
+      width: 100%; max-width: 1200px;
+      padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .yingmi-logo { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .yingmi-logo-mark {
+      width: 32px; height: 32px; border-radius: 4px;
+      background: var(--yingmi-blue);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 18px;
+    }
+    .yingmi-logo-text { font-size: 17px; font-weight: 600; color: #1c1b1b; letter-spacing: -0.02em; }
+    .yingmi-nav-links { display: flex; align-items: center; gap: 32px; }
+    .yingmi-nav-links a {
+      font-size: 15px; color: #606a76; text-decoration: none;
+      transition: color 0.2s; padding-bottom: 2px;
+    }
+    .yingmi-nav-links a:hover { color: var(--yingmi-blue); }
+    .yingmi-nav-links a.active { color: var(--yingmi-blue); font-weight: 600; border-bottom: 2px solid var(--yingmi-blue); }
+    .yingmi-cta {
+      font-size: 14px; color: #fff; background: var(--yingmi-blue);
+      padding: 8px 18px; border-radius: 4px; text-decoration: none;
+      transition: background 0.2s;
+    }
+    .yingmi-cta:hover { background: var(--yingmi-blue-dark); }
+
+    /* --- 舞台 --- */
+    .stage {
+      position: fixed; inset: 0; top: 64px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      transition: opacity 0.7s cubic-bezier(0.23,1,0.32,1), visibility 0.7s;
+    }
+    .stage.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    /* ===== 封面舞台（点击案例查看） ===== */
+    .cover-stage { z-index: 100; perspective: 1400px; }
+    .cover-wrapper {
+      --cover-base-h: min(70vh, 640px);
+      --cover-scale: 1;
+      --cover-aspect: 0.75;
+      height: calc(var(--cover-base-h) * var(--cover-scale));
+      aspect-ratio: var(--cover-aspect);
+      max-width: 92vw;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateY(-18deg) rotateX(4deg);
+      transition: transform 0.8s cubic-bezier(0.23,1,0.32,1);
+      cursor: pointer;
+    }
+    .cover-wrapper:hover { transform: rotateY(0deg) rotateX(0deg) scale(1.02); }
+    .cover-wrapper.flipping {
+      transform-origin: left center !important;
+      transform: rotateY(-172deg) !important;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.85s cubic-bezier(0.23,1,0.32,1), opacity 0.45s ease 0.4s !important;
+    }
+    .cover-face {
+      position: absolute; inset: 0;
+      border-radius: 4px 10px 10px 4px;
+      overflow: hidden;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.28);
+      backface-visibility: hidden;
+    }
+    .cover-front {
+      transform: translateZ(28px);
+      background: var(--book-color);
+      display: flex; align-items: center; justify-content: center;
+      padding: 0; overflow: hidden;
+    }
+    .cover-back {
+      transform: translateZ(-28px) rotateY(180deg);
+      background: var(--book-color);
+    }
+    .cover-spine-side {
+      position: absolute; top: 0; bottom: 0; left: 0; width: 56px;
+      transform: rotateY(-90deg); transform-origin: left;
+      background: linear-gradient(to right, rgba(0,0,0,0.18), rgba(0,0,0,0)), var(--book-color);
+      border-radius: 4px 0 0 4px;
+    }
+    .ornament-frame {
+      width: 100%; height: 100%;
+      border: 2px solid rgba(255,255,255,0.75);
+      padding: 28px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+    .ornament-frame.dark-border { border-color: rgba(28,27,27,0.35); }
+    .corner-ornament {
+      position: absolute; width: 28px; height: 28px;
+      border: 2px solid currentColor; opacity: 0.7;
+    }
+    .corner-ornament.tl { top: 6px; left: 6px; border-right: none; border-bottom: none; }
+    .corner-ornament.tr { top: 6px; right: 6px; border-left: none; border-bottom: none; }
+    .corner-ornament.bl { bottom: 6px; left: 6px; border-right: none; border-top: none; }
+    .corner-ornament.br { bottom: 6px; right: 6px; border-left: none; border-top: none; }
+    .center-ornament {
+      position: absolute; left: 50%; transform: translateX(-50%);
+      width: 60px; height: 2px; background: currentColor; opacity: 0.5;
+    }
+    .center-ornament.top { top: 14px; }
+    .center-ornament.bottom { bottom: 14px; }
+    .cover-category {
+      font-size: 12px; letter-spacing: 0.2em; opacity: 0.85;
+      margin-bottom: 36px; font-weight: 500;
+    }
+    .cover-title {
+      font-family: 'Noto Serif SC', 'SimSun', serif;
+      font-size: clamp(22px, 2.6vw, 32px);
+      line-height: 1.45;
+      font-weight: 700;
+      margin: 0 0 28px;
+    }
+    .cover-divider {
+      width: 50px; height: 2px; background: currentColor; opacity: 0.5; margin-bottom: 28px;
+    }
+    .cover-sub {
+      font-size: 13px; letter-spacing: 0.08em; opacity: 0.8;
+    }
+    .cover-hint {
+      position: absolute; bottom: 28px;
+      font-size: 12px; letter-spacing: 0.1em; color: #606a76;
+    }
+    .back-link {
+      position: absolute; top: 28px; left: 28px;
+      font-size: 13px; color: #606a76; cursor: pointer;
+      display: flex; align-items: center; gap: 6px;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--yingmi-blue); }
+
+    /* ===== 翻开内页舞台 ===== */
+    .spread-stage { z-index: 200; background: rgba(0,0,0,0.42); backdrop-filter: blur(8px); padding: 20px; perspective: 1800px; }
+    .book-spread {
+      width: min(1120px, 96vw); height: min(740px, 88vh);
+      display: flex;
+      background: var(--page-cream);
+      border-radius: 6px;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.32);
+      overflow: hidden;
+      position: relative;
+      transform-style: preserve-3d;
+    }
+    .book-spread.opening .page-left  { animation: pageLeftIn 0.78s cubic-bezier(0.23,1,0.32,1) both; }
+    .book-spread.opening .page-right { animation: pageRightIn 0.78s cubic-bezier(0.23,1,0.32,1) both; }
+    @keyframes pageLeftIn {
+      from { opacity: 0; transform: rotateY(34deg); transform-origin: right center; }
+      to   { opacity: 1; transform: rotateY(0deg); }
+    }
+    @keyframes pageRightIn {
+      from { opacity: 0; transform: rotateY(-34deg); transform-origin: left center; }
+      to   { opacity: 1; transform: rotateY(0deg); }
+    }
+    .page-left {
+      flex: 1; padding: 56px 60px;
+      background: #fcfbf7;
+      border-right: 1px solid rgba(0,0,0,0.06);
+      display: flex; flex-direction: column; justify-content: center;
+      overflow-y: auto;
+    }
+    .page-gutter { display: none; }
+    .page-right {
+      flex: 1; padding: 56px 60px;
+      background: #fcfbf7;
+      display: flex; flex-direction: column; justify-content: center; gap: 28px;
+      overflow-y: auto;
+    }
+    .page-tag {
+      display: inline-block; width: fit-content;
+      font-size: 12px; letter-spacing: 0.12em; color: var(--yingmi-blue);
+      border: 1px solid rgba(27,136,238,0.35); padding: 5px 12px; border-radius: 2px;
+      margin-bottom: 20px;
+    }
+    .page-title {
+      font-family: 'Noto Serif SC', 'SimSun', serif;
+      font-size: clamp(26px, 3vw, 34px); line-height: 1.35;
+      font-weight: 700; color: #1c1b1b; margin: 0 0 28px;
+      word-break: keep-all; overflow-wrap: break-word;
+    }
+    .page-intro {
+      font-size: 16px; line-height: 1.8; color: #4a4a4a;
+      word-break: keep-all; overflow-wrap: break-word;
+    }
+    .nw { white-space: nowrap; }
+    .metric-card {
+      background: #fff; border: 1px solid var(--gutter-color);
+      border-radius: 4px; padding: 18px 16px; text-align: left;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .metric-card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,0.06); }
+    .metric-num {
+      font-size: 17px; font-weight: 700;
+      color: var(--yingmi-blue); line-height: 1.3; margin-bottom: 6px;
+      font-family: 'Inter', 'PingFang SC', sans-serif;
+    }
+    .metric-label { font-size: 12px; line-height: 1.5; color: #606a76; }
+    .metric-cards { display: flex; flex-direction: column; width: 100%; gap: 18px; }
+    .metric-section-title {
+      font-size: 18px; font-weight: 700; color: #1c1b1b;
+      margin: 0 0 4px; font-family: 'Noto Serif SC', 'SimSun', serif;
+    }
+    .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; }
+    .metric-empty { grid-column: 1 / -1; text-align: center; color: #9aa3ad; font-size: 14px; letter-spacing: 0.08em; padding: 40px 0; }
+    .draft-badge {
+      position: absolute; top: 18px; right: 18px; z-index: 10;
+      background: #f59e0b; color: #fff; font-size: 11px;
+      letter-spacing: 0.08em; padding: 4px 10px; border-radius: 2px;
+    }
+    .spread-close {
+      position: absolute; top: 18px; left: 18px; z-index: 10;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(0,0,0,0.06); color: #606a76;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.2s; font-size: 18px;
+    }
+    .spread-close:hover { background: rgba(0,0,0,0.12); color: #1c1b1b; }
+
+    @media (max-width: 768px) {
+      .cover-wrapper { height: calc(min(58vh, 380px) * var(--cover-scale)); max-width: 90vw; }
+      .book-spread { flex-direction: column; height: auto; overflow-y: auto; }
+      .page-gutter { display: none; }
+      .page-left, .page-right { padding: 36px 28px; }
+      .yingmi-nav-links { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cover-wrapper.flipping { transition: opacity 0.3s ease !important; transform: none !important; }
+      .book-spread.opening .page-left, .book-spread.opening .page-right { animation: none !important; }
+    }
+
+    /* ===== 环形展开模式 (ring) ===== */
+    .ring-stage { display: none; position: absolute; inset: 0; z-index: 5; overflow: hidden; }
+    #shelfStage.ring-mode .ring-stage { display: block; }
+    #shelfStage.ring-mode .hint,
+    #shelfStage.ring-mode .shelf-scroll,
+    #shelfStage.ring-mode .shelf-base-bar { display: none !important; }
+
+    .ring-drag-layer {
+      position: absolute; left: 50%; top: 50%;
+      width: 0; height: 0; transform: translate(-50%, -50%);
+      perspective: 1600px; perspective-origin: 50% 50%;
+      will-change: transform; user-select: none;
+    }
+    .ring {
+      position: absolute; left: 0; top: 0;
+      width: 0; height: 0; transform-origin: 0 0;
+      transform-style: preserve-3d; will-change: transform;
+    }
+    .ring-book {
+      position: absolute; left: 0; top: 0;
+      width: 280px; height: 196px;
+      margin-left: -140px; margin-top: -98px;
+      transform: rotate(var(--a)) translateX(var(--r));
+      transform-style: preserve-3d;
+      transition: transform 1.15s cubic-bezier(0.16,1,0.3,1), opacity 0.6s ease;
+      cursor: pointer; will-change: transform;
+    }
+    /* 展开态：凸形弧形轮播（中间最高最前最大，两侧向后、向下、缩小；卡片有间距不重叠） */
+    #shelfStage.ring-open .ring-book {
+      transform: translateX(var(--hx)) translateY(var(--ty,0px)) translateZ(var(--tz,0px)) rotateY(var(--ry,0deg)) scale(var(--sc,1)) scaleY(var(--sy,1));
+      opacity: var(--op, 1);
+    }
+    #shelfStage.ring-settled .ring-book { transition: none; }
+    /* 悬停放大提示：蓝色描边 + 抬升阴影，配合 layoutLoop 的 --sc 放大，告知用户当前可点击的书 */
+    .ring-book.ring-hover .rb-cover {
+      box-shadow: 0 0 0 2px rgba(27,136,238,0.95), 0 18px 42px rgba(27,136,238,0.32);
+      border-color: rgba(255,255,255,0.55);
+      transform: translateY(-12px);
+    }
+
+    .rb-cover {
+      position: absolute; inset: 0;
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0) 42%), var(--book-color, #2c41a0);
+      color: var(--cover-text, #fff);
+      box-shadow: 0 12px 34px rgba(20,30,50,0.24);
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 20px;
+      border: 1px solid rgba(255,255,255,0.16);
+      transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .rb-cover::after {
+      content: &quot;&quot;; position: absolute; left: 0; top: 0; bottom: 0; width: 8px;
+      background: linear-gradient(to right, rgba(255,255,255,0.20), rgba(255,255,255,0));
+    }
+    .rb-cat {
+      font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+      opacity: 0.85; font-family: 'Inter','PingFang SC',sans-serif;
+    }
+    .ring-book .rb-title {
+      margin-top: 0;
+      writing-mode: horizontal-tb; text-orientation: mixed;
+      font-family: 'Noto Serif SC','SimSun',serif;
+      font-weight: 700; font-size: 17px; line-height: 1.38; letter-spacing: 0.02em;
+      text-align: center;
+      display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical;
+      -webkit-box-pack: center; overflow: hidden;
+      word-break: keep-all; overflow-wrap: break-word;
+    }
+    .rb-biz {
+      margin-top: 0; font-size: 10px; letter-spacing: 0.1em; opacity: 0.78;
+      font-family: 'Inter','PingFang SC',sans-serif;
+    }
+    .rb-draft {
+      position: absolute; right: 10px; top: 10px;
+      font-size: 9px; padding: 2px 7px; border-radius: 999px;
+      background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.3);
+      font-family: 'Inter','PingFang SC',sans-serif;
+    }
+
+    .ring-back {
+      position: absolute; right: 26px; top: 50%; transform: translateY(-50%);
+      z-index: 20; display: none;
+      padding: 8px 16px; border-radius: 999px;
+      background: #111; color: #fff; border: none; cursor: pointer;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+    }
+    #shelfStage.ring-open .ring-back { display: block; }
+
+    .ring-prompt {
+      position: absolute; left: 50%; bottom: 56px; transform: translateX(-50%);
+      z-index: 20; font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+      color: #606a76; pointer-events: none; transition: opacity .4s ease;
+    }
+    #shelfStage.ring-open .ring-prompt { opacity: 0; }
+
+    .ring-view-cursor {
+      position: fixed; left: 0; top: 0; z-index: 200;
+      display: flex; align-items: center; gap: 6px;
+      padding: 9px 15px; border-radius: 999px;
+      background: #111; color: #fff;
+      font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      pointer-events: none; white-space: nowrap;
+      opacity: 0; transform: translate(-120px,-120px) translate(-50%,-50%);
+      transition: opacity .2s ease, transform .1s linear;
+    }
+    .ring-view-cursor.visible { opacity: 1; }
+    .ring-view-cursor::after { content: '↗'; font-size: 12px; }
+    .ring-title-tag {
+      position: fixed; bottom: 92px; left: 50%; z-index: 200;
+      transform: translateX(-50%);
+      padding: 7px 16px; border-radius: 999px;
+      background: #111; color: #fff;
+      font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      pointer-events: none; white-space: nowrap; opacity: 0; transition: opacity .25s ease;
+    }
+    .ring-title-tag.visible { opacity: 1; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;!-- 盈米官方导航 --&gt;
+&lt;header class=&quot;yingmi-nav&quot;&gt;
+  &lt;div class=&quot;yingmi-nav-inner&quot;&gt;
+    &lt;div class=&quot;yingmi-logo&quot;&gt;
+      &lt;div class=&quot;yingmi-logo-mark&quot;&gt;盈&lt;/div&gt;
+      &lt;span class=&quot;yingmi-logo-text&quot;&gt;盈米 AI 开放平台&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;nav class=&quot;yingmi-nav-links&quot;&gt;
+      &lt;a href=&quot;#&quot;&gt;首页&lt;/a&gt;
+      &lt;a href=&quot;#&quot;&gt;MCP&lt;/a&gt;
+      &lt;a href=&quot;#&quot;&gt;Skills&lt;/a&gt;
+      &lt;a href=&quot;#&quot;&gt;智能体&lt;/a&gt;
+      &lt;a href=&quot;#&quot; class=&quot;active&quot;&gt;客户案例&lt;/a&gt;
+    &lt;/nav&gt;
+    &lt;a href=&quot;#&quot; class=&quot;yingmi-cta&quot;&gt;开通服务&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+
+&lt;!-- Stage 1: 书架（环形展开） --&gt;
+&lt;div class=&quot;stage&quot; id=&quot;shelfStage&quot;&gt;
+  &lt;!-- 普通书架容器：环形模式不使用，仅保留空节点 --&gt;
+  &lt;div class=&quot;shelf-scroll&quot; style=&quot;display:none&quot;&gt;&lt;div class=&quot;bookshelf-track&quot; id=&quot;bookshelf&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+
+  &lt;!-- 环形展开模式 (ring)：初始为环形旋转，自动展开为横向封面书廊 --&gt;
+  &lt;div class=&quot;ring-stage&quot; id=&quot;ringStage&quot;&gt;
+    &lt;div class=&quot;ring-drag-layer&quot; id=&quot;ringDragLayer&quot;&gt;
+      &lt;div class=&quot;ring&quot; id=&quot;ring&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;button class=&quot;ring-back&quot; id=&quot;ringBack&quot;&gt;← 环形&lt;/button&gt;
+    &lt;div class=&quot;ring-prompt&quot; id=&quot;ringPrompt&quot;&gt;展开为横向书廊&lt;/div&gt;
+    &lt;div class=&quot;ring-view-cursor&quot; id=&quot;ringViewCursor&quot;&gt;查看案例&lt;/div&gt;
+    &lt;div class=&quot;ring-title-tag&quot; id=&quot;ringTitleTag&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Stage 2: 左右两栏内页（点击卡片直接进入，无封面步骤） --&gt;
+&lt;div class=&quot;stage spread-stage hidden&quot; id=&quot;spreadStage&quot; onclick=&quot;maybeCloseSpread(event)&quot;&gt;
+  &lt;div class=&quot;book-spread&quot; id=&quot;bookSpread&quot; onclick=&quot;event.stopPropagation()&quot;&gt;
+    &lt;div class=&quot;spread-close&quot; onclick=&quot;backToShelf()&quot; title=&quot;返回书廊&quot;&gt;←&lt;/div&gt;
+    &lt;div class=&quot;page-left&quot;&gt;
+      &lt;span class=&quot;page-tag&quot; id=&quot;spreadTag&quot;&gt;&lt;/span&gt;
+      &lt;h1 class=&quot;page-title&quot; id=&quot;spreadTitle&quot;&gt;&lt;/h1&gt;
+      &lt;p class=&quot;page-intro&quot; id=&quot;spreadIntro&quot;&gt;&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;page-gutter&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;page-right&quot;&gt;
+      &lt;div class=&quot;metric-cards&quot; id=&quot;metricCards&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;draft-badge hidden&quot; id=&quot;draftBadge&quot;&gt;草稿待审&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  const cases = [
+    {
+      spine: '且慢AI小顾',
+      category: '智能投顾',
+      bucket: '盈米智能体场景',
+      title: '且慢AI小顾如何为成长型投资者提供 7×24 智能投顾？',
+      intro: '且慢APP 聚集大量成长型投资者，但传统人工投顾响应慢、覆盖窄，难以服务投前、投中、投后的海量长尾问题。盈米基于 MCP 与大模型能力打造 7×24 小时智能投顾助手且慢AI小顾，用自动化问答与个性化陪伴替代人工响应瓶颈，已验证 AI 投顾在真实投资场景中的服务规模与转化效率。',
+      metrics: [
+        { num: '220万+', label: '累计解决投资者问题' },
+        { num: '17万+', label: 'AI小顾累计服务用户' },
+        { num: '95%+', label: '回答通过率' }
+      ],
+      color: '#456272',
+      coverScale: 1.12, coverAspect: 0.75,
+      spreadStyle: 1,
+      status: 'completed'
+    },
+    {
+      spine: '盈米AI图书馆',
+      category: '内容生产',
+      bucket: '盈米 Skills 应用',
+      title: '某金融机构如何用 AI 打通投教内容全链路？',
+      intro: '【待补素材】该机构有大量投教与市场素材需求，但内容从入库、创作到审核、分发环节割裂。盈米提供的方案与落地方式待 mentor 补充。',
+      metrics: [],
+      color: '#f3f0ef',
+      coverScale: 0.96, coverAspect: 0.81,
+      spreadStyle: 2,
+      status: 'draft'
+    },
+    {
+      spine: '投顾内容生产',
+      category: '智能投顾',
+      bucket: '盈米 MCP 接入',
+      title: '某头部投顾平台如何用 AI 重塑投顾报告生产？',
+      intro: '该平台服务大量投顾与终端投资者，但人工撰写投顾报告耗时长、难以规模化，优质内容供给受限。盈米提供 MCP 与大模型能力，帮助其搭建自动化报告生成流程，投顾只需确认关键参数即可产出结构化报告，把人力释放到高价值服务上。',
+      metrics: [
+        { num: '5倍', label: '投顾报告生产效率提升' },
+        { num: '1份 → 5份/天', label: '单个投顾每日报告产量' },
+        { num: '15% → 30%', label: '开户入金转化率' }
+      ],
+      color: '#1c1b1b',
+      coverScale: 1.0, coverAspect: 0.76,
+      spreadStyle: 3,
+      status: 'completed'
+    },
+    {
+      spine: '智能搜索问答',
+      category: '内容生产',
+      bucket: '盈米 MCP 接入',
+      title: '某头部搜索平台如何为金融问答补上实时数据能力？',
+      intro: '该平台每天承接海量金融问答，但通用搜索难以稳定提供实时、可溯源的金融数据，回答质量受限。盈米通过 MCP 接入实时金融数据源与检索能力，让平台在原有搜索体系中直接调用结构化金融数据，自动整理并带来源的回答。',
+      metrics: [
+        { num: '日均数十万次', label: '金融问题调用量' },
+        { num: '100%', label: '产品与业绩数据来自实时金融数据源' },
+        { num: '全程可追溯', label: '回答附带数据来源与更新时间' }
+      ],
+      color: '#2c4a59',
+      coverScale: 0.92, coverAspect: 0.78,
+      spreadStyle: 4,
+      status: 'completed'
+    },
+    {
+      spine: '金融大模型训练',
+      category: '大模型合作',
+      bucket: '盈米 MCP 接入',
+      title: '某大模型平台如何打磨出可用的金融垂类能力？',
+      intro: '【待补素材】该平台具备通用大模型能力，但金融任务对专业性与准确性要求高，需要真实金融数据与评测闭环来验证能力。盈米提供的方案与落地方式待 mentor 补充。',
+      metrics: [
+        { num: '2类评测数据', label: '评测问题集与标准答案集' },
+        { num: '2个核心环节', label: '模型评测与结果验证' },
+        { num: '1套评测闭环', label: '从问题输入到标准答案校验' }
+      ],
+      color: '#506168',
+      coverScale: 0.85, coverAspect: 0.73,
+      spreadStyle: 5,
+      status: 'draft'
+    },
+    {
+      spine: '财富健康诊断',
+      category: '财富管理',
+      bucket: '盈米 MCP 接入',
+      title: '某财富管理平台如何上线家庭财务健康诊断？',
+      intro: '【待补素材】该平台希望为家庭用户提供财务健康诊断，但缺乏将资产、负债、现金流整合为可执行建议的能力。盈米提供的方案与落地方式待 mentor 补充。',
+      metrics: [
+        { num: '2类核心分析', label: '资产负债与现金流诊断' },
+        { num: '2类家庭输入', label: '家庭收支与财富目标' },
+        { num: '1份投资建议报告', label: '从诊断延伸至配置建议' }
+      ],
+      color: '#b04b49',
+      coverScale: 0.85, coverAspect: 0.80,
+      spreadStyle: 1,
+      status: 'draft'
+    },
+    {
+      spine: '热点内容营销',
+      category: '内容生产',
+      bucket: '盈米 Skills 应用',
+      title: '某运营团队如何用 AI 把热点快速变成营销内容？',
+      intro: '【待补素材】运营团队需围绕市场热点快速产出解读与营销内容，但选题、成稿、多渠道分发耗时。盈米提供的方案与落地方式待 mentor 补充。',
+      metrics: [],
+      color: '#accbdd',
+      coverScale: 0.97, coverAspect: 0.77,
+      spreadStyle: 2,
+      status: 'draft'
+    },
+    {
+      spine: '基金转换报告',
+      category: '智能投顾',
+      bucket: '盈米 MCP 接入',
+      title: '某头部银行如何用 AI 重塑理财经理的报告工作流？',
+      intro: '【待补素材】该银行理财经理需为客户频繁制作基金转换报告，原流程依赖人工整合持仓、行情与产品信息，耗时长、易出错。盈米提供的方案与落地方式待 mentor 补充。',
+      metrics: [
+        { num: '半天 → 20分钟内', label: '报告生产时间' },
+        { num: '3类核心数据', label: '持仓、行情与产品资料一站式整合' },
+        { num: '1份完整报告', label: '覆盖配置、风险与产品对比' }
+      ],
+      color: '#9f3e3d',
+      coverScale: 1.04, coverAspect: 0.75,
+      spreadStyle: 3,
+      status: 'draft'
+    },
+    {
+      spine: '小顾账户诊断',
+      category: '智能投顾',
+      bucket: '盈米智能体场景',
+      title: '小顾账户诊断如何通过一次对话就生成整合诊断报告？',
+      intro: '投资者面对分散的持仓与复杂市场，往往不知道账户哪里有风险、该如何调整。盈米将账户诊断能力整合进小顾，覆盖多维度诊断模块，用户一次对话即可获得整合诊断报告与可执行的调整建议，把专业投顾的复盘能力普惠化。',
+      metrics: [
+        { num: '9项/9大模块', label: '家庭财务健康诊断指标或报告模块' },
+        { num: '1次对话', label: '完成账户诊断与家庭规划' },
+        { num: '1份完整HTML报告', label: '输出整合型规划报告' },
+        { num: '2条并行分析线', label: '账户诊断与家庭财务规划' }
+      ],
+      color: '#c8e7fa',
+      coverScale: 1.08, coverAspect: 0.79,
+      spreadStyle: 4,
+      status: 'completed'
+    }
+  ];
+
+  // 每本书的&quot;真实书&quot;装帧：字体、装饰样式、点缀色、书页顶边色（封面标题字体取用）
+  const shelfStyle = [
+    { font: &quot;'SimSun','Noto Serif SC',serif&quot;,                  style: 'headband', accent: '#d4af37', edge: '#e9dcc0' },
+    { font: &quot;'Microsoft YaHei',sans-serif&quot;,                    style: 'ribbon',   accent: '#b04b49', edge: '#f0e6d2' },
+    { font: &quot;'KaiTi','STKaiti',serif&quot;,                        style: 'banded',   accent: '#d4af37', edge: '#d4af37' },
+    { font: &quot;'FangSong','FangSong_GB2312',serif&quot;,             style: 'emblem',   accent: '#c8e7fa', edge: '#e9dcc0' },
+    { font: &quot;'SimHei','Heiti SC',sans-serif&quot;,                 style: 'banded',   accent: '#aebfc8', edge: '#e9dcc0' },
+    { font: &quot;'LiSu','STLisu',serif&quot;,                          style: 'headband', accent: '#f3d27a', edge: '#e9dcc0' },
+    { font: &quot;'YouYuan','YouYuan',sans-serif&quot;,                 style: 'block',    accent: '#ffffff', edge: '#f0e6d2' },
+    { font: &quot;'SimSun','Noto Serif SC',serif&quot;,                 style: 'headband', accent: '#d4af37', edge: '#e9dcc0' },
+    { font: &quot;'KaiTi','STKaiti',serif&quot;,                        style: 'ribbon',   accent: '#1b88ee', edge: '#f0e6d2' }
+  ];
+
+  let activeIndex = null;
+  let currentMode = 'ring';
+  let ringController = null;
+  let shelfHoverController = null; // 仅作 backToShelf 守卫
+  let activePreviewIndex = null;  // 仅作 backToShelf 守卫
+
+  function getTextColor(hex) {
+    const r = parseInt(hex.slice(1,3), 16);
+    const g = parseInt(hex.slice(3,5), 16);
+    const b = parseInt(hex.slice(5,7), 16);
+    const luminance = (0.299*r + 0.587*g + 0.114*b) / 255;
+    return luminance &gt; 0.62 ? '#1c1b1b' : '#ffffff';
+  }
+
+  function buildMetricCards(metrics) {
+    if (!metrics || metrics.length === 0) {
+      return '&lt;div class=&quot;metric-section-title&quot;&gt;成果与价值&lt;/div&gt;&lt;div class=&quot;metric-grid&quot;&gt;&lt;div class=&quot;metric-empty&quot;&gt;指标数据待补充&lt;/div&gt;&lt;/div&gt;';
+    }
+    const cards = metrics.map(m =&gt; {
+      const parsed = parseMetric(m.num);
+      if (parsed) {
+        return `
+        &lt;div class=&quot;metric-card&quot;&gt;
+          &lt;div class=&quot;metric-num&quot; data-count=&quot;${parsed.num}&quot; data-suffix=&quot;${parsed.suffix}&quot;&gt;0${parsed.suffix}&lt;/div&gt;
+          &lt;div class=&quot;metric-label&quot;&gt;${m.label}&lt;/div&gt;
+        &lt;/div&gt;`;
+      }
+      return `
+        &lt;div class=&quot;metric-card&quot;&gt;
+          &lt;div class=&quot;metric-num&quot;&gt;${m.num}&lt;/div&gt;
+          &lt;div class=&quot;metric-label&quot;&gt;${m.label}&lt;/div&gt;
+        &lt;/div&gt;`;
+    }).join('');
+    return `&lt;div class=&quot;metric-section-title&quot;&gt;成果与价值&lt;/div&gt;&lt;div class=&quot;metric-grid&quot;&gt;${cards}&lt;/div&gt;`;
+  }
+
+  function parseMetric(str) {
+    if (!str) return null;
+    const m = String(str).match(/^[\d,]+(\.\d+)?/);
+    if (!m) return null;
+    const num = parseFloat(m[0].replace(/,/g, ''));
+    if (isNaN(num)) return null;
+    return { num: num, suffix: String(str).slice(m[0].length) };
+  }
+
+  function animateCountUp(el) {
+    if (!el) return;
+    const target = parseFloat(el.dataset.count);
+    const suffix = el.dataset.suffix || '';
+    const dec = (el.dataset.count &amp;&amp; el.dataset.count.indexOf('.') &gt;= 0) ? el.dataset.count.split('.')[1].length : 0;
+    if (isNaN(target)) return;
+    if (window.matchMedia &amp;&amp; window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      el.textContent = (dec ? target.toFixed(dec) : Math.round(target)) + suffix;
+      return;
+    }
+    if (el._raf) cancelAnimationFrame(el._raf);
+    const dur = 1300;
+    const start = performance.now();
+    function tick(now) {
+      const p = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = target * eased;
+      el.textContent = (dec ? val.toFixed(dec) : Math.round(val)) + suffix;
+      if (p &lt; 1) el._raf = requestAnimationFrame(tick);
+      else el.textContent = (dec ? target.toFixed(dec) : Math.round(target)) + suffix;
+    }
+    el._raf = requestAnimationFrame(tick);
+  }
+
+  // 点击卡片：直接展开左右两栏内页（跳过书本封面那一步）
+  function openCase(i) {
+    activeIndex = i;
+    const c = cases[i];
+
+    document.getElementById('spreadTag').textContent = c.category;
+    document.getElementById('spreadTitle').innerHTML = wrapWords(c.title);
+    document.getElementById('spreadIntro').innerHTML = wrapWords(c.intro);
+    document.getElementById('metricCards').innerHTML = buildMetricCards(c.metrics);
+
+    const badge = document.getElementById('draftBadge');
+    badge.classList.toggle('hidden', c.status !== 'draft');
+
+    const bookSpread = document.getElementById('bookSpread');
+    bookSpread.classList.remove('opening');
+    void bookSpread.offsetWidth;
+    bookSpread.classList.add('opening');
+
+    document.getElementById('shelfStage').classList.add('hidden');
+    document.getElementById('spreadStage').classList.remove('hidden');
+    document.getElementById('spreadStage').querySelectorAll('.metric-num').forEach(animateCountUp);
+  }
+
+  // 从内页返回环形书廊
+  function backToShelf() {
+    document.getElementById('spreadStage').classList.add('hidden');
+    document.getElementById('shelfStage').classList.remove('hidden');
+    activeIndex = null;
+  }
+
+  function maybeCloseSpread(e) {
+    if (e.target === document.getElementById('spreadStage')) backToShelf();
+  }
+
+  window.addEventListener('keydown', (e) =&gt; {
+    if (e.key === 'Escape') {
+      if (!document.getElementById('spreadStage').classList.contains('hidden')) backToShelf();
+    }
+  });
+
+  /* 中文分词：
+     1) 先用受保护短语表把&quot;投资者/家庭财务健康诊断/可用的/对话&quot;等整体包成 nowrap；
+     2) 其余文本用 Intl.Segmenter 做词义合并（≤8字整体），长句仍可在整体间断行 */
+  const NO_BREAK = [
+    '家庭财务健康诊断', '成长型投资者', '金融垂类能力', '财富管理平台', '智能投顾',
+    '热点内容营销', '转化导向', '账户诊断', '金融数据', '知识资产', '投顾报告',
+    '银行理财', '运营团队', 'AI图书馆', '大模型平台', '成长型', '投资者', '可用的',
+    '对话', '盈米', '叩富', '百度', '且慢', '投顾', '财富', '热点', '营销', '技能',
+    '接入', '借助', '资产', '数据', '能力'
+  ];
+  function wrapWords(text) {
+    const esc = (s) =&gt; s.replace(/&amp;/g, '&amp;amp;').replace(/&lt;/g, '&amp;lt;').replace(/&gt;/g, '&amp;gt;');
+    const wrapRest = (seg) =&gt; {
+      if (typeof Intl !== 'undefined' &amp;&amp; Intl.Segmenter) {
+        try {
+          const s = new Intl.Segmenter('zh', { granularity: 'word' });
+          const CAP = 8;                        // 单原子单元最大汉字数
+          let html = '', buf = '';
+          const flush = () =&gt; { if (buf) { html += '&lt;span class=&quot;nw&quot;&gt;' + esc(buf) + '&lt;/span&gt;'; buf = ''; } };
+          for (const p of s.segment(seg)) {
+            const w = p.segment;
+            if (!p.isWordLike) { flush(); html += esc(w); continue; }   // 标点/空白：可断行
+            if (/^[\u4e00-\u9fff]+$/.test(w)) {                         // 纯汉字片段
+              if (buf.length + w.length &gt; CAP) flush();
+              buf += w;
+            } else {                                                    // 拉丁/数字：独立整体
+              flush();
+              html += '&lt;span class=&quot;nw&quot;&gt;' + esc(w) + '&lt;/span&gt;';
+            }
+          }
+          flush();
+          return html;
+        } catch (e) { /* 分词失败退回原文本 */ }
+      }
+      return esc(seg);
+    };
+    let html = '', i = 0;
+    const findNext = (from) =&gt; {
+      let best = null;
+      for (const ph of NO_BREAK) {
+        const idx = text.indexOf(ph, from);
+        if (idx &gt;= 0 &amp;&amp; (!best || idx &lt; best.idx || (idx === best.idx &amp;&amp; ph.length &gt; best.ph.length)))
+          best = { idx, ph };
+      }
+      return best;
+    };
+    while (i &lt; text.length) {
+      const m = findNext(i);
+      if (!m) { html += wrapRest(text.slice(i)); break; }
+      if (m.idx &gt; i) html += wrapRest(text.slice(i, m.idx));
+      html += '&lt;span class=&quot;nw&quot;&gt;' + esc(m.ph) + '&lt;/span&gt;';
+      i = m.idx + m.ph.length;
+    }
+    return html;
+  }
+
+  /* ===== 环形展开模式：环形旋转的书 → 自动展开为横向封面书廊 ===== */
+  function buildRingBook(c, i) {
+    const text = getTextColor(c.color);
+    const draft = c.status === 'draft' ? '&lt;span class=&quot;rb-draft&quot;&gt;草稿&lt;/span&gt;' : '';
+    return `&lt;div class=&quot;rb-cover&quot; style=&quot;--book-color:${c.color};--cover-text:${text};&quot;&gt;
+      ${draft}
+      &lt;div class=&quot;rb-cat&quot;&gt;${c.bucket}&lt;/div&gt;
+      &lt;div class=&quot;rb-title&quot;&gt;${wrapWords(c.title)}&lt;/div&gt;
+      &lt;div class=&quot;rb-biz&quot;&gt;${c.category}&lt;/div&gt;
+    &lt;/div&gt;`;
+  }
+
+  function initRingMode() {
+    const stage = document.getElementById('shelfStage');
+    const ring = document.getElementById('ring');
+    const ringStage = document.getElementById('ringStage');
+    const backBtn = document.getElementById('ringBack');
+    const viewCursor = document.getElementById('ringViewCursor');
+    const titleTag = document.getElementById('ringTitleTag');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const N = cases.length;
+    const RADIUS = 300;
+    const H_GAP = 440;              // 卡片水平间距（对齐蓝调波浪模式：卡片放大后需更宽，留足可见间距、避免重叠）
+    const STEP = 360 / N;
+    const LOOP_W = N * H_GAP;
+
+    const cardEls = [];
+    ring.innerHTML = '';
+    cases.forEach((c, i) =&gt; {
+      const el = document.createElement('article');
+      el.className = 'ring-book';
+      const angle = i * STEP;
+      const hx = (i - (N - 1) / 2) * H_GAP;
+      el.style.setProperty('--a', angle + 'deg');
+      el.style.setProperty('--r', RADIUS + 'px');
+      el.style.setProperty('--hx', hx + 'px');
+      el.innerHTML = buildRingBook(c, i);
+      ring.appendChild(el);
+      cardEls.push(el);
+    });
+    stage.classList.remove('ring-open', 'ring-settled');
+
+    let ringAngle = 0, spinning = true, rafId = null;
+    let isOpen = false, scroll = 0, targetScroll = 0;
+    const AUTO_SPEED = 0.35;
+    let isDown = false, startX = 0, dragStartScroll = 0;
+    let hoveredIndex = -1, lastPX = -100, lastPY = -100;
+    let loopRafId = null, settleTimer = null, bend = 0, prevScroll = 0;
+
+    function spin() {
+      if (!spinning) return;
+      ringAngle += 3; // 顺时针（展开前快速自转，字模糊到看不清）
+      ring.style.transform = `rotate(${ringAngle}deg)`;
+      rafId = requestAnimationFrame(spin);
+    }
+
+    function layoutLoop() {
+      const half = window.innerWidth / 2;
+      for (let i = 0; i &lt; N; i++) {
+        let x = (i * H_GAP + scroll) % LOOP_W;
+        if (x &lt; -LOOP_W / 2) x += LOOP_W;
+        if (x &gt;= LOOP_W / 2) x -= LOOP_W;
+        let px = x / half;
+        if (px &gt; 1.5) px = 1.5; else if (px &lt; -1.5) px = -1.5;
+        const apx = Math.abs(px);
+        // 凸形弧形：中间最高最前最大，两侧向下、向后、缩小；卡片间保留可见间距
+        const ry = (-px * 12).toFixed(2);       // 轻微侧转，让投影宽度尽量接近真实宽度
+        let sc = 1.30;                           // 非 hover 卡片 = 蓝调波浪模式同款大小（整体放大、不再明显缩小）
+        const tz = (100 - apx * 340).toFixed(1); // 中心 +100px 靠前，边缘后退（对齐蓝调波浪模式：调浅纵深，避免满尺寸侧卡投影重叠）
+        const ty = (-apx * apx * 120).toFixed(1); // 两侧向上翘，中心最低：新卡片从左上方滑入正中心（非左下方）
+        let op = Math.max(0.25, 1 - apx * 0.45);
+        const sy = (1 - bend).toFixed(3);
+        const el = cardEls[i];
+        if (i === hoveredIndex) { sc *= 1.12; op = 1; }  // hover 后在此基础上再放大一点
+        el.style.setProperty('--hx', x.toFixed(1) + 'px');
+        el.style.setProperty('--ty', ty + 'px');
+        el.style.setProperty('--ry', ry + 'deg');
+        el.style.setProperty('--sc', sc.toFixed(3));
+        el.style.setProperty('--tz', tz + 'px');
+        el.style.setProperty('--op', op.toFixed(3));
+        el.style.setProperty('--sy', sy);
+        el.style.zIndex = Math.round(1000 - apx * 200) + (i === hoveredIndex ? 600 : 0);
+      }
+    }
+
+    function loopTick() {
+      if (!isOpen) return;
+      if (!isDown) targetScroll += AUTO_SPEED;
+      const easing = isDown ? 0.22 : 0.075;
+      scroll += (targetScroll - scroll) * easing;
+      const speed = Math.abs(scroll - prevScroll);
+      prevScroll = scroll;
+      bend = Math.min(0.16, speed * 0.014);
+      if (hoveredIndex &gt;= 0) {
+        const hx = parseFloat(cardEls[hoveredIndex].style.getPropertyValue('--hx')) || 0;
+        titleTag.style.left = (window.innerWidth / 2 + hx) + 'px';
+      }
+      layoutLoop();
+      loopRafId = requestAnimationFrame(loopTick);
+    }
+
+    function openRing() {
+      if (isOpen) return;
+      isOpen = true;
+      spinning = false;
+      cancelAnimationFrame(rafId);
+      clearTimeout(autoOpenTimer);
+      ring.style.transition = 'transform 0.5s cubic-bezier(0.16,1,0.3,1)';
+      ring.style.transform = 'rotate(0deg)';
+      stage.classList.add('ring-open');
+      scroll = 0; targetScroll = 0;
+      layoutLoop();
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(() =&gt; {
+        if (!isOpen) return;
+        stage.classList.add('ring-settled');
+        if (!reduceMotion) loopTick();
+      }, reduceMotion ? 0 : 500);
+    }
+
+    function closeRing() {
+      if (!isOpen) return;
+      isOpen = false;
+      clearTimeout(settleTimer);
+      cancelAnimationFrame(loopRafId);
+      stage.classList.remove('ring-settled');
+      stage.classList.remove('ring-open');
+      scroll = 0; targetScroll = 0;
+      hideHover();
+      cardEls.forEach((el, i) =&gt; {
+        el.style.setProperty('--hx', (i - (N - 1) / 2) * H_GAP + 'px');
+      });
+      spinning = true;
+      ring.style.transition = 'none';
+      ring.style.transform = `rotate(${ringAngle}deg)`;
+      if (!reduceMotion) spin();
+    }
+
+    function showHover(i) {
+      hoveredIndex = i;
+      titleTag.textContent = cases[i].spine || cases[i].title;
+      viewCursor.style.transform = `translate(${lastPX}px, ${lastPY}px) translate(-50%,-50%)`;
+      viewCursor.classList.add('visible');
+      titleTag.classList.add('visible');
+      cardEls[i].classList.add('ring-hover');
+      if (reduceMotion) layoutLoop();
+    }
+    function hideHover() {
+      if (hoveredIndex &gt;= 0) cardEls[hoveredIndex]?.classList.remove('ring-hover');
+      hoveredIndex = -1;
+      viewCursor.classList.remove('visible');
+      titleTag.classList.remove('visible');
+      if (reduceMotion) layoutLoop();
+    }
+
+    cardEls.forEach((el, i) =&gt; {
+      el.addEventListener('pointerenter', () =&gt; { if (isOpen) showHover(i); });
+      el.addEventListener('pointerleave', () =&gt; { if (hoveredIndex === i) hideHover(); });
+      el.addEventListener('click', () =&gt; {
+        if (isOpen) openCase(i);
+        else openRing();
+      });
+    });
+    backBtn.addEventListener('click', (e) =&gt; { e.stopPropagation(); closeRing(); });
+
+    let ringPointerId = null, ringMoved = false, startY = 0;
+    const onDown = (e) =&gt; {
+      if (!isOpen) { openRing(); return; }
+      isDown = false; ringMoved = false;
+      ringPointerId = e.pointerId;
+      startX = e.pageX; startY = e.pageY; dragStartScroll = targetScroll;
+    };
+    const onUp = () =&gt; { isDown = false; ringMoved = false; ringPointerId = null; };
+    const onCancel = () =&gt; { isDown = false; ringMoved = false; ringPointerId = null; };
+    const onMove = (e) =&gt; {
+      lastPX = e.pageX; lastPY = e.pageY;
+      if (hoveredIndex &gt;= 0) viewCursor.style.transform = `translate(${e.pageX}px,${e.pageY}px) translate(-50%,-50%)`;
+      // 仅在发生实际拖拽位移后才捕获指针，避免按下即捕获吞掉书本的 click 事件
+      if (ringPointerId !== null &amp;&amp; !isDown) {
+        const dist = Math.hypot(e.pageX - startX, e.pageY - startY);
+        if (dist &gt; 6) { isDown = true; ringMoved = true; ringStage.setPointerCapture?.(e.pointerId); }
+      }
+      if (isDown &amp;&amp; isOpen) targetScroll = dragStartScroll + (e.pageX - startX);
+    };
+    const onWheel = (e) =&gt; {
+      if (!isOpen) { openRing(); return; }
+      const delta = Math.abs(e.deltaX) &gt; Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      targetScroll -= delta;   // 自然滚动：向右滑(deltaX&lt;0)→scroll增大→左书呈现，与拖拽一致
+      e.preventDefault();
+    };
+    const onLeave = () =&gt; { if (hoveredIndex &gt;= 0) hideHover(); };
+
+    ringStage.addEventListener('pointerdown', onDown);
+    ringStage.addEventListener('wheel', onWheel, { passive: false });
+    ringStage.addEventListener('pointerleave', onLeave);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onCancel);
+    window.addEventListener('pointermove', onMove);
+
+    let autoOpenTimer = null;
+    if (reduceMotion) {
+      openRing();
+    } else {
+      spin();
+      autoOpenTimer = setTimeout(openRing, 700);   // 短暂快速自转后自动展开，无需用户点击
+    }
+
+    return {
+      openRing, closeRing,
+      destroy() {
+        cancelAnimationFrame(rafId);
+        cancelAnimationFrame(loopRafId);
+        clearTimeout(settleTimer);
+        clearTimeout(autoOpenTimer);
+        ringStage.removeEventListener('pointerdown', onDown);
+        ringStage.removeEventListener('wheel', onWheel);
+        ringStage.removeEventListener('pointerleave', onLeave);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onCancel);
+        window.removeEventListener('pointermove', onMove);
+        stage.classList.remove('ring-open', 'ring-settled');
+        ring.innerHTML = '';
+        hideHover();
+      }
+    };
+  }
+
+  // ===== 启动：仅环形展开模式 =====
+  function startRing() {
+    const stage = document.getElementById('shelfStage');
+    stage.classList.add('ring-mode');
+    ringController = initRingMode();
+  }
+  window.addEventListener('DOMContentLoaded', startRing);
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+    <iframe id="f-glass" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;环形展开 · 客户案例 | 盈米 AI 开放平台&lt;/title&gt;
+  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+  &lt;style&gt;
+    :root {
+      --yingmi-blue: #1b88ee;
+      --yingmi-blue-dark: #147aca;
+      --page-cream: #fffdf8;
+      --page-cream-left: #fefbf3;
+      --gutter-color: #e8e4dc;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #e8f4fc;
+      font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      color: #1c1b1b;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    /* 深色空间背景：极淡的星云网格 + 底部蓝色光晕 */
+    .space-bg {
+      position: fixed; inset: 0;
+      background:
+        radial-gradient(ellipse 85% 65% at 50% 115%, rgba(27,136,238,0.12) 0%, transparent 58%),
+        radial-gradient(circle at center, #e8f4fc 0%, #cfe7f7 100%);
+      z-index: -2; pointer-events: none;
+    }
+    .space-grid {
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(rgba(20,60,110,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(20,60,110,0.04) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 0%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 0%, transparent 75%);
+      z-index: -1; pointer-events: none; opacity: 0.9;
+    }
+
+    /* --- 盈米官方导航 --- */
+    .yingmi-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      height: 64px;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .yingmi-nav-inner {
+      width: 100%; max-width: 1200px;
+      padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .yingmi-logo { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .yingmi-logo-mark {
+      width: 32px; height: 32px; border-radius: 4px;
+      background: var(--yingmi-blue);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 18px;
+    }
+    .yingmi-logo-text { font-size: 17px; font-weight: 600; color: #1c1b1b; letter-spacing: -0.02em; }
+    .yingmi-nav-links { display: flex; align-items: center; gap: 32px; }
+    .yingmi-nav-links a {
+      font-size: 15px; color: #606a76; text-decoration: none;
+      transition: color 0.2s; padding-bottom: 2px;
+    }
+    .yingmi-nav-links a:hover { color: var(--yingmi-blue); }
+    .yingmi-nav-links a.active { color: var(--yingmi-blue); font-weight: 600; border-bottom: 2px solid var(--yingmi-blue); }
+    .yingmi-cta {
+      font-size: 14px; color: #fff; background: var(--yingmi-blue);
+      padding: 8px 18px; border-radius: 4px; text-decoration: none;
+      transition: background 0.2s;
+    }
+    .yingmi-cta:hover { background: var(--yingmi-blue-dark); }
+
+    /* --- 舞台 --- */
+    .stage {
+      position: fixed; inset: 0; top: 64px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      transition: opacity 0.7s cubic-bezier(0.23,1,0.32,1), visibility 0.7s;
+    }
+    .stage.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    /* ===== 封面舞台（点击案例查看） ===== */
+    .cover-stage { z-index: 100; perspective: 1400px; }
+    .cover-wrapper {
+      --cover-base-h: min(70vh, 640px);
+      --cover-scale: 1;
+      --cover-aspect: 0.75;
+      height: calc(var(--cover-base-h) * var(--cover-scale));
+      aspect-ratio: var(--cover-aspect);
+      max-width: 92vw;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateY(-18deg) rotateX(4deg);
+      transition: transform 0.8s cubic-bezier(0.23,1,0.32,1);
+      cursor: pointer;
+    }
+    .cover-wrapper:hover { transform: rotateY(0deg) rotateX(0deg) scale(1.02); }
+    .cover-wrapper.flipping {
+      transform-origin: left center !important;
+      transform: rotateY(-172deg) !important;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.85s cubic-bezier(0.23,1,0.32,1), opacity 0.45s ease 0.4s !important;
+    }
+    .cover-face {
+      position: absolute; inset: 0;
+      border-radius: 4px 10px 10px 4px;
+      overflow: hidden;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.28);
+      backface-visibility: hidden;
+    }
+    .cover-front {
+      transform: translateZ(28px);
+      background: var(--book-color);
+      display: flex; align-items: center; justify-content: center;
+      padding: 0; overflow: hidden;
+    }
+    .cover-back {
+      transform: translateZ(-28px) rotateY(180deg);
+      background: var(--book-color);
+    }
+    .cover-spine-side {
+      position: absolute; top: 0; bottom: 0; left: 0; width: 56px;
+      transform: rotateY(-90deg); transform-origin: left;
+      background: linear-gradient(to right, rgba(0,0,0,0.18), rgba(0,0,0,0)), var(--book-color);
+      border-radius: 4px 0 0 4px;
+    }
+    .ornament-frame {
+      width: 100%; height: 100%;
+      border: 2px solid rgba(255,255,255,0.75);
+      padding: 28px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+    .ornament-frame.dark-border { border-color: rgba(28,27,27,0.35); }
+    .corner-ornament {
+      position: absolute; width: 28px; height: 28px;
+      border: 2px solid currentColor; opacity: 0.7;
+    }
+    .corner-ornament.tl { top: 6px; left: 6px; border-right: none; border-bottom: none; }
+    .corner-ornament.tr { top: 6px; right: 6px; border-left: none; border-bottom: none; }
+    .corner-ornament.bl { bottom: 6px; left: 6px; border-right: none; border-top: none; }
+    .corner-ornament.br { bottom: 6px; right: 6px; border-left: none; border-top: none; }
+    .center-ornament {
+      position: absolute; left: 50%; transform: translateX(-50%);
+      width: 60px; height: 2px; background: currentColor; opacity: 0.5;
+    }
+    .center-ornament.top { top: 14px; }
+    .center-ornament.bottom { bottom: 14px; }
+    .cover-category {
+      font-size: 12px; letter-spacing: 0.2em; opacity: 0.85;
+      margin-bottom: 36px; font-weight: 500;
+    }
+    .cover-title {
+      font-family: 'Noto Serif SC', 'SimSun', serif;
+      font-size: clamp(22px, 2.6vw, 32px);
+      line-height: 1.45;
+      font-weight: 700;
+      margin: 0 0 28px;
+    }
+    .cover-divider {
+      width: 50px; height: 2px; background: currentColor; opacity: 0.5; margin-bottom: 28px;
+    }
+    .cover-sub {
+      font-size: 13px; letter-spacing: 0.08em; opacity: 0.8;
+    }
+    .cover-hint {
+      position: absolute; bottom: 28px;
+      font-size: 12px; letter-spacing: 0.1em; color: #606a76;
+    }
+    .back-link {
+      position: absolute; top: 28px; left: 28px;
+      font-size: 13px; color: #606a76; cursor: pointer;
+      display: flex; align-items: center; gap: 6px;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--yingmi-blue); }
+
+    /* ===== 翻开内页舞台 ===== */
+    .spread-stage { z-index: 200; background: rgba(20,40,70,0.28); backdrop-filter: blur(8px); padding: 20px; perspective: 1800px; }
+    .book-spread {
+      width: min(1120px, 96vw); height: min(740px, 88vh);
+      display: flex;
+      background: var(--page-cream);
+      border-radius: 6px;
+      box-shadow: 0 40px 100px rgba(20,40,70,0.28);
+      overflow: hidden;
+      position: relative;
+      transform-style: preserve-3d;
+    }
+    .book-spread.opening .page-left  { animation: pageLeftIn 0.78s cubic-bezier(0.23,1,0.32,1) both; }
+    .book-spread.opening .page-right { animation: pageRightIn 0.78s cubic-bezier(0.23,1,0.32,1) both; }
+    @keyframes pageLeftIn {
+      from { opacity: 0; transform: rotateY(34deg); transform-origin: right center; }
+      to   { opacity: 1; transform: rotateY(0deg); }
+    }
+    @keyframes pageRightIn {
+      from { opacity: 0; transform: rotateY(-34deg); transform-origin: left center; }
+      to   { opacity: 1; transform: rotateY(0deg); }
+    }
+    .page-left {
+      flex: 1; padding: 56px 60px;
+      background: #fcfbf7;
+      border-right: 1px solid rgba(0,0,0,0.06);
+      display: flex; flex-direction: column; justify-content: center;
+      overflow-y: auto;
+    }
+    .page-gutter { display: none; }
+    .page-right {
+      flex: 1; padding: 56px 60px;
+      background: #fcfbf7;
+      display: flex; flex-direction: column; justify-content: center; gap: 28px;
+      overflow-y: auto;
+    }
+    .page-tag {
+      display: inline-block; width: fit-content;
+      font-size: 12px; letter-spacing: 0.12em; color: var(--yingmi-blue);
+      border: 1px solid rgba(27,136,238,0.35); padding: 5px 12px; border-radius: 2px;
+      margin-bottom: 20px;
+    }
+    .page-title {
+      font-family: 'Noto Serif SC', 'SimSun', serif;
+      font-size: clamp(26px, 3vw, 34px); line-height: 1.35;
+      font-weight: 700; color: #1c1b1b; margin: 0 0 28px;
+      word-break: keep-all; overflow-wrap: break-word;
+    }
+    .page-intro {
+      font-size: 16px; line-height: 1.8; color: #4a4a4a;
+      word-break: keep-all; overflow-wrap: break-word;
+    }
+    .nw { white-space: nowrap; }
+    .metric-card {
+      background: #fff; border: 1px solid var(--gutter-color);
+      border-radius: 4px; padding: 18px 16px; text-align: left;
+      box-shadow: 0 2px 8px rgba(20,40,70,0.04);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .metric-card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(20,40,70,0.08); }
+    .metric-num {
+      font-size: 17px; font-weight: 700;
+      color: var(--yingmi-blue); line-height: 1.3; margin-bottom: 6px;
+      font-family: 'Inter', 'PingFang SC', sans-serif;
+    }
+    .metric-label { font-size: 12px; line-height: 1.5; color: #606a76; }
+    .metric-cards { display: flex; flex-direction: column; width: 100%; gap: 18px; }
+    .metric-section-title {
+      font-size: 18px; font-weight: 700; color: #1c1b1b;
+      margin: 0 0 4px; font-family: 'Noto Serif SC', 'SimSun', serif;
+    }
+    .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; }
+    .metric-empty { grid-column: 1 / -1; text-align: center; color: #9aa3ad; font-size: 14px; letter-spacing: 0.08em; padding: 40px 0; }
+    .draft-badge {
+      position: absolute; top: 18px; right: 18px; z-index: 10;
+      background: #f59e0b; color: #fff; font-size: 11px;
+      letter-spacing: 0.08em; padding: 4px 10px; border-radius: 2px;
+    }
+    .spread-close {
+      position: absolute; top: 18px; left: 18px; z-index: 10;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(0,0,0,0.06); color: #606a76;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.2s; font-size: 18px;
+    }
+    .spread-close:hover { background: rgba(0,0,0,0.12); color: #1c1b1b; }
+
+    @media (max-width: 768px) {
+      .cover-wrapper { height: calc(min(58vh, 380px) * var(--cover-scale)); max-width: 90vw; }
+      .book-spread { flex-direction: column; height: auto; overflow-y: auto; }
+      .page-gutter { display: none; }
+      .page-left, .page-right { padding: 36px 28px; }
+      .yingmi-nav-links { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cover-wrapper.flipping { transition: opacity 0.3s ease !important; transform: none !important; }
+      .book-spread.opening .page-left, .book-spread.opening .page-right { animation: none !important; }
+    }
+
+    /* ===== 环形展开模式 (ring) ===== */
+    .ring-stage { display: none; position: absolute; inset: 0; z-index: 5; overflow: hidden; }
+    #shelfStage.ring-mode .ring-stage { display: block; }
+    #shelfStage.ring-mode .hint,
+    #shelfStage.ring-mode .shelf-scroll,
+    #shelfStage.ring-mode .shelf-base-bar { display: none !important; }
+
+    .ring-drag-layer {
+      position: absolute; left: 50%; top: 50%;
+      width: 0; height: 0; transform: translate(-50%, -50%);
+      perspective: 1600px; perspective-origin: 50% 50%;
+      will-change: transform; user-select: none;
+    }
+    .ring {
+      position: absolute; left: 0; top: 0;
+      width: 0; height: 0; transform-origin: 0 0;
+      transform-style: preserve-3d; will-change: transform;
+    }
+    .ring-book {
+      position: absolute; left: 0; top: 0;
+      width: 280px; height: 196px;
+      margin-left: -140px; margin-top: -98px;
+      transform: rotate(var(--a)) translateX(var(--r));
+      transform-style: preserve-3d;
+      transition: transform 1.15s cubic-bezier(0.16,1,0.3,1), opacity 0.6s ease;
+      cursor: pointer; will-change: transform;
+    }
+    /* 展开态：凸形弧形轮播（中间最高最前最大，两侧向后、向下、缩小；卡片有间距不重叠） */
+    #shelfStage.ring-open .ring-book {
+      transform: translateX(var(--hx)) translateY(var(--ty,0px)) translateZ(var(--tz,0px)) rotateY(var(--ry,0deg)) scale(var(--sc,1)) scaleY(var(--sy,1));
+      opacity: var(--op, 1);
+    }
+    #shelfStage.ring-settled .ring-book { transition: none; }
+
+    /* ===== 弧形粒子层 ===== */
+    .particle-field {
+      position: absolute; left: 50%; top: 50%;
+      width: 0; height: 0;
+      transform-style: preserve-3d;
+      pointer-events: none; z-index: -1;
+    }
+    .coin-particle {
+      position: absolute; left: 0; top: 0;
+      width: 8px; height: 8px;
+      margin-left: -4px; margin-top: -4px;
+      border-radius: 50%;
+      /* 参考图风格：浅色、通透、小点，无深色描边，带柔和发光 */
+      background: var(--pc, #ffffff);
+      border: 1px solid rgba(255,255,255,0.55);
+      box-shadow: 0 0 6px var(--pg, rgba(255,255,255,0.45)), 0 0 12px var(--pg, rgba(255,255,255,0.22));
+      transform: translateX(var(--phx,0px)) translateY(var(--pty,0px)) translateZ(var(--ptz,0px)) scale(var(--psc,1));
+      opacity: var(--pop,0.5);
+      transition: transform 0.45s cubic-bezier(0.23,1,0.32,1), opacity 0.45s ease;
+    }
+    /* 悬停放大提示：盈米蓝描边 + 抬升 */
+    .ring-book.ring-hover .rb-cover {
+      box-shadow: 0 0 0 2px rgba(27,136,238,0.95), 0 18px 42px rgba(27,136,238,0.32);
+      border-color: rgba(255,255,255,0.55);
+      transform: translateY(-12px);
+    }
+
+    .rb-cover {
+      position: absolute; inset: 0;
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0) 42%), var(--book-color, #2c41a0);
+      color: var(--cover-text, #fff);
+      box-shadow: 0 12px 34px rgba(20,30,50,0.24);
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 20px;
+      border: 1px solid rgba(255,255,255,0.16);
+      transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .rb-cover::after {
+      content: &quot;&quot;; position: absolute; left: 0; top: 0; bottom: 0; width: 8px;
+      background: linear-gradient(to right, rgba(255,255,255,0.20), rgba(255,255,255,0));
+    }
+    .rb-cat {
+      font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+      opacity: 0.85; font-family: 'Inter','PingFang SC',sans-serif;
+    }
+    .ring-book .rb-title {
+      margin-top: 0;
+      writing-mode: horizontal-tb; text-orientation: mixed;
+      font-family: 'Noto Serif SC','SimSun',serif;
+      font-weight: 700; font-size: 17px; line-height: 1.38; letter-spacing: 0.02em;
+      text-align: center;
+      display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical;
+      -webkit-box-pack: center; overflow: hidden;
+      word-break: keep-all; overflow-wrap: break-word;
+    }
+    .rb-biz {
+      margin-top: 0; font-size: 10px; letter-spacing: 0.1em; opacity: 0.78;
+      font-family: 'Inter','PingFang SC',sans-serif;
+    }
+    .rb-draft {
+      position: absolute; right: 10px; top: 10px;
+      font-size: 9px; padding: 2px 7px; border-radius: 999px;
+      background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.3);
+      font-family: 'Inter','PingFang SC',sans-serif;
+    }
+
+    .ring-back {
+      position: absolute; right: 26px; top: 50%; transform: translateY(-50%);
+      z-index: 20; display: none;
+      padding: 8px 16px; border-radius: 999px;
+      background: #111; color: #fff; border: none; cursor: pointer;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+    }
+    #shelfStage.ring-open .ring-back { display: block; }
+
+    .ring-prompt {
+      position: absolute; left: 50%; bottom: 56px; transform: translateX(-50%);
+      z-index: 20; font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+      color: #5a6b7a; pointer-events: none; transition: opacity .4s ease;
+    }
+    #shelfStage.ring-open .ring-prompt { opacity: 0; }
+
+    .ring-view-cursor {
+      position: fixed; left: 0; top: 0; z-index: 200;
+      display: flex; align-items: center; gap: 6px;
+      padding: 9px 15px; border-radius: 999px;
+      background: #111; color: #fff;
+      font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      pointer-events: none; white-space: nowrap;
+      opacity: 0; transform: translate(-120px,-120px) translate(-50%,-50%);
+      transition: opacity .2s ease, transform .1s linear;
+    }
+    .ring-view-cursor.visible { opacity: 1; }
+    .ring-view-cursor::after { content: '↗'; font-size: 12px; }
+    .ring-title-tag {
+      position: fixed; bottom: 92px; left: 50%; z-index: 200;
+      transform: translateX(-50%);
+      padding: 7px 16px; border-radius: 999px;
+      background: #111; color: #fff;
+      font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      pointer-events: none; white-space: nowrap; opacity: 0; transition: opacity .25s ease;
+    }
+    .ring-title-tag.visible { opacity: 1; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;space-bg&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;space-grid&quot;&gt;&lt;/div&gt;
+
+&lt;!-- 盈米官方导航 --&gt;
+&lt;header class=&quot;yingmi-nav&quot;&gt;
+  &lt;div class=&quot;yingmi-nav-inner&quot;&gt;
+    &lt;div class=&quot;yingmi-logo&quot;&gt;
+      &lt;div class=&quot;yingmi-logo-mark&quot;&gt;盈&lt;/div&gt;
+      &lt;span class=&quot;yingmi-logo-text&quot;&gt;盈米 AI 开放平台&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;nav class=&quot;yingmi-nav-links&quot;&gt;
+      &lt;a href=&quot;#&quot;&gt;首页&lt;/a&gt;
+      &lt;a href=&quot;#&quot;&gt;MCP&lt;/a&gt;
+      &lt;a href=&quot;#&quot;&gt;Skills&lt;/a&gt;
+      &lt;a href=&quot;#&quot;&gt;智能体&lt;/a&gt;
+      &lt;a href=&quot;#&quot; class=&quot;active&quot;&gt;客户案例&lt;/a&gt;
+    &lt;/nav&gt;
+    &lt;a href=&quot;#&quot; class=&quot;yingmi-cta&quot;&gt;开通服务&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+
+&lt;!-- Stage 1: 书架（环形展开） --&gt;
+&lt;div class=&quot;stage&quot; id=&quot;shelfStage&quot;&gt;
+  &lt;!-- 普通书架容器：环形模式不使用，仅保留空节点 --&gt;
+  &lt;div class=&quot;shelf-scroll&quot; style=&quot;display:none&quot;&gt;&lt;div class=&quot;bookshelf-track&quot; id=&quot;bookshelf&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+
+  &lt;!-- 环形展开模式 (ring)：初始为环形旋转，自动展开为横向封面书廊 --&gt;
+  &lt;div class=&quot;ring-stage&quot; id=&quot;ringStage&quot;&gt;
+    &lt;div class=&quot;ring-drag-layer&quot; id=&quot;ringDragLayer&quot;&gt;
+      &lt;div class=&quot;particle-field&quot; id=&quot;particleField&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;ring&quot; id=&quot;ring&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;button class=&quot;ring-back&quot; id=&quot;ringBack&quot;&gt;← 环形&lt;/button&gt;
+    &lt;div class=&quot;ring-prompt&quot; id=&quot;ringPrompt&quot;&gt;展开为横向书廊&lt;/div&gt;
+    &lt;div class=&quot;ring-view-cursor&quot; id=&quot;ringViewCursor&quot;&gt;查看案例&lt;/div&gt;
+    &lt;div class=&quot;ring-title-tag&quot; id=&quot;ringTitleTag&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Stage 2: 左右两栏内页（点击卡片直接进入，无封面步骤） --&gt;
+&lt;div class=&quot;stage spread-stage hidden&quot; id=&quot;spreadStage&quot; onclick=&quot;maybeCloseSpread(event)&quot;&gt;
+  &lt;div class=&quot;book-spread&quot; id=&quot;bookSpread&quot; onclick=&quot;event.stopPropagation()&quot;&gt;
+    &lt;div class=&quot;spread-close&quot; onclick=&quot;backToShelf()&quot; title=&quot;返回书廊&quot;&gt;←&lt;/div&gt;
+    &lt;div class=&quot;page-left&quot;&gt;
+      &lt;span class=&quot;page-tag&quot; id=&quot;spreadTag&quot;&gt;&lt;/span&gt;
+      &lt;h1 class=&quot;page-title&quot; id=&quot;spreadTitle&quot;&gt;&lt;/h1&gt;
+      &lt;p class=&quot;page-intro&quot; id=&quot;spreadIntro&quot;&gt;&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;page-gutter&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;page-right&quot;&gt;
+      &lt;div class=&quot;metric-cards&quot; id=&quot;metricCards&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;draft-badge hidden&quot; id=&quot;draftBadge&quot;&gt;草稿待审&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  const cases = [
+    {
+      spine: '且慢AI小顾',
+      category: '智能投顾',
+      bucket: '盈米智能体场景',
+      title: '且慢AI小顾如何为成长型投资者提供 7×24 智能投顾？',
+      intro: '且慢APP 聚集大量成长型投资者，但传统人工投顾响应慢、覆盖窄，难以服务投前、投中、投后的海量长尾问题。盈米基于 MCP 与大模型能力打造 7×24 小时智能投顾助手且慢AI小顾，用自动化问答与个性化陪伴替代人工响应瓶颈，已验证 AI 投顾在真实投资场景中的服务规模与转化效率。',
+      metrics: [
+        { num: '220万+', label: '累计解决投资者问题' },
+        { num: '17万+', label: 'AI小顾累计服务用户' },
+        { num: '95%+', label: '回答通过率' }
+      ],
+      color: '#456272',
+      coverScale: 1.12, coverAspect: 0.75,
+      spreadStyle: 1,
+      status: 'completed'
+    },
+    {
+      spine: '盈米AI图书馆',
+      category: '内容生产',
+      bucket: '盈米 Skills 应用',
+      title: '某金融机构如何用 AI 打通投教内容全链路？',
+      intro: '【待补素材】该机构有大量投教与市场素材需求，但内容从入库、创作到审核、分发环节割裂。盈米提供的方案与落地方式待 mentor 补充。',
+      metrics: [],
+      color: '#f3f0ef',
+      coverScale: 0.96, coverAspect: 0.81,
+      spreadStyle: 2,
+      status: 'draft'
+    },
+    {
+      spine: '投顾内容生产',
+      category: '智能投顾',
+      bucket: '盈米 MCP 接入',
+      title: '某头部投顾平台如何用 AI 重塑投顾报告生产？',
+      intro: '该平台服务大量投顾与终端投资者，但人工撰写投顾报告耗时长、难以规模化，优质内容供给受限。盈米提供 MCP 与大模型能力，帮助其搭建自动化报告生成流程，投顾只需确认关键参数即可产出结构化报告，把人力释放到高价值服务上。',
+      metrics: [
+        { num: '5倍', label: '投顾报告生产效率提升' },
+        { num: '1份 → 5份/天', label: '单个投顾每日报告产量' },
+        { num: '15% → 30%', label: '开户入金转化率' }
+      ],
+      color: '#1c1b1b',
+      coverScale: 1.0, coverAspect: 0.76,
+      spreadStyle: 3,
+      status: 'completed'
+    },
+    {
+      spine: '智能搜索问答',
+      category: '内容生产',
+      bucket: '盈米 MCP 接入',
+      title: '某头部搜索平台如何为金融问答补上实时数据能力？',
+      intro: '该平台每天承接海量金融问答，但通用搜索难以稳定提供实时、可溯源的金融数据，回答质量受限。盈米通过 MCP 接入实时金融数据源与检索能力，让平台在原有搜索体系中直接调用结构化金融数据，自动整理并带来源的回答。',
+      metrics: [
+        { num: '日均数十万次', label: '金融问题调用量' },
+        { num: '100%', label: '产品与业绩数据来自实时金融数据源' },
+        { num: '全程可追溯', label: '回答附带数据来源与更新时间' }
+      ],
+      color: '#2c4a59',
+      coverScale: 0.92, coverAspect: 0.78,
+      spreadStyle: 4,
+      status: 'completed'
+    },
+    {
+      spine: '金融大模型训练',
+      category: '大模型合作',
+      bucket: '盈米 MCP 接入',
+      title: '某大模型平台如何打磨出可用的金融垂类能力？',
+      intro: '【待补素材】该平台具备通用大模型能力，但金融任务对专业性与准确性要求高，需要真实金融数据与评测闭环来验证能力。盈米提供的方案与落地方式待 mentor 补充。',
+      metrics: [
+        { num: '2类评测数据', label: '评测问题集与标准答案集' },
+        { num: '2个核心环节', label: '模型评测与结果验证' },
+        { num: '1套评测闭环', label: '从问题输入到标准答案校验' }
+      ],
+      color: '#506168',
+      coverScale: 0.85, coverAspect: 0.73,
+      spreadStyle: 5,
+      status: 'draft'
+    },
+    {
+      spine: '财富健康诊断',
+      category: '财富管理',
+      bucket: '盈米 MCP 接入',
+      title: '某财富管理平台如何上线家庭财务健康诊断？',
+      intro: '【待补素材】该平台希望为家庭用户提供财务健康诊断，但缺乏将资产、负债、现金流整合为可执行建议的能力。盈米提供的方案与落地方式待 mentor 补充。',
+      metrics: [
+        { num: '2类核心分析', label: '资产负债与现金流诊断' },
+        { num: '2类家庭输入', label: '家庭收支与财富目标' },
+        { num: '1份投资建议报告', label: '从诊断延伸至配置建议' }
+      ],
+      color: '#b04b49',
+      coverScale: 0.85, coverAspect: 0.80,
+      spreadStyle: 1,
+      status: 'draft'
+    },
+    {
+      spine: '热点内容营销',
+      category: '内容生产',
+      bucket: '盈米 Skills 应用',
+      title: '某运营团队如何用 AI 把热点快速变成营销内容？',
+      intro: '【待补素材】运营团队需围绕市场热点快速产出解读与营销内容，但选题、成稿、多渠道分发耗时。盈米提供的方案与落地方式待 mentor 补充。',
+      metrics: [],
+      color: '#accbdd',
+      coverScale: 0.97, coverAspect: 0.77,
+      spreadStyle: 2,
+      status: 'draft'
+    },
+    {
+      spine: '基金转换报告',
+      category: '智能投顾',
+      bucket: '盈米 MCP 接入',
+      title: '某头部银行如何用 AI 重塑理财经理的报告工作流？',
+      intro: '【待补素材】该银行理财经理需为客户频繁制作基金转换报告，原流程依赖人工整合持仓、行情与产品信息，耗时长、易出错。盈米提供的方案与落地方式待 mentor 补充。',
+      metrics: [
+        { num: '半天 → 20分钟内', label: '报告生产时间' },
+        { num: '3类核心数据', label: '持仓、行情与产品资料一站式整合' },
+        { num: '1份完整报告', label: '覆盖配置、风险与产品对比' }
+      ],
+      color: '#9f3e3d',
+      coverScale: 1.04, coverAspect: 0.75,
+      spreadStyle: 3,
+      status: 'draft'
+    },
+    {
+      spine: '小顾账户诊断',
+      category: '智能投顾',
+      bucket: '盈米智能体场景',
+      title: '小顾账户诊断如何通过一次对话就生成整合诊断报告？',
+      intro: '投资者面对分散的持仓与复杂市场，往往不知道账户哪里有风险、该如何调整。盈米将账户诊断能力整合进小顾，覆盖多维度诊断模块，用户一次对话即可获得整合诊断报告与可执行的调整建议，把专业投顾的复盘能力普惠化。',
+      metrics: [
+        { num: '9项/9大模块', label: '家庭财务健康诊断指标或报告模块' },
+        { num: '1次对话', label: '完成账户诊断与家庭规划' },
+        { num: '1份完整HTML报告', label: '输出整合型规划报告' },
+        { num: '2条并行分析线', label: '账户诊断与家庭财务规划' }
+      ],
+      color: '#c8e7fa',
+      coverScale: 1.08, coverAspect: 0.79,
+      spreadStyle: 4,
+      status: 'completed'
+    }
+  ];
+
+  // 每本书的&quot;真实书&quot;装帧：字体、装饰样式、点缀色、书页顶边色（封面标题字体取用）
+  const shelfStyle = [
+    { font: &quot;'SimSun','Noto Serif SC',serif&quot;,                  style: 'headband', accent: '#d4af37', edge: '#e9dcc0' },
+    { font: &quot;'Microsoft YaHei',sans-serif&quot;,                    style: 'ribbon',   accent: '#b04b49', edge: '#f0e6d2' },
+    { font: &quot;'KaiTi','STKaiti',serif&quot;,                        style: 'banded',   accent: '#d4af37', edge: '#d4af37' },
+    { font: &quot;'FangSong','FangSong_GB2312',serif&quot;,             style: 'emblem',   accent: '#c8e7fa', edge: '#e9dcc0' },
+    { font: &quot;'SimHei','Heiti SC',sans-serif&quot;,                 style: 'banded',   accent: '#aebfc8', edge: '#e9dcc0' },
+    { font: &quot;'LiSu','STLisu',serif&quot;,                          style: 'headband', accent: '#f3d27a', edge: '#e9dcc0' },
+    { font: &quot;'YouYuan','YouYuan',sans-serif&quot;,                 style: 'block',    accent: '#ffffff', edge: '#f0e6d2' },
+    { font: &quot;'SimSun','Noto Serif SC',serif&quot;,                 style: 'headband', accent: '#d4af37', edge: '#e9dcc0' },
+    { font: &quot;'KaiTi','STKaiti',serif&quot;,                        style: 'ribbon',   accent: '#1b88ee', edge: '#f0e6d2' }
+  ];
+
+  let activeIndex = null;
+  let lastFlownCard = null;
+  let currentMode = 'ring';
+  let ringController = null;
+  let shelfHoverController = null; // 仅作 backToShelf 守卫
+  let activePreviewIndex = null;  // 仅作 backToShelf 守卫
+
+  function getTextColor(hex) {
+    const r = parseInt(hex.slice(1,3), 16);
+    const g = parseInt(hex.slice(3,5), 16);
+    const b = parseInt(hex.slice(5,7), 16);
+    const luminance = (0.299*r + 0.587*g + 0.114*b) / 255;
+    return luminance &gt; 0.62 ? '#1c1b1b' : '#ffffff';
+  }
+
+  function buildMetricCards(metrics) {
+    if (!metrics || metrics.length === 0) {
+      return '&lt;div class=&quot;metric-section-title&quot;&gt;成果与价值&lt;/div&gt;&lt;div class=&quot;metric-grid&quot;&gt;&lt;div class=&quot;metric-empty&quot;&gt;指标数据待补充&lt;/div&gt;&lt;/div&gt;';
+    }
+    const cards = metrics.map(m =&gt; {
+      const parsed = parseMetric(m.num);
+      if (parsed) {
+        return `
+        &lt;div class=&quot;metric-card&quot;&gt;
+          &lt;div class=&quot;metric-num&quot; data-count=&quot;${parsed.num}&quot; data-suffix=&quot;${parsed.suffix}&quot;&gt;0${parsed.suffix}&lt;/div&gt;
+          &lt;div class=&quot;metric-label&quot;&gt;${m.label}&lt;/div&gt;
+        &lt;/div&gt;`;
+      }
+      return `
+        &lt;div class=&quot;metric-card&quot;&gt;
+          &lt;div class=&quot;metric-num&quot;&gt;${m.num}&lt;/div&gt;
+          &lt;div class=&quot;metric-label&quot;&gt;${m.label}&lt;/div&gt;
+        &lt;/div&gt;`;
+    }).join('');
+    return `&lt;div class=&quot;metric-section-title&quot;&gt;成果与价值&lt;/div&gt;&lt;div class=&quot;metric-grid&quot;&gt;${cards}&lt;/div&gt;`;
+  }
+
+  function parseMetric(str) {
+    if (!str) return null;
+    const m = String(str).match(/^[\d,]+(\.\d+)?/);
+    if (!m) return null;
+    const num = parseFloat(m[0].replace(/,/g, ''));
+    if (isNaN(num)) return null;
+    return { num: num, suffix: String(str).slice(m[0].length) };
+  }
+
+  function animateCountUp(el) {
+    if (!el) return;
+    const target = parseFloat(el.dataset.count);
+    const suffix = el.dataset.suffix || '';
+    const dec = (el.dataset.count &amp;&amp; el.dataset.count.indexOf('.') &gt;= 0) ? el.dataset.count.split('.')[1].length : 0;
+    if (isNaN(target)) return;
+    if (window.matchMedia &amp;&amp; window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      el.textContent = (dec ? target.toFixed(dec) : Math.round(target)) + suffix;
+      return;
+    }
+    if (el._raf) cancelAnimationFrame(el._raf);
+    const dur = 1300;
+    const start = performance.now();
+    function tick(now) {
+      const p = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = target * eased;
+      el.textContent = (dec ? val.toFixed(dec) : Math.round(val)) + suffix;
+      if (p &lt; 1) el._raf = requestAnimationFrame(tick);
+      else el.textContent = (dec ? target.toFixed(dec) : Math.round(target)) + suffix;
+    }
+    el._raf = requestAnimationFrame(tick);
+  }
+
+  // 点击卡片：直接展开左右两栏内页（跳过书本封面那一步）
+  /* 点击卡片 3D 放大飞入过渡：克隆当前卡片并放大冲向观者，同时内页淡入 */
+  function flyCardToViewer(cardEl, onDone) {
+    const rect = cardEl.getBoundingClientRect();
+    const cover = cardEl.querySelector('.rb-cover');
+    if (!cover) { onDone(); return; }
+    lastFlownCard = cardEl;
+    const originalOpacity = getComputedStyle(cardEl).opacity;
+    cardEl.style.opacity = '0'; // 飞行期间隐藏原卡片，避免重影
+    const clone = document.createElement('div');
+    clone.className = 'rb-cover card-fly-clone';
+    clone.innerHTML = cover.innerHTML;
+    const textColor = getComputedStyle(cover).color;
+    clone.style.cssText = `
+      position: fixed; left: ${rect.left}px; top: ${rect.top}px;
+      width: ${rect.width}px; height: ${rect.height}px; margin: 0; padding: 0;
+      border-radius: 8px; z-index: 9999; pointer-events: none;
+      transform-origin: center center;
+      transform: perspective(1200px) translateZ(0px) scale(1);
+      opacity: 1; transition: none;
+      color: ${textColor};
+    `;
+    document.body.appendChild(clone);
+
+    const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+    const dx = cx - (rect.left + rect.width/2);
+    const dy = cy - (rect.top + rect.height/2);
+
+    requestAnimationFrame(() =&gt; {
+      clone.style.transition = 'transform 0.58s cubic-bezier(0.16,1,0.3,1), opacity 0.40s ease 0.18s';
+      clone.style.transform = `perspective(1200px) translate(${dx}px, ${dy}px) translateZ(420px) scale(2.8)`;
+      clone.style.opacity = '0';
+    });
+
+    setTimeout(() =&gt; { clone.remove(); onDone(); }, 620);
+  }
+
+  function openCase(i, fromEl) {
+    activeIndex = i;
+    const c = cases[i];
+
+    document.getElementById('spreadTag').textContent = c.category;
+    document.getElementById('spreadTitle').innerHTML = wrapWords(c.title);
+    document.getElementById('spreadIntro').innerHTML = wrapWords(c.intro);
+    document.getElementById('metricCards').innerHTML = buildMetricCards(c.metrics);
+
+    const badge = document.getElementById('draftBadge');
+    badge.classList.toggle('hidden', c.status !== 'draft');
+
+    const bookSpread = document.getElementById('bookSpread');
+    bookSpread.classList.remove('opening');
+    void bookSpread.offsetWidth;
+    bookSpread.classList.add('opening');
+
+    if (fromEl) {
+      flyCardToViewer(fromEl, () =&gt; {});
+      // 飞行中途淡入内页
+      setTimeout(() =&gt; {
+        document.getElementById('shelfStage').classList.add('hidden');
+        document.getElementById('spreadStage').classList.remove('hidden');
+        document.getElementById('spreadStage').querySelectorAll('.metric-num').forEach(animateCountUp);
+      }, 180);
+    } else {
+      document.getElementById('shelfStage').classList.add('hidden');
+      document.getElementById('spreadStage').classList.remove('hidden');
+      document.getElementById('spreadStage').querySelectorAll('.metric-num').forEach(animateCountUp);
+    }
+  }
+
+  // 从内页返回环形书廊
+  function backToShelf() {
+    document.getElementById('spreadStage').classList.add('hidden');
+    document.getElementById('shelfStage').classList.remove('hidden');
+    if (lastFlownCard) { lastFlownCard.style.opacity = ''; lastFlownCard = null; }
+    activeIndex = null;
+  }
+
+  function maybeCloseSpread(e) {
+    if (e.target === document.getElementById('spreadStage')) backToShelf();
+  }
+
+  window.addEventListener('keydown', (e) =&gt; {
+    if (e.key === 'Escape') {
+      if (!document.getElementById('spreadStage').classList.contains('hidden')) backToShelf();
+    }
+  });
+
+  /* 中文分词：
+     1) 先用受保护短语表把&quot;投资者/家庭财务健康诊断/可用的/对话&quot;等整体包成 nowrap；
+     2) 其余文本用 Intl.Segmenter 做词义合并（≤8字整体），长句仍可在整体间断行 */
+  const NO_BREAK = [
+    '家庭财务健康诊断', '成长型投资者', '金融垂类能力', '财富管理平台', '智能投顾',
+    '热点内容营销', '转化导向', '账户诊断', '金融数据', '知识资产', '投顾报告',
+    '银行理财', '运营团队', 'AI图书馆', '大模型平台', '成长型', '投资者', '可用的',
+    '对话', '盈米', '叩富', '百度', '且慢', '投顾', '财富', '热点', '营销', '技能',
+    '接入', '借助', '资产', '数据', '能力'
+  ];
+  function wrapWords(text) {
+    const esc = (s) =&gt; s.replace(/&amp;/g, '&amp;amp;').replace(/&lt;/g, '&amp;lt;').replace(/&gt;/g, '&amp;gt;');
+    const wrapRest = (seg) =&gt; {
+      if (typeof Intl !== 'undefined' &amp;&amp; Intl.Segmenter) {
+        try {
+          const s = new Intl.Segmenter('zh', { granularity: 'word' });
+          const CAP = 8;                        // 单原子单元最大汉字数
+          let html = '', buf = '';
+          const flush = () =&gt; { if (buf) { html += '&lt;span class=&quot;nw&quot;&gt;' + esc(buf) + '&lt;/span&gt;'; buf = ''; } };
+          for (const p of s.segment(seg)) {
+            const w = p.segment;
+            if (!p.isWordLike) { flush(); html += esc(w); continue; }   // 标点/空白：可断行
+            if (/^[\u4e00-\u9fff]+$/.test(w)) {                         // 纯汉字片段
+              if (buf.length + w.length &gt; CAP) flush();
+              buf += w;
+            } else {                                                    // 拉丁/数字：独立整体
+              flush();
+              html += '&lt;span class=&quot;nw&quot;&gt;' + esc(w) + '&lt;/span&gt;';
+            }
+          }
+          flush();
+          return html;
+        } catch (e) { /* 分词失败退回原文本 */ }
+      }
+      return esc(seg);
+    };
+    let html = '', i = 0;
+    const findNext = (from) =&gt; {
+      let best = null;
+      for (const ph of NO_BREAK) {
+        const idx = text.indexOf(ph, from);
+        if (idx &gt;= 0 &amp;&amp; (!best || idx &lt; best.idx || (idx === best.idx &amp;&amp; ph.length &gt; best.ph.length)))
+          best = { idx, ph };
+      }
+      return best;
+    };
+    while (i &lt; text.length) {
+      const m = findNext(i);
+      if (!m) { html += wrapRest(text.slice(i)); break; }
+      if (m.idx &gt; i) html += wrapRest(text.slice(i, m.idx));
+      html += '&lt;span class=&quot;nw&quot;&gt;' + esc(m.ph) + '&lt;/span&gt;';
+      i = m.idx + m.ph.length;
+    }
+    return html;
+  }
+
+  /* ===== 环形展开模式：环形旋转的书 → 自动展开为横向封面书廊 ===== */
+  function buildRingBook(c, i) {
+    const text = getTextColor(c.color);
+    const draft = c.status === 'draft' ? '&lt;span class=&quot;rb-draft&quot;&gt;草稿&lt;/span&gt;' : '';
+    return `&lt;div class=&quot;rb-cover&quot; style=&quot;--book-color:${c.color};--cover-text:${text};&quot;&gt;
+      ${draft}
+      &lt;div class=&quot;rb-cat&quot;&gt;${c.bucket}&lt;/div&gt;
+      &lt;div class=&quot;rb-title&quot;&gt;${wrapWords(c.title)}&lt;/div&gt;
+      &lt;div class=&quot;rb-biz&quot;&gt;${c.category}&lt;/div&gt;
+    &lt;/div&gt;`;
+  }
+
+  function initRingMode() {
+    const stage = document.getElementById('shelfStage');
+    const ring = document.getElementById('ring');
+    const ringStage = document.getElementById('ringStage');
+    const backBtn = document.getElementById('ringBack');
+    const viewCursor = document.getElementById('ringViewCursor');
+    const titleTag = document.getElementById('ringTitleTag');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const N = cases.length;
+    const RADIUS = 300;
+    const H_GAP = 440;              // 卡片水平间距（卡片放大后需更宽，留足可见间距、避免重叠）
+    const STEP = 360 / N;
+    const LOOP_W = N * H_GAP;
+
+    const cardEls = [];
+    ring.innerHTML = '';
+    cases.forEach((c, i) =&gt; {
+      const el = document.createElement('article');
+      el.className = 'ring-book';
+      const angle = i * STEP;
+      const hx = (i - (N - 1) / 2) * H_GAP;
+      el.style.setProperty('--a', angle + 'deg');
+      el.style.setProperty('--r', RADIUS + 'px');
+      el.style.setProperty('--hx', hx + 'px');
+      el.innerHTML = buildRingBook(c, i);
+      ring.appendChild(el);
+      cardEls.push(el);
+    });
+    stage.classList.remove('ring-open', 'ring-settled');
+
+    /* ===== 浅蓝白流线粒子系统（参考图：通透小点 + 柔和波浪） ===== */
+    // 参考图配色：浅蓝白流线，但需在浅背景上可见 → 用有饱和度的蓝调
+    const WAVE_COLORS = ['#cfe7ff','#a9d4f5','#7fb8ec','#5aa9ec','#3d97e6','#bfe0ff'];
+    const WAVE_GLOWS = ['rgba(150,200,245,0.6)','rgba(130,185,235,0.6)','rgba(110,170,230,0.6)','rgba(90,155,225,0.6)','rgba(70,140,215,0.6)','rgba(160,205,245,0.6)'];
+    const PARTICLE_COUNT = 420;
+    const LANES = 7;                  // 由&quot;一条线&quot;改为&quot;多条波浪流线&quot;
+    const LANE_SPREAD = 64;           // 各波浪线之间的垂直间距
+    const LANE_BASE_LIFT = 20;        // 整体下沉基准
+    const particleField = document.getElementById('particleField');
+    const particleEls = [];
+    const particles = [];
+    let mouseX = -9999, mouseY = -9999;
+    document.addEventListener('mousemove', (e) =&gt; { mouseX = e.clientX; mouseY = e.clientY; });
+    for (let i = 0; i &lt; PARTICLE_COUNT; i++) {
+      const p = document.createElement('div');
+      p.className = 'coin-particle';
+      const size = 4 + Math.random() * 5; // 稍大一点，在浅背景上更清晰
+      p.style.width = size + 'px'; p.style.height = size + 'px';
+      p.style.marginLeft = (-size/2) + 'px'; p.style.marginTop = (-size/2) + 'px';
+      const ci = i % WAVE_COLORS.length;
+      p.style.setProperty('--pc', WAVE_COLORS[ci]); // 配色取自参考图浅蓝白
+      p.style.setProperty('--pg', WAVE_GLOWS[ci]);  // 对应柔和发光色
+      particleField.appendChild(p);
+      particleEls.push(p);
+      const lane = i % LANES;
+      const laneOffset = (lane - (LANES - 1) / 2) * LANE_SPREAD + LANE_BASE_LIFT;
+      // 更平缓、更长的波浪流线
+      const laneWaveAmp = 14 + (lane % 3) * 5;      // 起伏幅度（px），比原来更缓
+      const laneWaveLen = 320 + lane * 55;          // 波长更长
+      const laneWavePhase = lane * 0.75;            // 起始相位错开
+      const laneSlope = (lane - (LANES - 1) / 2) * 28; // 轻微对角线走向（px），各线斜率不同
+      particles.push({
+        baseX: (Math.random() - 0.5) * LOOP_W,
+        speedRatio: 0.25 + Math.random() * 0.35,
+        size,
+        phase: Math.random() * Math.PI * 2,
+        jumpY: 0,
+        jumpVy: 0,
+        lane, laneOffset, laneWaveAmp, laneWaveLen, laneWavePhase, laneSlope
+      });
+    }
+    function updateParticles() {
+      const half = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+      const t = performance.now();
+      for (let i = 0; i &lt; PARTICLE_COUNT; i++) {
+        const pt = particles[i];
+        let x = (pt.baseX + scroll * pt.speedRatio) % LOOP_W;
+        if (x &lt; -LOOP_W / 2) x += LOOP_W;
+        if (x &gt;= LOOP_W / 2) x -= LOOP_W;
+        const px = Math.max(-1.5, Math.min(1.5, x / half));
+        const apx = Math.abs(px);
+        const screenX = half + x;
+        // 波浪形 + 轻微对角线走向：参考图那种斜向飘动的流线感
+        const waveY = pt.laneWaveAmp * Math.sin(screenX / pt.laneWaveLen + t * 0.0010 + pt.laneWavePhase);
+        const diagonalY = pt.laneSlope * ((screenX / half) - 0.5);
+        const arcY = pt.laneOffset + diagonalY + waveY;
+        const laneDist = Math.abs(pt.lane - (LANES - 1) / 2);
+        const tz = -180 - laneDist * 30 - apx * 320;
+        const sc = 0.55 + 0.45 * (1 - apx);
+        // 后排波浪线更淡，制造纵深；但整体不透明度需足够高才能在浅背景上可见
+        let op = 0.62 - laneDist * 0.04 + 0.3 * (1 - apx);
+        // 柔和呼吸
+        const breathe = Math.sin(t * 0.0012 + pt.phase) * 0.06;
+        op += breathe;
+        // 鼠标靠近时向上跳动并轻微消散
+        const screenY = cy + arcY;
+        const dx = screenX - mouseX, dy = screenY - mouseY;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist &lt; 120) {
+          pt.jumpVy -= (120 - dist) * 0.018;
+          op -= (120 - dist) / 500;
+        }
+        pt.jumpVy += 0.35; // 重力
+        pt.jumpY += pt.jumpVy;
+        if (pt.jumpY &gt; 0) { pt.jumpY = 0; pt.jumpVy *= -0.38; }
+        const finalY = arcY + pt.jumpY + Math.sin(t * 0.0015 + pt.phase) * 2.5;
+        const el = particleEls[i];
+        el.style.setProperty('--phx', x.toFixed(1) + 'px');
+        el.style.setProperty('--pty', finalY.toFixed(1) + 'px');
+        el.style.setProperty('--ptz', tz.toFixed(1) + 'px');
+        el.style.setProperty('--psc', (sc + (pt.jumpY &lt; 0 ? 0.15 : 0)).toFixed(3));
+        el.style.setProperty('--pop', Math.max(0, Math.min(1, op)).toFixed(3));
+      }
+    }
+
+    let ringAngle = 0, spinning = true, rafId = null;
+    let isOpen = false, scroll = 0, targetScroll = 0;
+    const AUTO_SPEED = 0.35;
+    let isDown = false, startX = 0, dragStartScroll = 0;
+    let hoveredIndex = -1, lastPX = -100, lastPY = -100;
+    let loopRafId = null, settleTimer = null, bend = 0, prevScroll = 0;
+
+    function spin() {
+      if (!spinning) return;
+      ringAngle += 3; // 顺时针（展开前快速自转，字模糊到看不清）
+      ring.style.transform = `rotate(${ringAngle}deg)`;
+      rafId = requestAnimationFrame(spin);
+    }
+
+    function layoutLoop() {
+      const half = window.innerWidth / 2;
+      for (let i = 0; i &lt; N; i++) {
+        let x = (i * H_GAP + scroll) % LOOP_W;
+        if (x &lt; -LOOP_W / 2) x += LOOP_W;
+        if (x &gt;= LOOP_W / 2) x -= LOOP_W;
+        let px = x / half;
+        if (px &gt; 1.5) px = 1.5; else if (px &lt; -1.5) px = -1.5;
+        const apx = Math.abs(px);
+        // 凸形弧形：中间最高最前，两侧向下、向后；卡片间保留可见间距
+        const ry = (-px * 12).toFixed(2);       // 轻微侧转，让投影宽度尽量接近真实宽度
+        let sc = 1.30;                           // 非 hover 卡片 = 当前 hover 的中心卡大小（整体放大、不再明显缩小）
+        const tz = (100 - apx * 340).toFixed(1); // 中心 +100px 靠前，边缘后退（调浅纵深，避免满尺寸侧卡投影重叠）
+        const ty = (-apx * apx * 120).toFixed(1); // 两侧向上翘，中心最低：新卡片从左上方滑入正中心（非左下方）
+        let op = Math.max(0.25, 1 - apx * 0.45);
+        const sy = (1 - bend).toFixed(3);
+        const el = cardEls[i];
+        if (i === hoveredIndex) { sc *= 1.12; op = 1; }  // hover 后在此基础上再放大一点
+        el.style.setProperty('--hx', x.toFixed(1) + 'px');
+        el.style.setProperty('--ty', ty + 'px');
+        el.style.setProperty('--ry', ry + 'deg');
+        el.style.setProperty('--sc', sc.toFixed(3));
+        el.style.setProperty('--tz', tz + 'px');
+        el.style.setProperty('--op', op.toFixed(3));
+        el.style.setProperty('--sy', sy);
+        el.style.zIndex = Math.round(1000 - apx * 200) + (i === hoveredIndex ? 600 : 0);
+      }
+    }
+
+    function loopTick() {
+      if (!isOpen) return;
+      if (!isDown) targetScroll += AUTO_SPEED;
+      const easing = isDown ? 0.22 : 0.075;
+      scroll += (targetScroll - scroll) * easing;
+      const speed = Math.abs(scroll - prevScroll);
+      prevScroll = scroll;
+      bend = Math.min(0.16, speed * 0.014);
+      if (hoveredIndex &gt;= 0) {
+        const hx = parseFloat(cardEls[hoveredIndex].style.getPropertyValue('--hx')) || 0;
+        titleTag.style.left = (window.innerWidth / 2 + hx) + 'px';
+      }
+      layoutLoop();
+      updateParticles();
+      loopRafId = requestAnimationFrame(loopTick);
+    }
+
+    function openRing() {
+      if (isOpen) return;
+      isOpen = true;
+      spinning = false;
+      cancelAnimationFrame(rafId);
+      clearTimeout(autoOpenTimer);
+      ring.style.transition = 'transform 0.5s cubic-bezier(0.16,1,0.3,1)';
+      ring.style.transform = 'rotate(0deg)';
+      stage.classList.add('ring-open');
+      scroll = 0; targetScroll = 0;
+      layoutLoop();
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(() =&gt; {
+        if (!isOpen) return;
+        stage.classList.add('ring-settled');
+        if (!reduceMotion) loopTick();
+      }, reduceMotion ? 0 : 500);
+    }
+
+    function closeRing() {
+      if (!isOpen) return;
+      isOpen = false;
+      clearTimeout(settleTimer);
+      cancelAnimationFrame(loopRafId);
+      stage.classList.remove('ring-settled');
+      stage.classList.remove('ring-open');
+      scroll = 0; targetScroll = 0;
+      hideHover();
+      cardEls.forEach((el, i) =&gt; {
+        el.style.setProperty('--hx', (i - (N - 1) / 2) * H_GAP + 'px');
+      });
+      spinning = true;
+      ring.style.transition = 'none';
+      ring.style.transform = `rotate(${ringAngle}deg)`;
+      if (!reduceMotion) spin();
+    }
+
+    function showHover(i) {
+      hoveredIndex = i;
+      titleTag.textContent = cases[i].spine || cases[i].title;
+      viewCursor.style.transform = `translate(${lastPX + 24}px, ${lastPY + 24}px) translate(-50%,-50%)`;
+      viewCursor.classList.add('visible');
+      titleTag.classList.add('visible');
+      cardEls[i].classList.add('ring-hover');
+      if (reduceMotion) layoutLoop();
+    }
+    function hideHover() {
+      if (hoveredIndex &gt;= 0) cardEls[hoveredIndex]?.classList.remove('ring-hover');
+      hoveredIndex = -1;
+      viewCursor.classList.remove('visible');
+      titleTag.classList.remove('visible');
+      if (reduceMotion) layoutLoop();
+    }
+
+    cardEls.forEach((el, i) =&gt; {
+      el.addEventListener('pointerenter', () =&gt; { if (isOpen) showHover(i); });
+      el.addEventListener('pointerleave', () =&gt; { if (hoveredIndex === i) hideHover(); });
+      el.addEventListener('click', () =&gt; {
+        if (isOpen) openCase(i, el);
+        else openRing();
+      });
+    });
+    backBtn.addEventListener('click', (e) =&gt; { e.stopPropagation(); closeRing(); });
+
+    let ringPointerId = null, ringMoved = false, startY = 0;
+    const onDown = (e) =&gt; {
+      if (!isOpen) { openRing(); return; }
+      isDown = false; ringMoved = false;
+      ringPointerId = e.pointerId;
+      startX = e.pageX; startY = e.pageY; dragStartScroll = targetScroll;
+    };
+    const onUp = () =&gt; { isDown = false; ringMoved = false; ringPointerId = null; };
+    const onCancel = () =&gt; { isDown = false; ringMoved = false; ringPointerId = null; };
+    const onMove = (e) =&gt; {
+      lastPX = e.pageX; lastPY = e.pageY;
+      if (hoveredIndex &gt;= 0) viewCursor.style.transform = `translate(${e.pageX + 24}px,${e.pageY + 24}px) translate(-50%,-50%)`;
+      // 仅在发生实际拖拽位移后才捕获指针，避免按下即捕获吞掉书本的 click 事件
+      if (ringPointerId !== null &amp;&amp; !isDown) {
+        const dist = Math.hypot(e.pageX - startX, e.pageY - startY);
+        if (dist &gt; 6) { isDown = true; ringMoved = true; ringStage.setPointerCapture?.(e.pointerId); }
+      }
+      if (isDown &amp;&amp; isOpen) targetScroll = dragStartScroll + (e.pageX - startX);
+    };
+    const onWheel = (e) =&gt; {
+      if (!isOpen) { openRing(); return; }
+      const delta = Math.abs(e.deltaX) &gt; Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      targetScroll -= delta;   // 自然滚动：向右滑(deltaX&lt;0)→scroll增大→左书呈现，与拖拽一致
+      e.preventDefault();
+    };
+    const onLeave = () =&gt; { if (hoveredIndex &gt;= 0) hideHover(); };
+
+    ringStage.addEventListener('pointerdown', onDown);
+    ringStage.addEventListener('wheel', onWheel, { passive: false });
+    ringStage.addEventListener('pointerleave', onLeave);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onCancel);
+    window.addEventListener('pointermove', onMove);
+
+    let autoOpenTimer = null;
+    if (reduceMotion) {
+      openRing();
+    } else {
+      spin();
+      autoOpenTimer = setTimeout(openRing, 700);   // 短暂快速自转后自动展开，无需用户点击
+    }
+
+    return {
+      openRing, closeRing,
+      destroy() {
+        cancelAnimationFrame(rafId);
+        cancelAnimationFrame(loopRafId);
+        clearTimeout(settleTimer);
+        clearTimeout(autoOpenTimer);
+        ringStage.removeEventListener('pointerdown', onDown);
+        ringStage.removeEventListener('wheel', onWheel);
+        ringStage.removeEventListener('pointerleave', onLeave);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onCancel);
+        window.removeEventListener('pointermove', onMove);
+        stage.classList.remove('ring-open', 'ring-settled');
+        ring.innerHTML = '';
+        hideHover();
+      }
+    };
+  }
+
+  // ===== 启动：仅环形展开模式 =====
+  function startRing() {
+    const stage = document.getElementById('shelfStage');
+    stage.classList.add('ring-mode');
+    ringController = initRingMode();
+  }
+  window.addEventListener('DOMContentLoaded', startRing);
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+  </div>
+  <script>
+    function switchMode(m){
+      document.querySelectorAll('.mode-btn').forEach(b=>b.classList.toggle('active', b.dataset.mode===m));
+      document.getElementById('f-b').classList.toggle('show', m==='b');
+      document.getElementById('f-classic').classList.toggle('show', m==='classic');
+      document.getElementById('f-glass').classList.toggle('show', m==='glass');
+    }
+  </script>
+</body>
+</html>

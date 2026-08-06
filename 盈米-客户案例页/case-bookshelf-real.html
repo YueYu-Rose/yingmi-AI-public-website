@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>盈米客户案例中心 · 书架</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#e9f3fd;
+    --shelf:#5c3d2e;
+    --shelf-edge:#3e271c;
+    --page:#e8e4dc;
+    --text:#1a2230;
+    --muted:#5a6b7d;
+    --accent:#1b88ee;
+    --blue:#1b88ee;
+  }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",PingFang SC,Microsoft YaHei,sans-serif;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:48px 24px 64px;
+  }
+
+  .topbar{
+    width:min(1100px,100%);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:40px;
+    padding:0 8px;
+  }
+  .logo{font-size:18px;font-weight:700;color:#1a2230;letter-spacing:.5px}
+  .logo span{color:var(--blue)}
+  .contact{font-size:14px;color:var(--muted);border:1px solid rgba(0,0,0,.12);padding:8px 18px;border-radius:20px;cursor:pointer;transition:.2s}
+  .contact:hover{border-color:var(--blue);color:var(--blue)}
+
+  h1{font-size:34px;font-weight:700;text-align:center;margin-bottom:8px;letter-spacing:-.3px}
+  .subtitle{text-align:center;color:var(--muted);font-size:15px;margin-bottom:56px}
+
+  .shelf-wrap{
+    width:min(1040px,100%);
+    perspective:1400px;
+    overflow-x:auto;
+    padding-bottom:10px;
+  }
+  .shelf-wrap::-webkit-scrollbar{height:8px}
+  .shelf-wrap::-webkit-scrollbar-track{background:rgba(0,0,0,.06);border-radius:4px}
+  .shelf-wrap::-webkit-scrollbar-thumb{background:rgba(27,136,238,.45);border-radius:4px}
+  .shelf{
+    position:relative;
+    width:max-content;
+    min-width:100%;
+    height:170px;
+    margin-bottom:8px;
+    background:linear-gradient(180deg,#6f4a37 0%,#5c3d2e 70%,#3e271c 100%);
+    border-radius:4px;
+    box-shadow:
+      inset 0 6px 10px rgba(255,255,255,.06),
+      inset 0 -8px 14px rgba(0,0,0,.45),
+      0 20px 40px rgba(0,0,0,.55);
+    transform-style:preserve-3d;
+  }
+  .shelf::after{
+    content:"";
+    position:absolute;
+    bottom:-18px;
+    left:0;
+    right:0;
+    height:18px;
+    background:linear-gradient(180deg,#3e271c,#2a1a12);
+    border-radius:0 0 4px 4px;
+    box-shadow:0 16px 32px rgba(0,0,0,.45);
+  }
+  .books{
+    position:relative;
+    height:100%;
+    display:flex;
+    align-items:flex-end;
+    gap:6px;
+    padding:0 40px 4px;
+    transform:translateZ(18px);
+  }
+
+  .book-wrap{
+    position:relative;
+    transform-style:preserve-3d;
+    cursor:pointer;
+    transition:transform .35s cubic-bezier(.22,1,.36,1);
+  }
+  .book-wrap:hover{transform:translateY(-18px) translateZ(30px)}
+  .book-wrap:hover .tooltip{opacity:1;transform:translateX(-50%) translateY(-8px);pointer-events:auto}
+
+  .book{
+    position:relative;
+    transform-style:preserve-3d;
+    box-shadow:4px 6px 14px rgba(0,0,0,.5);
+  }
+  .book-spine{
+    position:absolute;
+    inset:0;
+    border-radius:3px 3px 0 0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:10px 4px;
+    overflow:hidden;
+  }
+  .book-spine::before{
+    content:"";
+    position:absolute;
+    left:0;top:0;bottom:0;
+    width:4px;
+    background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,0));
+  }
+  .book-title{
+    writing-mode:vertical-rl;
+    text-orientation:mixed;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:2px;
+    color:rgba(255,255,255,.92);
+    text-shadow:0 1px 2px rgba(0,0,0,.4);
+    white-space:nowrap;
+  }
+
+  .book-top{
+    position:absolute;
+    top:0;left:0;right:0;
+    height:16px;
+    background:#d4cfc6;
+    transform-origin:top;
+    transform:rotateX(90deg) translateY(-16px);
+    border-radius:3px 3px 0 0;
+    box-shadow:inset 0 2px 4px rgba(0,0,0,.15);
+  }
+  .book-side{
+    position:absolute;
+    top:0;bottom:0;right:0;
+    width:16px;
+    background:repeating-linear-gradient(90deg,#f3efe8 0,#f3efe8 2px,#e0dcd4 2px,#e0dcd4 3px);
+    transform-origin:right;
+    transform:rotateY(90deg) translateX(16px);
+    border-radius:0 3px 0 0;
+  }
+
+  .tooltip{
+    position:absolute;
+    left:50%;
+    bottom:calc(100% + 22px);
+    transform:translateX(-50%) translateY(4px);
+    background:rgba(20,22,28,.95);
+    border:1px solid rgba(255,255,255,.12);
+    padding:12px 16px;
+    border-radius:10px;
+    width:max-content;
+    max-width:240px;
+    opacity:0;
+    pointer-events:none;
+    transition:.25s;
+    z-index:10;
+    box-shadow:0 12px 30px rgba(0,0,0,.5);
+  }
+  .tooltip::after{
+    content:"";
+    position:absolute;
+    left:50%;bottom:-6px;
+    transform:translateX(-50%) rotate(45deg);
+    width:10px;height:10px;
+    background:rgba(20,22,28,.95);
+    border-right:1px solid rgba(255,255,255,.12);
+    border-bottom:1px solid rgba(255,255,255,.12);
+  }
+  .tooltip-tag{font-size:11px;color:var(--blue);margin-bottom:4px}
+  .tooltip-title{font-size:14px;font-weight:600;line-height:1.4}
+
+  .draft-badge{
+    position:absolute;
+    top:-10px;right:-10px;
+    background:#f59e0b;
+    color:#1a1a1a;
+    font-size:10px;
+    font-weight:700;
+    padding:3px 7px;
+    border-radius:10px;
+    box-shadow:0 3px 8px rgba(0,0,0,.35);
+    z-index:5;
+  }
+
+  /* detail overlay */
+  .overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.72);
+    backdrop-filter:blur(4px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:100;
+    padding:24px;
+  }
+  .overlay.active{display:flex}
+  .book-open{
+    width:min(960px,100%);
+    aspect-ratio:16/10;
+    background:linear-gradient(90deg,#f7f4ef 49.5%,#e8e2d8 49.5%,#e8e2d8 50.5%,#fdfbf7 50.5%);
+    border-radius:8px;
+    box-shadow:0 30px 70px rgba(0,0,0,.6);
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    overflow:hidden;
+    position:relative;
+  }
+  .close{
+    position:absolute;
+    top:16px;right:16px;
+    width:34px;height:34px;
+    border-radius:50%;
+    background:rgba(0,0,0,.06);
+    border:none;
+    font-size:22px;
+    cursor:pointer;
+    color:#555;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .page{padding:48px 44px;display:flex;flex-direction:column}
+  .page-left{border-right:1px solid rgba(0,0,0,.06)}
+  .page-tag{display:inline-block;font-size:12px;color:var(--blue);background:#eaf4fd;border:1px solid #cfe6fc;padding:5px 12px;border-radius:20px;margin-bottom:18px;width:fit-content}
+  .page h2{font-size:30px;line-height:1.28;color:#111;font-weight:800;letter-spacing:-.3px;margin-bottom:22px}
+  .page-intro{font-size:15px;line-height:1.75;color:#444;max-width:420px}
+  .page-right{align-items:flex-start;justify-content:center;padding-left:56px}
+  .metric-card{background:#fff;border:1px solid #e2e2df;border-radius:14px;padding:26px 28px;margin-bottom:16px;width:100%;max-width:320px;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+  .metric-card .num{font-size:42px;font-weight:800;color:#111;line-height:1;letter-spacing:-1px}
+  .metric-card .lab{margin-top:10px;font-size:14px;color:#666}
+  .draft-note{margin-top:18px;font-size:12px;color:#b45309;background:#fffbeb;border:1px solid #fcd34d;padding:8px 12px;border-radius:8px}
+
+  .bottom-cta{margin-top:64px;text-align:center;color:var(--muted);font-size:14px}
+  .bottom-cta span{color:var(--blue);cursor:pointer}
+
+  @media (max-width:720px){
+    .shelf{height:130px}
+    .books{padding:0 16px 4px;gap:4px}
+    .book-title{font-size:10px;letter-spacing:1px}
+    .book-open{aspect-ratio:auto;grid-template-columns:1fr;height:auto;max-height:90vh;overflow-y:auto}
+    .page{padding:28px}
+    .page-right{padding-left:28px;align-items:stretch}
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="logo">盈米 <span>AI</span> 开放平台</div>
+  <div class="contact">开通服务</div>
+</nav>
+
+<h1>客户案例中心</h1>
+<p class="subtitle">每一本书都是一次真实的 AI 能力落地</p>
+
+<div class="shelf-wrap" id="shelfWrap"></div>
+
+<div class="overlay" id="overlay">
+  <div class="book-open" id="bookOpen">
+    <button class="close" onclick="closeDetail()">×</button>
+    <div class="page page-left">
+      <span class="page-tag" id="pTag">分类</span>
+      <h2 id="pTitle">标题</h2>
+      <p class="page-intro" id="pIntro">详情</p>
+    </div>
+    <div class="page page-right">
+      <div class="metric-card">
+        <div class="num" id="pM1n">0</div>
+        <div class="lab" id="pM1l">说明</div>
+      </div>
+      <div class="metric-card">
+        <div class="num" id="pM2n">0</div>
+        <div class="lab" id="pM2l">说明</div>
+      </div>
+      <div class="draft-note" id="pDraft" style="display:none">此案例素材仍在补充中，当前内容为占位草稿，待审核确认。</div>
+    </div>
+  </div>
+</div>
+
+<p class="bottom-cta">没有找到你需要的场景？<span>联系我们共建案例 →</span></p>
+
+<script>
+const CASES=[
+  {cat:'智能投顾', spine:'智能投顾', title:'且慢AI小顾如何为成长型投资者提供 7×24 智能投顾？',
+   intro:'且慢APP 聚集大量成长型投资者，但传统人工投顾响应慢、覆盖窄，难以服务投前、投中、投后的海量长尾问题。盈米基于 MCP 与大模型能力打造 7×24 小时智能投顾助手且慢AI小顾，用自动化问答与个性化陪伴替代人工响应瓶颈，已验证 AI 投顾在真实投资场景中的服务规模与转化效率。',
+   m1n:'17万+', m1l:'累计服务用户', m2n:'转化率翻倍', m2l:'较传统投顾模式', draft:false,
+   h:148, w:44, color:'linear-gradient(180deg,#1e3a5f,#13263f)', lean:0},
+  {cat:'智能投顾', spine:'投顾报告', title:'某券商投顾团队如何把报告产出效率提升约 5 倍？',
+   intro:'某券商投顾团队原有报告依赖人工撰写，投顾产能受限、客户触达效率低。盈米通过 MCP 接入市场数据与大模型内容能力，将报告生产从人工整理改为结构化生成，投顾可以把更多时间投入到客户转化与服务中。',
+   m1n:'约5倍', m1l:'报告生产效率', m2n:'30%', m2l:'客户转化率提升', draft:false,
+   h:162, w:40, color:'linear-gradient(180deg,#6b2c2c,#4a1d1d)', lean:-2},
+  {cat:'智能投顾', spine:'账户诊断', title:'小顾账户诊断如何通过一次对话就生成整合诊断报告？',
+   intro:'某基金平台用户持仓分散、产品多，缺乏统一视角看清整体账户健康度。盈米基于账户分析能力，把资产、负债、收益、风险等维度整合为一份结构化诊断报告，一次交互即可输出完整建议。',
+   m1n:'9大模块', m1l:'整合诊断报告', m2n:'1次交互', m2l:'生成全部建议', draft:false,
+   h:140, w:46, color:'linear-gradient(180deg,#2d4a3e,#1b2f27)', lean:1},
+  {cat:'财富管理', spine:'转换报告', title:'某银行理财团队如何把基金转换报告从半天压缩到 20 分钟？',
+   intro:'某银行理财团队在处理客户基金转换时，需要人工整合持仓、行情、产品信息并生成报告，耗时长、标准化程度低。盈米通过 MCP 接入数据与报告生成能力，帮助理财经理快速输出基金转换报告，提升服务效率。',
+   m1n:'20分钟内', m1l:'完成基金转换报告', m2n:'持仓整合', m2l:'行情产品信息打通', draft:true,
+   h:154, w:42, color:'linear-gradient(180deg,#8b5a2b,#5c3a1a)', lean:-1},
+  {cat:'财富管理', spine:'财富诊断', title:'某财富管理平台如何为用户提供家庭财务健康诊断？',
+   intro:'某财富管理平台希望帮助用户从单一产品视角转向整体财务健康视角，但缺少系统化的诊断工具。盈米基于家庭财务、资产负债与现金流分析能力，为用户提供从现状诊断到行动建议的一站式服务。',
+   m1n:'诊断+建议', m1l:'从财务现状到行动', m2n:'家庭财务', m2l:'现金流目标规划', draft:true,
+   h:136, w:40, color:'linear-gradient(180deg,#3d4f61,#283542)', lean:2},
+  {cat:'大模型合作', spine:'模型训练', title:'某大模型平台如何训练金融垂类专业能力？',
+   intro:'某大模型平台需要提升模型在金融场景的专业表现，但通用训练数据难以覆盖行业知识与任务要求。盈米基于真实金融数据与垂类评测体系，帮助平台完成金融能力的训练与验证闭环。',
+   m1n:'训练+评测', m1l:'金融垂类能力闭环', m2n:'真实金融数据', m2l:'专业任务增强', draft:true,
+   h:150, w:38, color:'linear-gradient(180deg,#4a3b5c,#2e243a)', lean:0},
+  {cat:'大模型合作', spine:'搜索问答', title:'某头部搜索平台如何让金融问答获得 100% 实时数据源？',
+   intro:'某头部搜索平台在回答金融类问题时，需要确保数据来源的实时性与可靠性。盈米通过 MCP 提供行情、资讯等实时金融数据接口，让搜索答案直接引用结构化来源，日均服务大量金融问答请求。',
+   m1n:'100%', m1l:'实时金融数据源', m2n:'数十万次', m2l:'日均调用量', draft:false,
+   h:158, w:44, color:'linear-gradient(180deg,#1b4d6b,#10354d)', lean:-1},
+  {cat:'内容生产', spine:'AI图书馆', title:'某资管机构如何打造投教内容全链路生产？',
+   intro:'某资管机构需要持续产出合规、专业、可复用的投教内容，但人工创作周期长、版本管理分散。盈米通过内容生产工具链，覆盖素材入库、智能创作、审核与订阅分发，形成标准化内容资产。',
+   m1n:'内容全链路', m1l:'入库创作审核订阅', m2n:'投教知识', m2l:'市场素材模板', draft:true,
+   h:144, w:40, color:'linear-gradient(180deg,#2c5a4e,#1a3a30)', lean:1},
+  {cat:'内容生产', spine:'热点营销', title:'某运营团队如何围绕热点快速生产多渠道营销内容？',
+   intro:'某运营团队希望把市场热点快速转化为可发布内容，但选题、成稿、分发环节分散，响应速度慢。盈米通过热点追踪与内容生成能力，帮助团队实现从选题到多场景内容分发的高效流转。',
+   m1n:'多场景', m1l:'热点解读营销复用', m2n:'选题成稿', m2l:'多渠道分发', draft:true,
+   h:132, w:46, color:'linear-gradient(180deg,#7c4a3a,#4f2d22)', lean:2},
+];
+
+const wrap=document.getElementById('shelfWrap');
+// single shelf, all cases in one row (horizontal scroll)
+const shelf=document.createElement('div');
+shelf.className='shelf';
+const books=document.createElement('div');
+books.className='books';
+CASES.forEach(c=>{
+    const bw=document.createElement('div');
+    bw.className='book-wrap';
+    bw.style.height=(c.h+16)+'px';
+    bw.style.width=c.w+'px';
+    bw.style.transform=`rotate(${c.lean}deg)`;
+    bw.onclick=()=>openCase(c);
+    bw.innerHTML=`
+      <div class="book" style="width:${c.w}px;height:${c.h}px;">
+        <div class="book-top"></div>
+        <div class="book-side"></div>
+        <div class="book-spine" style="background:${c.color};">
+          <div class="book-title">${c.spine}</div>
+        </div>
+      </div>
+      ${c.draft?'<div class="draft-badge">草稿</div>':''}
+      <div class="tooltip">
+        <div class="tooltip-tag">${c.cat}</div>
+        <div class="tooltip-title">${c.title}</div>
+      </div>
+    `;
+    books.appendChild(bw);
+  });
+  shelf.appendChild(books);
+  wrap.appendChild(shelf);
+
+function openCase(c){
+  document.getElementById('pTag').textContent=c.cat;
+  document.getElementById('pTitle').textContent=c.title;
+  document.getElementById('pIntro').textContent=c.intro;
+  document.getElementById('pM1n').textContent=c.m1n;
+  document.getElementById('pM1l').textContent=c.m1l;
+  document.getElementById('pM2n').textContent=c.m2n;
+  document.getElementById('pM2l').textContent=c.m2l;
+  document.getElementById('pDraft').style.display=c.draft?'block':'none';
+  document.getElementById('overlay').classList.add('active');
+}
+function closeDetail(){
+  document.getElementById('overlay').classList.remove('active');
+}
+</script>
+
+</body>
+</html>

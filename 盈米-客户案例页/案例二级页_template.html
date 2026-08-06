@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{CLIENT_NAME}} · 客户案例</title>
+<style>
+:root{
+  --blue:#1b88ee; --blue-d:#2c41a0; --ink:#1f2733; --sub:#606a76; --weak:#8a94a3;
+  --line:#e8edf2; --soft:#f5f8fc; --soft2:#eaf4fd; --bg:#ffffff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* 草稿·待审核 角标 */
+.badge{position:fixed;top:16px;right:16px;background:#fff3e0;color:#b26a00;border:1px solid #ffd591;font-size:12px;padding:6px 12px;border-radius:20px;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+
+/* 顶部导航 */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:16px;color:var(--blue-d)}
+.brand span{color:var(--blue)}
+.nav .act{font-size:13px;color:#fff;background:var(--blue);padding:8px 16px;border-radius:8px}
+
+/* 面包屑 */
+.crumb{font-size:13px;color:var(--weak);margin:24px 0 8px}
+.crumb b{color:var(--sub);font-weight:600}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:start;padding:40px 0 64px}
+.tag{display:inline-block;font-size:12px;color:var(--blue);background:var(--soft2);border:1px solid #cfe6fc;padding:5px 12px;border-radius:20px;margin-bottom:18px}
+h1{font-size:38px;line-height:1.28;font-weight:800;letter-spacing:-.4px;max-width:780px}
+h1 .hl{color:var(--blue)}
+.intro{margin-top:22px;font-size:16px;color:var(--sub);line-height:1.7}
+.metrics{display:flex;flex-direction:column;gap:18px;margin-top:4px}
+.metric{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:24px 26px}
+.metric .num{font-size:42px;font-weight:800;color:var(--ink);line-height:1;letter-spacing:-1px}
+.metric .lab{margin-top:10px;font-size:14px;color:var(--sub)}
+
+/* 页脚 */
+.foot{border-top:1px solid var(--line);padding:24px 0;font-size:13px;color:var(--weak);display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="badge">{{STATUS}}</div>
+<div class="wrap">
+
+  <nav class="nav">
+    <div class="brand">盈米 <span>AI 开放平台</span></div>
+    <a class="act" href="#">开通服务</a>
+  </nav>
+
+  <div class="crumb">客户案例 <b>/ {{CATEGORY}}</b></div>
+
+  <section class="hero">
+    <div class="left">
+      <span class="tag">{{CATEGORY}}</span>
+      <h1>{{TITLE}}</h1>
+      <p class="intro">{{INTRO}}</p>
+    </div>
+    <div class="metrics">
+      <div class="metric">
+        <div class="num">{{METRIC1_NUM}}</div>
+        <div class="lab">{{METRIC1_LABEL}}</div>
+      </div>
+      <div class="metric">
+        <div class="num">{{METRIC2_NUM}}</div>
+        <div class="lab">{{METRIC2_LABEL}}</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>盈米 AI 开放平台 · 客户案例</span>
+    <span>本页为设计稿，待审核后上线</span>
+  </footer>
+
+</div>
+</body>
+</html>

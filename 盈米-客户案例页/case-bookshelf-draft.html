@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1024" />
+<title>客户案例 · 一级页（书架设计稿 v1.3）</title>
+<!--
+  ============================================================
+  盈米 AI 开放平台 · 客户案例一级页（书架隐喻）设计稿
+  对齐文档：设计决策与实施说明 v1.3（详情正文呈现方式修正）
+  —— 阶段1：静态结构（书架默认态 + 打开详情态）。动效为 CSS 占位，
+     后续阶段将按文档升级为 GSAP（Flip 抽出 + Timeline 开书）。
+
+  【如何编辑内容】
+  只需修改本文件底部的 CASES 数组：
+    spine  = 书脊短主题（4–8字，不露客户名）
+    label  = 详情左页小标签（如「小顾客户案例 · 智能投顾」）
+    title  = 详情左页问句标题（20–35字，不重复右页数字）
+    desc   = 左页融合正文（100–160字，内嵌画像/挑战/方案，不写数字）
+    m1n/m1l = 右页主指标（最强焦点）
+    m2n/m2l = 右页辅助指标（0–2个，无真实数据时不显示）
+    color  = 书脊颜色（受控于统一色板）
+    h      = 书高（轻微变化更自然）
+    draft  = true 时书角显示「草稿」标记（待补素材案例）
+  ============================================================
+-->
+<style>
+  :root{
+    --ink:#1f2733; --sub:#606a76; --line:#e6eaf0;
+    --blue:#1b88ee; --deep:#2f4299; --soft:#f3f7fc;
+    --bg:#f5f7fa; --shelf:#e8ecf2; --shelf-lip:#cdd4df;
+    --nav-h:64px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased;
+    min-height:100vh; display:flex; flex-direction:column;
+  }
+
+  /* ---------- 顶部导航（与二级页一致） ---------- */
+  header{
+    height:var(--nav-h); display:flex; align-items:center; justify-content:space-between;
+    padding:0 40px; border-bottom:1px solid var(--line); background:#fff;
+  }
+  .brand{font-size:17px; font-weight:800; letter-spacing:-.3px}
+  .brand b{color:var(--blue)}
+  .nav-right{display:flex; align-items:center; gap:24px; font-size:14px; color:var(--sub)}
+  .nav-right a{color:var(--sub); text-decoration:none}
+  .nav-right a.active{color:var(--ink); font-weight:700}
+  .btn{padding:9px 18px; border-radius:9px; background:var(--blue); color:#fff; font-weight:600; font-size:14px; border:none; cursor:pointer}
+
+  /* ---------- 一级页主体 ---------- */
+  main{flex:1; display:flex; flex-direction:column; align-items:center; padding:40px 24px 0}
+  .page-head{text-align:center; margin-bottom:8px}
+  .page-head h1{font-size:30px; font-weight:800; letter-spacing:-.5px}
+  .page-head p{margin-top:10px; font-size:14px; color:var(--sub)}
+
+  /* ---------- 书架 ---------- */
+  .shelf{
+    position:relative; width:min(1180px,94vw); margin-top:24px;
+    background:linear-gradient(#fff,#fafbfc);
+    border-radius:14px; box-shadow:0 12px 40px rgba(35,50,80,.08);
+    padding:46px 34px 0;
+  }
+  .books{display:flex; gap:16px; align-items:flex-end; justify-content:center; padding-bottom:0}
+  .book{
+    position:relative; width:104px; border:none; padding:0; cursor:pointer;
+    border-radius:5px 7px 7px 5px; color:#fff; text-align:center;
+    box-shadow:0 4px 10px rgba(30,45,75,.18);
+    transition:transform .25s ease, box-shadow .25s ease;
+    display:flex; flex-direction:column; justify-content:flex-start; align-items:center;
+    padding-top:22px; font-family:inherit;
+  }
+  .book::after{ /* 书页侧边 */
+    content:""; position:absolute; top:0; right:0; width:7px; height:100%;
+    background:rgba(255,255,255,.22); border-radius:0 7px 7px 0;
+  }
+  .book:hover,.book:focus-visible{
+    transform:translateY(-14px) scale(1.02);
+    box-shadow:0 18px 34px rgba(30,45,75,.30);
+    outline:none; z-index:5;
+  }
+  .book .spine-theme{
+    font-size:15px; font-weight:700; line-height:1.35; letter-spacing:1px;
+    text-shadow:0 1px 2px rgba(0,0,0,.18); padding:0 8px;
+  }
+  .book .draft-tag{
+    position:absolute; bottom:10px; left:50%; transform:translateX(-50%);
+    font-size:11px; background:rgba(255,255,255,.92); color:#b15a00;
+    padding:2px 8px; border-radius:10px; font-weight:700; letter-spacing:.5px;
+  }
+  .book .tip{
+    position:absolute; bottom:calc(100% + 12px); left:50%; transform:translateX(-50%) translateY(6px);
+    width:240px; background:var(--ink); color:#fff; font-size:13px; line-height:1.5;
+    padding:10px 12px; border-radius:10px; opacity:0; pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease; z-index:20; text-align:left; font-weight:400;
+  }
+  .book .tip::after{
+    content:""; position:absolute; top:100%; left:50%; transform:translateX(-50%);
+    border:7px solid transparent; border-top-color:var(--ink);
+  }
+  .book:hover .tip,.book:focus-visible .tip{opacity:1; transform:translateX(-50%) translateY(0)}
+
+  .shelf-plank{
+    height:20px; margin:0 -34px; border-radius:0 0 14px 14px;
+    background:linear-gradient(var(--shelf),var(--shelf-lip));
+    box-shadow:0 8px 16px rgba(35,50,80,.10);
+  }
+
+  footer{
+    margin-top:auto; padding:26px 40px; border-top:1px solid var(--line);
+    color:var(--sub); font-size:13px; text-align:center; background:#fff;
+  }
+
+  /* ---------- 详情浮层（打开的书） ---------- */
+  .overlay{
+    position:fixed; inset:0; background:rgba(20,28,46,.55);
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; pointer-events:none; transition:opacity .3s ease; z-index:100;
+  }
+  .overlay.open{opacity:1; pointer-events:auto}
+  .book-open{
+    position:relative; width:min(960px,92vw); height:min(560px,82vh);
+    background:#fff; border-radius:12px; display:flex; overflow:hidden;
+    box-shadow:0 30px 80px rgba(15,25,50,.40); transform:scale(.95); transition:transform .35s ease;
+  }
+  .overlay.open .book-open{transform:scale(1)}
+  .page-left{flex:1; padding:52px 46px; background:#fcfcfa; display:flex; flex-direction:column}
+  .page-right{
+    flex:1; padding:52px 46px; background:#fff; display:flex; flex-direction:column; justify-content:center;
+    border-left:1px solid var(--line);
+  }
+  .book-spine{
+    width:14px; background:linear-gradient(90deg,#e9e9e4,#f7f7f2,#e9e9e4);
+    box-shadow:inset 0 0 6px rgba(0,0,0,.06);
+  }
+  .case-label{font-size:13px; color:var(--blue); font-weight:700; margin-bottom:16px}
+  .case-title{font-size:25px; font-weight:800; line-height:1.4; letter-spacing:-.3px; max-width:420px}
+  .case-desc{margin-top:22px; font-size:15.5px; line-height:1.85; color:#3c4452; max-width:440px}
+  .metrics-wrap{width:100%}
+  .metric-main{margin-bottom:30px}
+  .metric-main .num{font-size:54px; font-weight:800; color:var(--ink); line-height:1; letter-spacing:-1.5px}
+  .metric-main .lab{margin-top:12px; font-size:14px; color:var(--sub)}
+  .metric-aux{padding-top:22px; border-top:1px solid var(--line)}
+  .metric-aux .num{font-size:27px; font-weight:700; color:var(--deep); line-height:1.1}
+  .metric-aux .lab{margin-top:6px; font-size:13px; color:var(--sub)}
+  .close-btn{
+    position:absolute; top:16px; right:18px; z-index:10;
+    background:#fff; border:1px solid var(--line); color:var(--ink);
+    font-size:13px; font-weight:600; padding:8px 14px; border-radius:9px; cursor:pointer;
+  }
+  .close-btn:hover{border-color:var(--blue); color:var(--blue)}
+
+  @media (prefers-reduced-motion: reduce){
+    .book,.book .tip,.overlay,.book-open{transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">盈米 <b>AI 开放平台</b></div>
+    <nav class="nav-right">
+      <a href="#">MCP</a>
+      <a href="#">Skills</a>
+      <a href="#" class="active">客户案例</a>
+      <button class="btn">开通服务</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <h1>客户案例</h1>
+      <p>悬停查看案例标题 · 点击任意一本书展开详情</p>
+    </div>
+
+    <section class="shelf" aria-label="客户案例书架">
+      <div class="books" id="books"></div>
+      <div class="shelf-plank"></div>
+    </section>
+  </main>
+
+  <footer>盈米 AI 开放平台 · 客户案例（设计稿 v1.3）｜ 案例内容均为匿名展示</footer>
+
+  <!-- 详情浮层 -->
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="案例详情">
+    <div class="book-open">
+      <button class="close-btn" id="closeBtn">关闭 / 返回书架</button>
+      <div class="page-left">
+        <div class="case-label" id="d-label"></div>
+        <div class="case-title" id="d-title"></div>
+        <div class="case-desc" id="d-desc"></div>
+      </div>
+      <div class="book-spine"></div>
+      <div class="page-right">
+        <div class="metrics-wrap">
+          <div class="metric-main">
+            <div class="num" id="d-m1n"></div>
+            <div class="lab" id="d-m1l"></div>
+          </div>
+          <div class="metric-aux">
+            <div class="num" id="d-m2n"></div>
+            <div class="lab" id="d-m2l"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ============ 可编辑数据：修改这里即可换内容 ============ */
+const CASES = [
+  {
+    spine:'智能投顾陪伴',
+    label:'小顾客户案例 · 智能投顾',
+    title:'且慢AI小顾如何为成长型投资者提供 7×24 智能投顾？',
+    desc:'且慢APP 聚集大量成长型投资者，但传统人工投顾响应慢、覆盖窄，难以服务投前、投中、投后的海量长尾问题。盈米基于 MCP 与大模型能力打造 7×24 小时智能投顾助手且慢AI小顾，用自动化问答与个性化陪伴替代人工响应瓶颈，已验证 AI 投顾在真实投资场景中的服务规模与转化效率。',
+    m1n:'17万+', m1l:'累计服务用户',
+    m2n:'转化率翻倍', m2l:'较传统投顾模式',
+    color:'#2F4299', h:200, draft:false
+  },
+  {
+    spine:'投顾报告提效',
+    label:'某头部投顾平台 · 智能投顾',
+    title:'某头部投顾平台如何用 AI 重塑投顾报告生产？',
+    desc:'该平台服务大量投顾与终端投资者，但人工撰写投顾报告耗时长、难以规模化，优质内容供给受限。盈米提供 MCP 与大模型能力，帮助其搭建自动化报告生成流程，投顾只需确认关键参数即可产出结构化报告，把人力释放到高价值服务上。',
+    m1n:'约5倍', m1l:'报告生产效率',
+    m2n:'30%', m2l:'客户转化率',
+    color:'#1B88EE', h:212, draft:false
+  },
+  {
+    spine:'金融问答检索',
+    label:'某头部搜索平台 · 内容生产',
+    title:'某头部搜索平台如何为金融问答补上实时数据能力？',
+    desc:'该平台每天承接海量金融问答，但通用搜索难以稳定提供实时、可溯源的金融数据，回答质量受限。盈米通过 MCP 接入实时金融数据源与检索能力，让平台在原有搜索体系中直接调用结构化金融数据，自动整理并带来源的回答。',
+    m1n:'100%', m1l:'实时金融数据源覆盖',
+    m2n:'数十万次', m2l:'日均调用量',
+    color:'#0E8C8C', h:192, draft:false
+  },
+  {
+    spine:'账户全维诊断',
+    label:'小顾账户诊断 · 智能投顾',
+    title:'小顾账户诊断如何一次交互就生成整合诊断报告？',
+    desc:'投资者面对分散的持仓与复杂市场，往往不知道账户哪里有风险、该如何调整。盈米将账户诊断能力整合进小顾，覆盖多维度诊断模块，用户一次对话即可获得整合诊断报告与可执行的调整建议，把专业投顾的复盘能力普惠化。',
+    m1n:'9大模块', m1l:'整合诊断报告',
+    m2n:'1次交互', m2l:'生成全部建议',
+    color:'#5B4B9E', h:206, draft:false
+  },
+  {
+    spine:'基金转换报告',
+    label:'某头部银行 · 智能投顾',
+    title:'某头部银行如何用 AI 重塑理财经理的报告工作流？',
+    desc:'【待补素材】该银行理财经理需为客户频繁制作基金转换报告，原流程依赖人工整合持仓、行情与产品信息，耗时长、易出错。【待补：补充盈米提供的方案与落地方式】',
+    m1n:'20分钟内', m1l:'完成基金转换报告',
+    m2n:'持仓整合', m2l:'行情产品信息打通',
+    color:'#3A6EA5', h:198, draft:true
+  },
+  {
+    spine:'金融模型训练',
+    label:'某大模型平台 · 大模型合作',
+    title:'某大模型平台如何打磨出可用的金融垂类能力？',
+    desc:'【待补素材】该平台具备通用大模型能力，但金融任务对专业性与准确性要求高，需要真实金融数据与评测闭环来验证能力。【待补：补充盈米提供的方案与落地方式】',
+    m1n:'训练+评测', m1l:'金融垂类能力闭环',
+    m2n:'真实金融数据', m2l:'专业任务增强',
+    color:'#4A7A5E', h:210, draft:true
+  },
+  {
+    spine:'财富健康诊断',
+    label:'某财富管理平台 · 财富管理',
+    title:'某财富管理平台如何上线家庭财务健康诊断？',
+    desc:'【待补素材】该平台希望为家庭用户提供财务健康诊断，但缺乏将资产、负债、现金流整合为可执行建议的能力。【待补：补充盈米提供的方案与落地方式】',
+    m1n:'诊断+建议', m1l:'从财务现状到行动',
+    m2n:'家庭财务', m2l:'现金流目标规划',
+    color:'#8A6D3B', h:194, draft:true
+  },
+  {
+    spine:'投教内容生产',
+    label:'某金融机构 · 内容生产',
+    title:'某金融机构如何用 AI 打通投教内容全链路？',
+    desc:'【待补素材】该机构有大量投教与市场素材需求，但内容从入库、创作到审核、分发环节割裂。【待补：补充盈米提供的方案与落地方式】',
+    m1n:'内容全链路', m1l:'入库创作审核订阅',
+    m2n:'投教知识', m2l:'市场素材模板',
+    color:'#7A4B6B', h:204, draft:true
+  },
+  {
+    spine:'热点营销内容',
+    label:'某运营团队 · 内容生产',
+    title:'某运营团队如何用 AI 把热点快速变成营销内容？',
+    desc:'【待补素材】运营团队需围绕市场热点快速产出解读与营销内容，但选题、成稿、多渠道分发耗时。【待补：补充盈米提供的方案与落地方式】',
+    m1n:'多场景', m1l:'热点解读营销复用',
+    m2n:'选题成稿', m2l:'多渠道分发',
+    color:'#46627E', h:200, draft:true
+  }
+];
+
+/* ============ 渲染逻辑（无需改动） ============ */
+const booksEl = document.getElementById('books');
+CASES.forEach((c, i) => {
+  const b = document.createElement('button');
+  b.className = 'book';
+  b.style.background = c.color;
+  b.style.height = c.h + 'px';
+  b.setAttribute('aria-label', c.title);
+  b.innerHTML =
+    `<span class="spine-theme">${c.spine}</span>` +
+    (c.draft ? `<span class="draft-tag">草稿</span>` : ``) +
+    `<span class="tip">${c.title}</span>`;
+  b.addEventListener('click', () => openCase(c));
+  booksEl.appendChild(b);
+});
+
+const overlay = document.getElementById('overlay');
+function openCase(c){
+  document.getElementById('d-label').textContent = c.label;
+  document.getElementById('d-title').textContent = c.title;
+  document.getElementById('d-desc').textContent  = c.desc;
+  document.getElementById('d-m1n').textContent = c.m1n;
+  document.getElementById('d-m1l').textContent = c.m1l || '';
+  document.getElementById('d-m2n').textContent = c.m2n;
+  document.getElementById('d-m2l').textContent = c.m2l || '';
+  overlay.classList.add('open');
+}
+function closeCase(){ overlay.classList.remove('open'); }
+document.getElementById('closeBtn').addEventListener('click', closeCase);
+overlay.addEventListener('click', e => { if(e.target === overlay) closeCase(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeCase(); });
+</script>
+</body>
+</html>

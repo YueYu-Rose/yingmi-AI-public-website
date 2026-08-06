@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>客户案例 | 盈米 AI 开放平台</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Work+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#d3e5ee",
+                    "on-tertiary-container": "#b04b49",
+                    "on-surface": "#1c1b1b",
+                    "background": "#fcf9f8",
+                    "inverse-on-surface": "#f3f0ef",
+                    "surface-variant": "#e5e2e1",
+                    "on-secondary-fixed-variant": "#2c4a59",
+                    "primary-container": "#def0f9",
+                    "on-primary-fixed-variant": "#394950",
+                    "surface": "#fcf9f8",
+                    "inverse-surface": "#313030",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#ffb3af",
+                    "tertiary-container": "#ffe8e6",
+                    "outline-variant": "#c3c7ca",
+                    "error-container": "#ffdad6",
+                    "inverse-primary": "#b8c9d2",
+                    "on-secondary-fixed": "#001e2b",
+                    "surface-container": "#f0eded",
+                    "secondary": "#456272",
+                    "surface-container-highest": "#e5e2e1",
+                    "primary": "#506168",
+                    "on-error-container": "#93000a",
+                    "surface-container-low": "#f6f3f2",
+                    "surface-container-high": "#eae7e7",
+                    "on-secondary": "#ffffff",
+                    "secondary-container": "#c5e4f7",
+                    "on-primary": "#ffffff",
+                    "on-primary-container": "#5d6e75",
+                    "on-tertiary-fixed-variant": "#802728",
+                    "secondary-fixed-dim": "#accbdd",
+                    "surface-bright": "#fcf9f8",
+                    "on-secondary-container": "#496776",
+                    "on-tertiary-fixed": "#410005",
+                    "on-background": "#1c1b1b",
+                    "on-error": "#ffffff",
+                    "outline": "#73787a",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-dim": "#dcd9d9",
+                    "primary-fixed-dim": "#b8c9d2",
+                    "on-surface-variant": "#43474a",
+                    "on-primary-fixed": "#0d1e24",
+                    "surface-tint": "#506168",
+                    "secondary-fixed": "#c8e7fa",
+                    "tertiary": "#9f3e3d",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed": "#ffdad7",
+                    "yingmi-blue": "#1b88ee",
+                    "yingmi-blue-dark": "#147aca"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-mobile": "1rem",
+                    "shelf-gap": "4rem",
+                    "container-padding": "2rem",
+                    "margin-desktop": "4rem",
+                    "book-gutter": "2px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Playfair Display"],
+                    "body-lg": ["Work Sans"],
+                    "headline-md": ["Playfair Display"],
+                    "spine-title": ["Playfair Display"],
+                    "headline-sm": ["Playfair Display"],
+                    "label-caps": ["JetBrains Mono"],
+                    "body-md": ["Work Sans"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "1.1", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "spine-title": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-sm": ["24px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                    "label-caps": ["12px", {"lineHeight": "1.4", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background: radial-gradient(circle at center, #def0f9 0%, #c5e4f7 100%);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .shelf-container {
+            perspective: 2000px;
+        }
+
+        .shelf-base {
+            background: linear-gradient(to bottom, #1c1b1b 0%, #111111 100%);
+            height: 16px;
+            width: 140%;
+            margin-left: -20%;
+            position: relative;
+            transform: rotateX(45deg);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+            z-index: 5;
+            margin-top: -8px;
+        }
+
+        .bookshelf-wrapper {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 4px;
+            transform-style: preserve-3d;
+            padding-bottom: 2px;
+            position: relative;
+        }
+
+        /* Fade masks for scrollable area hint */
+        .shelf-area::before,
+        .shelf-area::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 150px;
+            z-index: 20;
+            pointer-events: none;
+        }
+        .shelf-area::before {
+            left: 0;
+            background: linear-gradient(to right, #c5e4f7 0%, transparent 100%);
+        }
+        .shelf-area::after {
+            right: 0;
+            background: linear-gradient(to left, #c5e4f7 0%, transparent 100%);
+        }
+
+        .book-item {
+            position: relative;
+            transform-style: preserve-3d;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            cursor: pointer;
+            transform-origin: bottom center;
+        }
+
+        /* Contact Shadow / Ambient Occlusion */
+        .book-contact-shadow {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: rgba(0,0,0,0.4);
+            filter: blur(4px);
+            transform: rotateX(90deg) translateZ(-2px);
+            opacity: 0.8;
+            pointer-events: none;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .book-item:hover .book-contact-shadow {
+            opacity: 0.3;
+            transform: rotateX(90deg) translateZ(-60px) scale(1.2);
+            filter: blur(8px);
+        }
+
+        /* 3D Book Construction */
+        .book-spine {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 2px 0 5px rgba(0,0,0,0.1);
+            transform: translateZ(20px);
+        }
+
+        .book-side {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            width: 40px; 
+            background: #e5e2e1;
+            transform-style: preserve-3d;
+        }
+
+        .book-side-left {
+            left: 0;
+            transform: rotateY(-90deg) translateZ(0);
+            transform-origin: left center;
+            background: linear-gradient(to right, rgba(0,0,0,0.1), transparent), #fcf9f8;
+        }
+
+        .book-side-right {
+            right: 0;
+            transform: rotateY(90deg) translateZ(0);
+            transform-origin: right center;
+            background: linear-gradient(to left, rgba(0,0,0,0.1), transparent), #fcf9f8;
+        }
+
+        .book-item:hover {
+            transform: translateY(-60px) translateZ(100px) !important;
+            z-index: 100;
+        }
+
+        /* Tooltip style */
+        .book-tooltip {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: #1c1b1b;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 2px;
+            font-family: 'JetBrains Mono', 'PingFang SC', 'Microsoft YaHei', monospace;
+            font-size: 12px;
+            letter-spacing: 0.05em;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.4s ease;
+            z-index: 200;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .book-tooltip::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 4px solid transparent;
+            border-right: 4px solid transparent;
+            border-top: 4px solid #1c1b1b;
+        }
+
+        .book-item:hover .book-tooltip {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .spine-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            white-space: nowrap;
+        }
+
+        .book-hinge {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: rgba(0,0,0,0.15);
+            filter: blur(0.5px);
+        }
+
+        .overlay-active {
+            opacity: 1 !important;
+            pointer-events: auto !important;
+            transform: scale(1) !important;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .page-spread {
+            background: #ffffff;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-background selection:bg-primary-container">
+<!-- 盈米官方风格导航栏 -->
+<header class="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-sm border-b border-outline-variant">
+  <div class="max-w-7xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
+    <!-- Logo -->
+    <div class="flex items-center gap-2.5 cursor-pointer">
+      <div class="w-8 h-8 rounded bg-yingmi-blue flex items-center justify-center text-white font-semibold text-lg leading-none">盈</div>
+      <span class="text-[17px] font-semibold text-[#1c1b1b] tracking-tight">盈米 AI 开放平台</span>
+    </div>
+    <!-- Nav links -->
+    <nav class="hidden md:flex items-center gap-8">
+      <a href="#" class="text-[15px] text-[#606a76] hover:text-yingmi-blue transition-colors duration-200">首页</a>
+      <a href="#" class="text-[15px] text-[#606a76] hover:text-yingmi-blue transition-colors duration-200">MCP</a>
+      <a href="#" class="text-[15px] text-[#606a76] hover:text-yingmi-blue transition-colors duration-200">Skills</a>
+      <a href="#" class="text-[15px] text-[#606a76] hover:text-yingmi-blue transition-colors duration-200">智能体</a>
+      <a href="#" class="text-[15px] text-yingmi-blue font-semibold border-b-2 border-yingmi-blue pb-1">客户案例</a>
+    </nav>
+    <!-- CTA -->
+    <a href="#" class="text-[14px] text-white bg-yingmi-blue hover:bg-yingmi-blue-dark px-4 py-2 rounded transition-colors duration-200 whitespace-nowrap">开通服务</a>
+  </div>
+</header>
+<!-- Main Content -->
+<main class="min-h-screen flex flex-col justify-center items-center shelf-container overflow-hidden pt-28">
+<div class="w-full flex flex-col items-center relative">
+<!-- Shelf Title（"点击书籍查看案例"移到此处，沿用其原本小字标签样式） -->
+<div class="mb-16 text-center">
+<p class="font-label-caps text-label-caps text-outline uppercase">点击书籍查看案例</p>
+</div>
+<!-- Horizontal Shelf Container -->
+<div class="w-full relative px-20 shelf-area">
+<div class="bookshelf-wrapper" id="bookshelf">
+<!-- Book 1 · 盈米自有产品，可露 -->
+<div class="book-item" onclick="openBook('且慢AI小顾', '（案例详情建设中，敬请期待）')" style="width: 50px;">
+<div class="book-tooltip">且慢AI小顾</div>
+<div class="book-contact-shadow"></div>
+<div class="book-side book-side-left"></div>
+<div class="book-spine bg-[#456272]" style="height: 380px;">
+<div class="book-hinge"></div>
+<span class="spine-text font-spine-title text-white">且慢AI小顾</span>
+</div>
+<div class="book-side book-side-right"></div>
+</div>
+<!-- Book 2 · 盈米自有产品，可露 -->
+<div class="book-item" onclick="openBook('盈米AI图书馆', '（案例详情建设中，敬请期待）')" style="width: 70px;">
+<div class="book-tooltip">盈米AI图书馆</div>
+<div class="book-contact-shadow"></div>
+<div class="book-side book-side-left"></div>
+<div class="book-spine bg-[#f3f0ef]" style="height: 410px;">
+<div class="book-hinge"></div>
+<span class="spine-text font-spine-title text-on-surface">盈米AI图书馆</span>
+</div>
+<div class="book-side book-side-right"></div>
+</div>
+<!-- Book 3 · 匿名话题标签（原：叩富投顾） -->
+<div class="book-item" onclick="openBook('投顾内容生产', '（案例详情建设中，敬请期待）')" style="width: 80px;">
+<div class="book-tooltip">投顾内容生产</div>
+<div class="book-contact-shadow"></div>
+<div class="book-side book-side-left"></div>
+<div class="book-spine bg-[#1c1b1b]" style="height: 420px; border-top: 4px solid #b04b49;">
+<div class="book-hinge"></div>
+<span class="spine-text font-spine-title text-white">投顾内容生产</span>
+</div>
+<div class="book-side book-side-right"></div>
+</div>
+<!-- Book 4 · 匿名话题标签（原：百度AI搜索） -->
+<div class="book-item" onclick="openBook('智能搜索问答', '（案例详情建设中，敬请期待）')" style="width: 45px;">
+<div class="book-tooltip">智能搜索问答</div>
+<div class="book-contact-shadow"></div>
+<div class="book-side book-side-left"></div>
+<div class="book-spine bg-[#2c4a59]" style="height: 390px;">
+<div class="book-hinge"></div>
+<span class="spine-text font-spine-title text-white">智能搜索问答</span>
+</div>
+<div class="book-side book-side-right"></div>
+</div>
+<!-- Book 5 · 匿名话题标签（原：火山引擎） -->
+<div class="book-item" onclick="openBook('金融大模型训练', '（案例详情建设中，敬请期待）')" style="width: 65px;">
+<div class="book-tooltip">金融大模型训练</div>
+<div class="book-contact-shadow"></div>
+<div class="book-side book-side-left"></div>
+<div class="book-spine bg-[#506168]" style="height: 405px;">
+<div class="book-hinge"></div>
+<span class="spine-text font-spine-title text-primary-fixed">金融大模型训练</span>
+</div>
+<div class="book-side book-side-right"></div>
+</div>
+<!-- Book 6 · 匿名话题标签（原：财富管理平台） -->
+<div class="book-item" onclick="openBook('财富健康诊断', '（案例详情建设中，敬请期待）')" style="width: 40px;">
+<div class="book-tooltip">财富健康诊断</div>
+<div class="book-contact-shadow"></div>
+<div class="book-side book-side-left"></div>
+<div class="book-spine bg-[#b04b49]" style="height: 340px;">
+<div class="book-hinge"></div>
+<span class="spine-text font-spine-title text-white">财富健康诊断</span>
+</div>
+<div class="book-side book-side-right"></div>
+</div>
+<!-- Book 7 · 匿名话题标签（原：运营团队） -->
+<div class="book-item" onclick="openBook('热点内容营销', '（案例详情建设中，敬请期待）')" style="width: 55px;">
+<div class="book-tooltip">热点内容营销</div>
+<div class="book-contact-shadow"></div>
+<div class="book-side book-side-left"></div>
+<div class="book-spine bg-[#accbdd]" style="height: 370px;">
+<div class="book-hinge"></div>
+<span class="spine-text font-spine-title text-on-secondary-fixed">热点内容营销</span>
+</div>
+<div class="book-side book-side-right"></div>
+</div>
+<!-- Book 8 · 匿名话题标签（原：银行理财团队） -->
+<div class="book-item" onclick="openBook('基金转换报告', '（案例详情建设中，敬请期待）')" style="width: 75px;">
+<div class="book-tooltip">基金转换报告</div>
+<div class="book-contact-shadow"></div>
+<div class="book-side book-side-left"></div>
+<div class="book-spine bg-[#9f3e3d]" style="height: 360px;">
+<div class="book-hinge"></div>
+<span class="spine-text font-spine-title text-white">基金转换报告</span>
+</div>
+<div class="book-side book-side-right"></div>
+</div>
+<!-- Book 9 · 盈米自有产品，可露 -->
+<div class="book-item" onclick="openBook('小顾账户诊断', '（案例详情建设中，敬请期待）')" style="width: 60px;">
+<div class="book-tooltip">小顾账户诊断</div>
+<div class="book-contact-shadow"></div>
+<div class="book-side book-side-left"></div>
+<div class="book-spine bg-[#c8e7fa]" style="height: 415px;">
+<div class="book-hinge"></div>
+<span class="spine-text font-spine-title text-on-secondary-container">小顾账户诊断</span>
+</div>
+<div class="book-side book-side-right"></div>
+</div>
+</div>
+<!-- The Shelf Physicality -->
+<div class="shelf-base"></div>
+</div>
+</div>
+</main>
+<!-- Case Detail Overlay (点击效果暂未调整，仅中文化文字) -->
+<div class="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-500 flex items-center justify-center p-8 md:p-16 transform scale-110" id="bookOverlay">
+<button class="absolute top-8 right-8 text-white hover:rotate-90 transition-transform duration-300" onclick="closeBook()">
+<span class="material-symbols-outlined text-4xl">close</span>
+</button>
+<div class="page-spread w-full max-w-6xl h-full flex flex-col md:flex-row overflow-hidden rounded-sm">
+<!-- Left Page -->
+<div class="w-full md:w-1/2 h-full bg-surface-container overflow-hidden border-r border-outline-variant/30 flex items-center justify-center relative">
+<div class="absolute inset-0 bg-gradient-to-br from-black/5 to-transparent pointer-events-none"></div>
+<img class="w-full h-full object-cover" id="overlayImage" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUKO8_6KcrRKYoG1NLn0dnwMtIw7O6GaPV0A9DnJxzUIrmNeJ4oDY6QjbpnhRIKmUoCpDM1fgpE3C0Wbxc6jwSqqX79uUZIrURGKppuu8NiiOKldUdO0tLZ2nayA1I0PCKnfiwvBUUiIwYVT20RcrNjFl83WDl_ss431mQu6Bgowx1SUWsHLCuKTpssk4N_mOA4CqBI9Hpl5veNBLsz_hR6G2HRQ2nz0rgbW_JxJa2a9Ao3J73b4e9ZSHUy7fwynxcyyiyi4bjImKA"/>
+<div class="absolute bottom-12 left-12">
+<span class="font-label-caps text-label-caps bg-on-surface text-surface px-4 py-1">客户案例 // 第 01 卷</span>
+</div>
+</div>
+<!-- Right Page -->
+<div class="w-full md:w-1/2 h-full bg-white px-8 md:px-16 py-16 overflow-y-auto no-scrollbar">
+<div class="max-w-md mx-auto">
+<h2 class="font-display-lg text-display-lg text-on-surface mb-8" id="overlayTitle">案例标题</h2>
+<div class="flex gap-4 mb-12">
+<span class="font-label-caps text-label-caps border border-outline-variant px-3 py-1 text-outline">MCP</span>
+<span class="font-label-caps text-label-caps border border-outline-variant px-3 py-1 text-outline">Skills</span>
+<span class="font-label-caps text-label-caps border border-outline-variant px-3 py-1 text-outline">2026</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mb-8" id="overlayDesc">（案例详情建设中，敬请期待）</p>
+<div class="space-y-12">
+<div class="border-t border-outline-variant pt-8">
+<h3 class="font-label-caps text-label-caps text-secondary mb-4 uppercase tracking-widest">核心挑战</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">（案例详情建设中，敬请期待）</p>
+</div>
+<div class="border-t border-outline-variant pt-8">
+<h3 class="font-label-caps text-label-caps text-secondary mb-4 uppercase tracking-widest">落地成果</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">（案例详情建设中，敬请期待）</p>
+</div>
+</div>
+<button class="mt-16 w-full py-4 border border-on-surface font-label-caps text-label-caps hover:bg-on-surface hover:text-white transition-colors duration-300">
+                        查看完整案例
+                    </button>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>
