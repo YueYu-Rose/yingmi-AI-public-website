@@ -1,0 +1,6 @@
+{
+  "name": "盈米 AI 开放平台",
+  "description": "构建 AI 连接金融世界的基础设施 · 盈米科技官方 AI 开放平台",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
