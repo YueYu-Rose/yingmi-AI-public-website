@@ -1,0 +1,11 @@
+{
+  "name": "yingmi-ai-open-platform",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "npm --prefix homepage run dev",
+    "build": "npm --prefix homepage run build",
+    "preview": "npm --prefix homepage run preview",
+    "lint": "npm --prefix homepage run lint"
+  }
+}
