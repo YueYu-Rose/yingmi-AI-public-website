@@ -3,73 +3,79 @@ import { EcosystemLayerItem } from '../../types';
 
 interface EcosystemDetailCardProps {
   layer: EcosystemLayerItem;
-  onOpenConsole?: () => void;
-  tone?: 'dark' | 'light';
-  stepNumber?: string;
+  tone: 'dark' | 'light';
 }
 
-export const EcosystemDetailCard: React.FC<EcosystemDetailCardProps> = ({
-  layer,
-  tone = 'light',
-  stepNumber,
-}) => {
+const accentMap = {
+  blue: {
+    lightBadge: 'border-blue-200 bg-blue-50 text-blue-700',
+    darkBadge: 'border-blue-400/35 bg-blue-500/15 text-blue-100',
+  },
+  sky: {
+    lightBadge: 'border-sky-200 bg-sky-50 text-sky-700',
+    darkBadge: 'border-sky-400/35 bg-sky-500/15 text-sky-100',
+  },
+  cyan: {
+    lightBadge: 'border-cyan-200 bg-cyan-50 text-cyan-700',
+    darkBadge: 'border-cyan-400/35 bg-cyan-500/15 text-cyan-100',
+  },
+  indigo: {
+    lightBadge: 'border-indigo-200 bg-indigo-50 text-indigo-700',
+    darkBadge: 'border-indigo-400/35 bg-indigo-500/15 text-indigo-100',
+  },
+  navy: {
+    lightBadge: 'border-blue-200 bg-blue-50 text-blue-700',
+    darkBadge: 'border-blue-400/35 bg-blue-500/15 text-blue-100',
+  },
+} as const;
+
+export const EcosystemDetailCard: React.FC<EcosystemDetailCardProps> = ({ layer, tone }) => {
   const isDark = tone === 'dark';
+  const accent = accentMap[layer.accent];
 
   return (
-    <div
-      id={`ecosystem-detail-card-${layer.id}`}
-      className={`w-full h-auto min-h-0 rounded-2xl p-6 sm:p-7 flex flex-col justify-start transition-colors duration-300 ${
+    <article
+      className={`w-full rounded-[28px] border px-7 py-6 transition-colors duration-300 sm:px-8 sm:py-7 ${
         isDark
-          ? 'bg-slate-900 text-white border border-slate-700/80 shadow-[0_16px_40px_-24px_rgba(15,23,42,0.65)]'
-          : 'bg-white/95 text-slate-900 backdrop-blur-md border border-slate-200/90 shadow-sm'
+          ? 'border-slate-900 bg-[#101b34] text-white shadow-[0_24px_54px_-28px_rgba(9,22,47,0.55)]'
+          : 'border-[#d9e4f2] bg-white text-slate-900 shadow-[0_18px_40px_-30px_rgba(30,41,59,0.28)]'
       }`}
     >
-      <div className={`pb-3 flex items-center justify-between gap-3 ${isDark ? 'border-b border-slate-700/70' : 'border-b border-slate-100/90'}`}>
-        <h3 className={`text-xl sm:text-2xl font-bold tracking-tight ${isDark ? 'text-sky-200' : 'text-slate-900'}`}>
+      <div className="flex items-start justify-between gap-4">
+        <h3 className={`text-[30px] font-bold tracking-[-0.03em] ${isDark ? 'text-[#dff1ff]' : 'text-slate-900'}`}>
           {layer.name}
         </h3>
-        {stepNumber && (
-          <span
-            className={`text-xs sm:text-sm font-mono px-3 py-1 rounded-full border font-semibold ${
-              isDark
-                ? 'bg-blue-600/20 text-blue-200 border-blue-400/30'
-                : 'bg-blue-50 text-blue-700 border-blue-200'
-            }`}
-          >
-            {stepNumber}
-          </span>
-        )}
+        <span
+          className={`inline-flex h-10 min-w-10 items-center justify-center rounded-full border px-3 text-sm font-semibold ${
+            isDark ? accent.darkBadge : accent.lightBadge
+          }`}
+        >
+          {layer.step}
+        </span>
       </div>
 
-      {layer.description && (
-        <div className={`mt-4 text-sm sm:text-base leading-relaxed font-normal ${isDark ? 'text-slate-100' : 'text-slate-700'}`}>
-          {layer.description}
-        </div>
-      )}
+      <div className={`mt-4 h-px w-full ${isDark ? 'bg-white/12' : 'bg-slate-200'}`} />
 
-      {layer.details?.modes && layer.details.modes.length > 0 && (
-        <div className="mt-4 space-y-3">
-          {layer.details.modes.map((mode, idx) => (
-            <div
-              key={idx}
-              className={`p-3.5 rounded-xl border ${
+      <p className={`mt-5 text-[16px] leading-8 ${isDark ? 'text-slate-100' : 'text-slate-700'}`}>
+        {layer.description}
+      </p>
+
+      {layer.details && layer.details.length > 0 && (
+        <div className="mt-5 flex flex-wrap gap-3">
+          {layer.details.map((detail) => (
+            <span
+              key={detail}
+              className={`rounded-full border px-3 py-1.5 text-sm font-medium ${
                 isDark
-                  ? 'bg-slate-800/90 border-slate-700/80'
-                  : 'bg-slate-50/90 border-slate-200/70'
+                  ? 'border-white/12 bg-white/6 text-slate-100'
+                  : 'border-slate-200 bg-slate-50 text-slate-700'
               }`}
             >
-              <div className={`text-xs font-bold flex items-center gap-1.5 ${isDark ? 'text-sky-300' : 'text-blue-700'}`}>
-                <span>◆</span>
-                <span>{mode.title}</span>
-              </div>
-              <div className={`text-xs sm:text-sm mt-1.5 leading-relaxed ${isDark ? 'text-slate-200' : 'text-slate-700'}`}>
-                {mode.desc}
-              </div>
-            </div>
+              {detail}
+            </span>
           ))}
         </div>
       )}
-    </div>
+    </article>
   );
 };
-

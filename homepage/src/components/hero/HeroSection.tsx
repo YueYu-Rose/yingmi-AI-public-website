@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { globeMarkersData } from '../../data/ecosystemData';
 import { platformStats } from '../../data/platformData';
-import { ParticleGlobe } from './ParticleGlobe';
+// Rollback option: replace TowerCapabilityModel with ParticleGlobe from './ParticleGlobe'.
+import { TowerCapabilityModel } from './TowerCapabilityModel';
 import { ProductDetailCard } from './ProductDetailCard';
 
 interface HeroSectionProps {
@@ -72,15 +73,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         {/* ========================================================================= */}
         <div id="hero-row-2-interactive" className="mt-12 lg:mt-14 pt-4">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* LEFT (~55% width): Large Complete Interactive Volumetric Particle Globe */}
+            {/* LEFT (~55% width): Experimental Three-Layer AI Capability Tower */}
             <div className="lg:col-span-7 flex flex-col items-center justify-center relative min-h-[460px] lg:min-h-[540px]">
-              {/* Soft atmospheric backlight for enhanced globe contrast */}
+              {/* Soft atmospheric backlight for the experimental tower */}
               <div className="absolute w-[440px] h-[440px] rounded-full bg-gradient-to-tr from-sky-200/35 via-blue-200/40 to-indigo-100/30 blur-3xl pointer-events-none" />
 
               <div className="w-full flex items-center justify-center">
-                <ParticleGlobe
-                  markers={globeMarkersData}
-                  activeMarkerId={selectedMarkerId}
+                <TowerCapabilityModel
+                  selectedMarkerId={selectedMarkerId}
                   onSelectMarker={(id) => setSelectedMarkerId(id)}
                 />
               </div>

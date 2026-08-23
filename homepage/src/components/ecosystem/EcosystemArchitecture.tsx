@@ -1,479 +1,183 @@
 import React from 'react';
-import { Bot, Database, Cpu, Layers } from 'lucide-react';
+import { ecosystemFlowNodes } from '../../data/ecosystemData';
 
 interface EcosystemArchitectureProps {
-  scrollProgress: number; // 0 to 1
+  activeModuleId: string;
+  canSelect: boolean;
+  scrollProgress: number;
   onSelectModule?: (moduleId: string) => void;
-  inspectedModule?: string | null;
 }
 
+const nodeStyleMap = {
+  hero: 'px-5 py-5',
+  wide: 'px-5 py-5',
+  half: 'px-4 py-4',
+} as const;
+
 export const EcosystemArchitecture: React.FC<EcosystemArchitectureProps> = ({
+  activeModuleId,
+  canSelect,
   scrollProgress,
   onSelectModule,
-  inspectedModule,
 }) => {
-  // ===========================================================================
-  // ANTIMETAL SPATIAL 3D ARCHITECTURE CAPABILITY STACK
-  //
-  // Spatial Coordinates:
-  // - Global perspective: 1200px
-  // - Settled target: rotateY(0deg), rotateX(0deg) -> Stable front-facing readable plane
-  // - Entry: starts at rotateY(-10deg), rotateX(6deg), translateZ(-60px)
-  // - Settles into clean, front-facing cards with subtle layered Z-depth and soft drop shadows
-  //
-  // Directional Capability Growth:
-  // 盈米MCP + 盈米Skills -> (↑) 盈米实验室 -> (↑) 盈米智能体 -> (↑) AI小顾
-  // Clean arrows without heavy endpoint dots
-  // No "L1/L2/L3/L4" tags; clean Chinese category labels
-  // ===========================================================================
+  const topNode = ecosystemFlowNodes[0];
+  const agentNode = ecosystemFlowNodes[1];
+  const labNode = ecosystemFlowNodes[2];
+  const bottomNodes = ecosystemFlowNodes.slice(3);
 
-  // ---------------------------------------------------------------------------
-  // Step 1: 盈米MCP (Foundation Left) - Visible from start [0.00 - 0.20]
-  // ---------------------------------------------------------------------------
-  const mcpEntry = Math.min(1, Math.max(0, scrollProgress / 0.08 + 0.3));
-  const mcpOpacity = 1;
-  const mcpRotateY = -6 * (1 - Math.min(1, mcpEntry));
-  const mcpRotateX = 4 * (1 - Math.min(1, mcpEntry));
-  const mcpTranslateZ = -20 + Math.min(1, mcpEntry) * 20;
-  const mcpTranslateY = (1 - Math.min(1, mcpEntry)) * 8;
+  const revealCount = (() => {
+    if (scrollProgress < 0.24) {
+      return 2;
+    }
+    if (scrollProgress < 0.46) {
+      return 3;
+    }
+    if (scrollProgress < 0.7) {
+      return 4;
+    }
+    return 5;
+  })();
 
-  // ---------------------------------------------------------------------------
-  // Step 2: 盈米Skills (Foundation Right) - Reveals [0.08 - 0.28]
-  // ---------------------------------------------------------------------------
-  const skillsEntry = Math.min(1, Math.max(0, (scrollProgress - 0.06) / 0.16));
-  const skillsOpacity = Math.max(0.4, skillsEntry);
-  const skillsRotateY = -6 * (1 - skillsEntry);
-  const skillsRotateX = 4 * (1 - skillsEntry);
-  const skillsTranslateZ = -20 + skillsEntry * 20;
-  const skillsTranslateY = (1 - skillsEntry) * 8;
+  const isVisible = (id: string) => {
+    if (id === 'mcp' || id === 'skills') {
+      return true;
+    }
 
-  // ---------------------------------------------------------------------------
-  // Step 3: 盈米实验室 - Connector 1 draws [0.24 - 0.38], Lab reveals [0.30 - 0.46]
-  // ---------------------------------------------------------------------------
-  const conn1Draw = Math.min(1, Math.max(0, (scrollProgress - 0.24) / 0.14));
-  const labEntry = Math.min(1, Math.max(0, (scrollProgress - 0.30) / 0.16));
-  const labOpacity = labEntry;
-  const labRotateY = -8 * (1 - labEntry);
-  const labRotateX = 5 * (1 - labEntry);
-  const labTranslateZ = -40 + labEntry * 55;
-  const labTranslateY = (1 - labEntry) * 12;
-  const isLabSettled = labEntry >= 0.85;
+    if (id === 'lab') {
+      return revealCount >= 3;
+    }
 
-  // ---------------------------------------------------------------------------
-  // Step 4: 盈米智能体 - Connector 2 draws [0.44 - 0.58], Agents reveals [0.50 - 0.66]
-  // ---------------------------------------------------------------------------
-  const conn2Draw = Math.min(1, Math.max(0, (scrollProgress - 0.44) / 0.14));
-  const agentsEntry = Math.min(1, Math.max(0, (scrollProgress - 0.50) / 0.16));
-  const agentsOpacity = agentsEntry;
-  const agentsRotateY = -8 * (1 - agentsEntry);
-  const agentsRotateX = 5 * (1 - agentsEntry);
-  const agentsTranslateZ = -40 + agentsEntry * 70;
-  const agentsTranslateY = (1 - agentsEntry) * 12;
-  const isAgentsSettled = agentsEntry >= 0.85;
+    if (id === 'agents') {
+      return revealCount >= 4;
+    }
 
-  // ---------------------------------------------------------------------------
-  // Step 5: AI小顾 - Connector 3 draws [0.64 - 0.78], AI小顾 reveals [0.70 - 0.86]
-  // ---------------------------------------------------------------------------
-  const conn3Draw = Math.min(1, Math.max(0, (scrollProgress - 0.64) / 0.14));
-  const xiaoguEntry = Math.min(1, Math.max(0, (scrollProgress - 0.70) / 0.16));
-  const xiaoguOpacity = xiaoguEntry;
-  const xiaoguRotateY = -8 * (1 - xiaoguEntry);
-  const xiaoguRotateX = 5 * (1 - xiaoguEntry);
-  const xiaoguTranslateZ = -40 + xiaoguEntry * 85;
-  const xiaoguTranslateY = (1 - xiaoguEntry) * 12;
-  const isXiaoguSettled = xiaoguEntry >= 0.85;
+    return revealCount >= 5;
+  };
 
-  return (
-    <div
-      id="ecosystem-3d-stage"
-      className="relative w-full max-w-2xl h-[480px] lg:h-[510px] flex items-center justify-center select-none overflow-visible px-2 sm:px-4"
-      style={{
-        perspective: '1200px',
-        perspectiveOrigin: '50% 50%',
-      }}
-    >
-      {/* ------------------------------------------------------------------- */}
-      {/* 3D Master Architectural Capability Stack Container                   */}
-      {/* ------------------------------------------------------------------- */}
-      <div
-        className="relative w-full h-full flex flex-col justify-between items-center py-1"
+  const renderNode = (id: string, name: string, step: string, caption: string, size: 'hero' | 'wide' | 'half', chips?: string[]) => {
+    const isActive = activeModuleId === id;
+    const visible = isVisible(id);
+
+    return (
+      <button
+        type="button"
+        onClick={() => canSelect && onSelectModule?.(id)}
+        className={`w-full rounded-[24px] border text-left transition-all duration-300 ${
+          isActive
+            ? 'border-blue-500/45 bg-[linear-gradient(135deg,#1d4ed8_0%,#312e81_100%)] text-white shadow-[0_22px_50px_-28px_rgba(37,99,235,0.75)]'
+            : 'border-[#bfe4ff] bg-white/92 text-slate-900 shadow-[0_18px_40px_-28px_rgba(59,130,246,0.22)]'
+        } ${nodeStyleMap[size]} ${canSelect ? 'cursor-pointer hover:-translate-y-0.5' : 'cursor-default'}`}
         style={{
-          transformStyle: 'preserve-3d',
+          opacity: visible ? 1 : 0,
+          transform: visible ? 'translateY(0px) scale(1)' : 'translateY(22px) scale(0.985)',
+          pointerEvents: visible ? 'auto' : 'none',
         }}
       >
-        {/* ================================================================= */}
-        {/* TIER 4 (TOP APEX): AI小顾                                         */}
-        {/* ================================================================= */}
-        <div
-          className="relative z-40 w-full flex justify-center"
-          style={{ transformStyle: 'preserve-3d' }}
-        >
-          {xiaoguOpacity > 0.01 && (
-            <div
-              id="spatial-module-xiaogu"
-              onClick={() => onSelectModule?.('xiaogu')}
-              style={{
-                opacity: xiaoguOpacity,
-                transform: `translate3d(0, ${xiaoguTranslateY}px, ${xiaoguTranslateZ}px) rotateX(${xiaoguRotateX}deg) rotateY(${xiaoguRotateY}deg)`,
-                transformStyle: 'preserve-3d',
-                boxShadow: isXiaoguSettled
-                  ? '0 12px 28px -6px rgba(30, 58, 138, 0.18), 0 4px 10px rgba(15, 23, 42, 0.06)'
-                  : '0 6px 14px rgba(30, 58, 138, 0.10)',
-              }}
-              className={`relative w-full max-w-lg p-3.5 sm:p-4 rounded-xl border transition-all duration-300 cursor-pointer ${
-                isXiaoguSettled
-                  ? 'bg-gradient-to-r from-blue-700 via-blue-800 to-indigo-800 text-white border-blue-300/80 shadow-md'
-                  : 'bg-blue-800/90 text-white border-blue-400/50'
-              } ${inspectedModule === 'xiaogu' ? 'ring-2 ring-sky-300' : ''}`}
-            >
-              {/* Top Edge Light Reflection */}
-              <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-sky-300/60 to-transparent pointer-events-none rounded-t-xl" />
-
-              <div className="flex items-center justify-between pb-1.5 border-b border-white/15 mb-2">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-white tracking-wide">
-                    AI小顾
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-white/20 border border-white/30 flex items-center justify-center shrink-0">
-                    <Bot className="w-4 h-4 text-white" />
-                  </div>
-                  <div>
-                    <div className="text-sm font-bold tracking-tight">AI小顾</div>
-                    <div className="text-[11px] text-blue-100/90 mt-0.5">
-                      贯通买方投顾全链路 · 账户诊断 · 智能定投 · 伴随答疑
-                    </div>
-                  </div>
-                </div>
-              </div>
+        <div className="flex items-center gap-3">
+          <span className={`inline-flex h-9 min-w-9 items-center justify-center rounded-full border px-2 text-xs font-semibold ${
+            isActive
+              ? 'border-white/20 bg-white/10 text-white'
+              : 'border-blue-200 bg-blue-50 text-blue-700'
+          }`}>
+            {step}
+          </span>
+          <div className="min-w-0">
+            <div className={`text-lg font-bold tracking-[-0.02em] ${isActive ? 'text-white' : 'text-slate-900'}`}>
+              {name}
             </div>
-          )}
-        </div>
-
-        {/* ================================================================= */}
-        {/* ARCHITECTURAL CONNECTOR 3: 盈米智能体 -> (↑) AI小顾               */}
-        {/* Direction: Bottom (Agents) -> Top (AI小顾)                        */}
-        {/* Clean solid line + clear directional arrowhead, NO dots or particles */}
-        {/* ================================================================= */}
-        <div className="relative w-full flex justify-center h-7 my-0.5 overflow-visible">
-          {conn3Draw > 0 && (
-            <svg
-              width="240"
-              height="28"
-              viewBox="0 0 240 28"
-              className="overflow-visible"
-            >
-              {/* Solid Connecting Line */}
-              <line
-                x1="120"
-                y1="28"
-                x2="120"
-                y2="4"
-                stroke="#2563eb"
-                strokeWidth="1.25"
-                strokeLinecap="round"
-                opacity={Math.min(1, conn3Draw * 1.2)}
-              />
-
-              {/* Clear Directional Arrowhead pointing UP */}
-              <path
-                d="M 115 8 L 120 2 L 125 8"
-                fill="none"
-                stroke="#2563eb"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                opacity={Math.min(1, conn3Draw * 1.2)}
-              />
-            </svg>
-          )}
-        </div>
-
-        {/* ================================================================= */}
-        {/* TIER 3 (UPPER): 盈米智能体                                        */}
-        {/* ================================================================= */}
-        <div
-          className="relative z-30 w-full flex justify-center"
-          style={{ transformStyle: 'preserve-3d' }}
-        >
-          {agentsOpacity > 0.01 && (
-            <div
-              id="spatial-module-agents"
-              onClick={() => onSelectModule?.('agents')}
-              style={{
-                opacity: agentsOpacity,
-                transform: `translate3d(0, ${agentsTranslateY}px, ${agentsTranslateZ}px) rotateX(${agentsRotateX}deg) rotateY(${agentsRotateY}deg)`,
-                transformStyle: 'preserve-3d',
-                boxShadow: isAgentsSettled
-                  ? '0 10px 22px -6px rgba(15, 23, 42, 0.08), 0 3px 8px rgba(37, 99, 235, 0.04)'
-                  : '0 4px 10px rgba(15, 23, 42, 0.04)',
-              }}
-              className={`relative w-full max-w-lg p-3 rounded-xl border transition-all duration-300 cursor-pointer ${
-                isAgentsSettled
-                  ? 'bg-white/95 backdrop-blur-md text-slate-900 border-sky-300/80 shadow-xs'
-                  : 'bg-white/85 text-slate-700 border-sky-200'
-              } ${inspectedModule === 'agents' ? 'ring-2 ring-blue-500' : ''}`}
-            >
-              {/* Top Edge Highlight */}
-              <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-sky-400/40 to-transparent pointer-events-none rounded-t-xl" />
-
-              <div className="pb-1 border-b border-slate-100 mb-1.5">
-                <span className="text-xs font-bold text-slate-900">
-                  盈米智能体
-                </span>
-              </div>
-
-              <div className="grid grid-cols-3 gap-2">
-                {[
-                  { title: '且慢官方策略', tag: '长赢·四笔钱' },
-                  { title: '大V认证模型', tag: '专栏深度策略' },
-                  { title: '机构私有定制', tag: '业务规则编排' },
-                ].map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="p-1.5 rounded-lg bg-slate-50/90 border border-slate-200/80 text-center"
-                  >
-                    <div className="text-[11px] font-bold text-slate-800">{item.title}</div>
-                    <div className="text-[9px] text-blue-600 mt-0.5">{item.tag}</div>
-                  </div>
-                ))}
-              </div>
+            <div className={`mt-1 text-sm leading-6 ${isActive ? 'text-blue-100' : 'text-slate-600'}`}>
+              {caption}
             </div>
-          )}
+          </div>
         </div>
 
-        {/* ================================================================= */}
-        {/* ARCHITECTURAL CONNECTOR 2: 盈米实验室 -> (↑) 盈米智能体             */}
-        {/* Direction: Bottom (Lab) -> Top (Agents)                           */}
-        {/* Clean solid line + clear directional arrowhead, NO dots or particles */}
-        {/* ================================================================= */}
-        <div className="relative w-full flex justify-center h-7 my-0.5 overflow-visible">
-          {conn2Draw > 0 && (
-            <svg
-              width="240"
-              height="28"
-              viewBox="0 0 240 28"
-              className="overflow-visible"
-            >
-              {/* Solid Connecting Line */}
-              <line
-                x1="120"
-                y1="28"
-                x2="120"
-                y2="4"
-                stroke="#0284c7"
-                strokeWidth="1.25"
-                strokeLinecap="round"
-                opacity={Math.min(1, conn2Draw * 1.2)}
-              />
-
-              {/* Clear Directional Arrowhead pointing UP */}
-              <path
-                d="M 115 8 L 120 2 L 125 8"
-                fill="none"
-                stroke="#0284c7"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                opacity={Math.min(1, conn2Draw * 1.2)}
-              />
-            </svg>
-          )}
-        </div>
-
-        {/* ================================================================= */}
-        {/* TIER 2 (MIDDLE): 盈米实验室                                       */}
-        {/* ================================================================= */}
-        <div
-          className="relative z-20 w-full flex justify-center"
-          style={{ transformStyle: 'preserve-3d' }}
-        >
-          {labOpacity > 0.01 && (
-            <div
-              id="spatial-module-lab"
-              onClick={() => onSelectModule?.('lab')}
-              style={{
-                opacity: labOpacity,
-                transform: `translate3d(0, ${labTranslateY}px, ${labTranslateZ}px) rotateX(${labRotateX}deg) rotateY(${labRotateY}deg)`,
-                transformStyle: 'preserve-3d',
-                boxShadow: isLabSettled
-                  ? '0 10px 22px -6px rgba(15, 23, 42, 0.08), 0 3px 8px rgba(37, 99, 235, 0.04)'
-                  : '0 4px 10px rgba(15, 23, 42, 0.03)',
-              }}
-              className={`relative w-full max-w-lg p-3 rounded-xl border transition-all duration-300 cursor-pointer ${
-                isLabSettled
-                  ? 'bg-gradient-to-r from-sky-50/95 via-white/95 to-blue-50/95 text-slate-900 border-blue-300/90 shadow-xs'
-                  : 'bg-white/85 text-slate-700 border-blue-200'
-              } ${inspectedModule === 'lab' ? 'ring-2 ring-blue-500' : ''}`}
-            >
-              {/* Top Edge Highlight */}
-              <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-blue-400/40 to-transparent pointer-events-none rounded-t-xl" />
-
-              <div className="pb-1 border-b border-slate-200/60 mb-1.5">
-                <span className="text-xs font-bold text-slate-900">
-                  盈米实验室
-                </span>
+        {chips && chips.length > 0 && (
+          <div className="mt-4 grid grid-cols-3 gap-3">
+            {chips.map((chip) => (
+              <div
+                key={chip}
+                className={`rounded-2xl border px-3 py-3 text-center text-sm font-medium ${
+                  isActive
+                    ? 'border-white/12 bg-white/10 text-white'
+                    : 'border-slate-200 bg-slate-50 text-slate-700'
+                }`}
+              >
+                {chip}
               </div>
+            ))}
+          </div>
+        )}
+      </button>
+    );
+  };
 
-              <div className="flex items-center justify-between gap-3 min-h-[28px]">
-                <div className="flex items-center gap-2">
-                  <div className="w-6 h-6 rounded-md bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
-                    <Layers className="w-3.5 h-3.5" />
-                  </div>
-                  <div className="text-xs text-slate-600">
-                    汇聚 MCP 数据管道与 Skills 规则链 · 沙箱运行验证
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
+  return (
+    <div className="mx-auto w-full max-w-[560px]">
+      <div className="rounded-[30px] border border-white/70 bg-white/66 p-5 shadow-[0_24px_60px_-36px_rgba(30,41,59,0.26)] backdrop-blur-xl sm:p-6">
+        <div className="mb-5 flex items-center justify-between gap-4">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-600/80">
+              AI Architecture Flow
+            </p>
+            <h3 className="mt-2 text-[22px] font-bold tracking-[-0.03em] text-slate-900">
+              从协议到应用的完整架构
+            </h3>
+          </div>
+          <div className="rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
+            {canSelect ? '点击查看详情' : 'Scroll Storytelling'}
+          </div>
         </div>
 
-        {/* ================================================================= */}
-        {/* ARCHITECTURAL CONNECTOR 1: 盈米实验室 -> (↓) 盈米MCP / 盈米Skills   */}
-        {/* Symmetrical, smooth Bezier curves curving down-left & down-right   */}
-        {/* Clean solid paths with refined small sharp arrowheads, NO dots     */}
-        {/* ================================================================= */}
-        <div className="relative w-full flex justify-center h-9 my-0.5 overflow-visible">
-          {conn1Draw > 0 && (
-            <svg
-              width="440"
-              height="36"
-              viewBox="0 0 440 36"
-              className="overflow-visible w-full max-w-lg"
-            >
-              <defs>
-                <filter id="branch-soft-glow" x="-10%" y="-10%" width="120%" height="120%">
-                  <feDropShadow dx="0" dy="1" stdDeviation="1" floodColor="#2563eb" floodOpacity="0.18" />
-                </filter>
-              </defs>
+        <div className="space-y-5">
+          {renderNode(topNode.id, topNode.name, topNode.step, topNode.caption, topNode.size)}
 
-              {/* Left Branch (MCP): Underlay Soft Highlight */}
-              <path
-                d="M 185 2 C 185 18, 110 14, 110 30"
-                fill="none"
-                stroke="#93c5fd"
-                strokeWidth="2.75"
-                strokeLinecap="round"
-                opacity={0.35 * Math.min(1, conn1Draw * 1.2)}
-              />
-              {/* Left Branch (MCP): Crisp Primary Bezier Curve */}
-              <path
-                d="M 185 2 C 185 18, 110 14, 110 30"
-                fill="none"
-                stroke="#2563eb"
-                strokeWidth="1.35"
-                strokeLinecap="round"
-                filter="url(#branch-soft-glow)"
-                opacity={Math.min(1, conn1Draw * 1.2)}
-              />
-              {/* Left Branch (MCP): Refined, sharp, elegant Arrowhead */}
-              <path
-                d="M 106.5 27 L 110 33 L 113.5 27"
-                fill="none"
-                stroke="#2563eb"
-                strokeWidth="1.35"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                filter="url(#branch-soft-glow)"
-                opacity={Math.min(1, conn1Draw * 1.2)}
-              />
-
-              {/* Right Branch (Skills): Underlay Soft Highlight */}
-              <path
-                d="M 255 2 C 255 18, 330 14, 330 30"
-                fill="none"
-                stroke="#93c5fd"
-                strokeWidth="2.75"
-                strokeLinecap="round"
-                opacity={0.35 * Math.min(1, conn1Draw * 1.2)}
-              />
-              {/* Right Branch (Skills): Crisp Primary Bezier Curve */}
-              <path
-                d="M 255 2 C 255 18, 330 14, 330 30"
-                fill="none"
-                stroke="#2563eb"
-                strokeWidth="1.35"
-                strokeLinecap="round"
-                filter="url(#branch-soft-glow)"
-                opacity={Math.min(1, conn1Draw * 1.2)}
-              />
-              {/* Right Branch (Skills): Refined, sharp, elegant Arrowhead */}
-              <path
-                d="M 326.5 27 L 330 33 L 333.5 27"
-                fill="none"
-                stroke="#2563eb"
-                strokeWidth="1.35"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                filter="url(#branch-soft-glow)"
-                opacity={Math.min(1, conn1Draw * 1.2)}
-              />
-            </svg>
-          )}
-        </div>
-
-        {/* ================================================================= */}
-        {/* TIER 1 (BOTTOM FOUNDATION): 盈米MCP + 盈米Skills                  */}
-        {/* ================================================================= */}
-        <div
-          className="relative z-10 w-full grid grid-cols-2 gap-3 max-w-lg mx-auto"
-          style={{ transformStyle: 'preserve-3d' }}
-        >
-          {/* Left: 盈米MCP */}
           <div
-            id="spatial-module-mcp"
-            onClick={() => onSelectModule?.('mcp')}
+            className="flex justify-center transition-all duration-300"
             style={{
-              opacity: mcpOpacity,
-              transform: `translate3d(0, ${mcpTranslateY}px, ${mcpTranslateZ}px) rotateX(${mcpRotateX}deg) rotateY(${mcpRotateY}deg)`,
-              transformStyle: 'preserve-3d',
-              boxShadow: '0 8px 18px -4px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(37, 99, 235, 0.03)',
+              opacity: isVisible('xiaogu') ? 1 : 0,
+              transform: isVisible('xiaogu') ? 'translateY(0px)' : 'translateY(10px)',
             }}
-            className={`p-3 rounded-xl bg-white/95 backdrop-blur-md border border-sky-300/80 hover:border-blue-400 transition-all cursor-pointer relative ${
-              inspectedModule === 'mcp' ? 'ring-2 ring-blue-500' : ''
-            }`}
           >
-            {/* Top Edge Highlight */}
-            <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white to-transparent pointer-events-none rounded-t-xl" />
-            
-            <div className="pb-1 border-b border-slate-100 mb-1.5">
-              <span className="text-xs font-bold text-slate-900">盈米MCP</span>
-            </div>
-            <div className="flex items-center gap-1.5 mt-1">
-              <Database className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-              <span className="text-[10px] text-slate-600">72 项金融工具与数据协议</span>
+            <div className="flex h-7 w-7 items-center justify-center rounded-full border border-blue-200 bg-white text-blue-600">
+              ↑
             </div>
           </div>
 
-          {/* Right: 盈米Skills */}
+          {renderNode(agentNode.id, agentNode.name, agentNode.step, agentNode.caption, agentNode.size, agentNode.chips)}
+
           <div
-            id="spatial-module-skills"
-            onClick={() => onSelectModule?.('skills')}
+            className="flex justify-center transition-all duration-300"
             style={{
-              opacity: skillsOpacity,
-              transform: `translate3d(0, ${skillsTranslateY}px, ${skillsTranslateZ}px) rotateX(${skillsRotateX}deg) rotateY(${skillsRotateY}deg)`,
-              transformStyle: 'preserve-3d',
-              boxShadow: '0 8px 18px -4px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(37, 99, 235, 0.03)',
+              opacity: isVisible('agents') ? 1 : 0,
+              transform: isVisible('agents') ? 'translateY(0px)' : 'translateY(10px)',
             }}
-            className={`p-3 rounded-xl bg-white/95 backdrop-blur-md border border-sky-300/80 hover:border-blue-400 transition-all cursor-pointer relative ${
-              inspectedModule === 'skills' ? 'ring-2 ring-blue-500' : ''
-            }`}
           >
-            {/* Top Edge Highlight */}
-            <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white to-transparent pointer-events-none rounded-t-xl" />
-            
-            <div className="pb-1 border-b border-slate-100 mb-1.5">
-              <span className="text-xs font-bold text-slate-900">盈米Skills</span>
+            <div className="flex h-7 w-7 items-center justify-center rounded-full border border-blue-200 bg-white text-blue-600">
+              ↑
             </div>
-            <div className="flex items-center gap-1.5 mt-1">
-              <Cpu className="w-3.5 h-3.5 text-sky-600 shrink-0" />
-              <span className="text-[10px] text-slate-600">投顾专家规则沉淀与调度</span>
-            </div>
+          </div>
+
+          {renderNode(labNode.id, labNode.name, labNode.step, labNode.caption, labNode.size)}
+
+          <div className="grid grid-cols-2 gap-5 pt-2">
+            {bottomNodes.map((node) => (
+              <div key={node.id} className="relative pt-7">
+                <svg
+                  className="pointer-events-none absolute left-1/2 top-0 h-8 w-[70%] -translate-x-1/2 transition-opacity duration-300"
+                  viewBox="0 0 100 36"
+                  fill="none"
+                  style={{ opacity: isVisible('lab') ? 1 : 0 }}
+                >
+                  <path
+                    d={node.id === 'mcp' ? 'M99 4 C78 4 74 24 50 32' : 'M1 4 C22 4 26 24 50 32'}
+                    stroke="#2f7dff"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                {renderNode(node.id, node.name, node.step, node.caption, node.size)}
+              </div>
+            ))}
           </div>
         </div>
       </div>

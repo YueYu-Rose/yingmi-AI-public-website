@@ -39,7 +39,8 @@ const particleVertexShader = `
     vec3 basePos = position;
 
     // 1. Subtle, calm organic breathing (no fast jitter, pure volumetric rhythm)
-    float slowBreath = sin(uTime * 0.7 + aPhase * 6.28318) * 0.014;
+    float breathAmplitude = aLayerBand < -0.5 ? 0.006 : (aLayerBand < 0.5 ? 0.010 : 0.013);
+    float slowBreath = sin(uTime * 0.52 + aPhase * 6.28318) * breathAmplitude;
     vec3 deformedPos = basePos * (1.0 + slowBreath);
 
     // 2. Vertical capability color ecosystem using Customer Case Palette:
@@ -60,34 +61,34 @@ const particleVertexShader = `
     float normY = basePos.y / uSphereRadius; // [-1.0, 1.0]
 
     vec3 col;
-    if (normY < -0.15) {
+    if (normY < -0.18) {
       // Bottom Foundation Layer: Blue/Cyan dominant
-      float t = smoothstep(-1.0, -0.15, normY);
+      float t = smoothstep(-1.0, -0.18, normY);
       col = mix(cBlueDeep, cCyan, t);
       if (aPhase > 0.7) {
         col = mix(col, cSoftBlue, 0.4);
       }
-    } else if (normY < 0.35) {
+    } else if (normY < 0.32) {
       // Middle Layer: Purple intelligence layer with soft cyan/pink blends
-      float t = smoothstep(-0.15, 0.35, normY);
-      col = mix(cSoftBlue, cPurple, t);
+      float t = smoothstep(-0.18, 0.32, normY);
+      col = mix(cSoftBlue, cPurple, 0.46 + t * 0.48);
       if (aPhase > 0.65) {
-        col = mix(col, cPink, 0.35);
+        col = mix(col, cPurple, 0.18);
       }
     } else {
       // Top Layer: Pink & Orange energy highlights
-      float t = smoothstep(0.35, 1.0, normY);
-      col = mix(cPurple, cPink, t);
+      float t = smoothstep(0.32, 1.0, normY);
+      col = mix(cPurple, cOrange, 0.48 + t * 0.50);
       if (normY > 0.65 || aIsKeyNode > 0.5) {
         col = mix(col, cOrange, smoothstep(0.65, 1.0, normY) * 0.75);
       }
     }
 
     // Blend sampled customer-case palette color variations for rich optical depth
-    col = mix(col, aCustomColor, 0.35);
+    col = mix(col, aCustomColor, 0.10);
 
     // 3. Periodic soft energy pulse
-    float pulseWave = sin((normY * 2.0) - (uTime * 1.2) + aPhase * 2.5);
+    float pulseWave = sin((normY * 2.0) - (uTime * 0.62) + aPhase * 2.5);
     float energyFlash = smoothstep(0.85, 1.0, pulseWave) * 0.28;
     col = mix(col, cCyan, energyFlash);
 
@@ -108,7 +109,8 @@ const particleVertexShader = `
     if (aIsKeyNode > 0.5) {
       vAlpha = (0.75 + frontFactor * 0.25) * pulse;
     } else {
-      vAlpha = (0.22 + frontFactor * 0.70) * pulse;
+      float foundationPresence = aLayerBand < -0.5 ? 0.08 : 0.0;
+      vAlpha = (0.22 + foundationPresence + frontFactor * 0.66) * pulse;
     }
 
     vColor = col;
@@ -116,7 +118,8 @@ const particleVertexShader = `
     vIsKeyNode = aIsKeyNode;
 
     // Point Size scaling: foreground particles are larger and distinct, background smaller
-    float sizeMultiplier = (aIsKeyNode > 0.5 ? 2.1 : 1.0);
+    float layerScale = aLayerBand < -0.5 ? 1.08 : (aLayerBand > 0.5 && aIsKeyNode > 0.5 ? 1.18 : 1.0);
+    float sizeMultiplier = (aIsKeyNode > 0.5 ? 2.1 : 1.0) * layerScale;
     float pSize = aBaseSize * sizeMultiplier * (0.55 + frontFactor * 0.85) * uPixelRatio * (460.0 / zDepth);
     gl_PointSize = max(1.5, min(24.0, pSize));
   }
@@ -174,7 +177,7 @@ const lineVertexShader = `
     float frontFactor = clamp((740.0 - zDepth) / 360.0, 0.0, 1.0);
 
     // Subtle, slow pulse along sparse synapses
-    float energyPulse = 0.60 + 0.40 * sin(uTime * 1.2 + aPhase * 6.28318);
+    float energyPulse = 0.72 + 0.28 * sin(uTime * 0.58 + aPhase * 6.28318);
     vAlpha = aAlpha * (0.20 + frontFactor * 0.80) * energyPulse;
   }
 `;
@@ -366,35 +369,14 @@ export const ParticleGlobe: React.FC<ParticleGlobeProps> = ({
       positions[i * 3 + 1] = y;
       positions[i * 3 + 2] = z;
 
-      // Assign organic palette-based color variation
+      // Keep every particle inside its semantic color family.
       const normY = y / sphereRadius;
-      let chosenColor: number[];
-      const palettePick = Math.random();
-      if (palettePick < 0.65) {
-        // 65% Colorful palette (dominant foundation & energy)
-        if (normY < -0.15) {
-          // Bottom: #2B6FF5, #2CC6E0, #3D97EC
-          const sub = [colorfulPalette[0], colorfulPalette[1], colorfulPalette[5]];
-          chosenColor = sub[Math.floor(Math.random() * sub.length)];
-        } else if (normY < 0.35) {
-          // Mid: #6C5BE6, #2CC6E0, #EF78A3
-          const sub = [colorfulPalette[2], colorfulPalette[1], colorfulPalette[3]];
-          chosenColor = sub[Math.floor(Math.random() * sub.length)];
-        } else {
-          // Top: #EF78A3, #F4A556, #6C5BE6
-          const sub = [colorfulPalette[3], colorfulPalette[4], colorfulPalette[2]];
-          chosenColor = sub[Math.floor(Math.random() * sub.length)];
-        }
-      } else if (palettePick < 0.80) {
-        // 15% Palette 4 (cyan, emerald, blue, rust tones)
-        chosenColor = palette4[Math.floor(Math.random() * palette4.length)];
-      } else if (palettePick < 0.92) {
-        // 12% Inverse palette (soft luminous accents)
-        chosenColor = inversePalette[Math.floor(Math.random() * inversePalette.length)];
-      } else {
-        // 8% Dark palette (subtle inner contrast points)
-        chosenColor = darkPalette[Math.floor(Math.random() * darkPalette.length)];
-      }
+      const semanticPalette = normY < -0.18
+        ? [colorfulPalette[0], colorfulPalette[1], colorfulPalette[5]]
+        : normY < 0.32
+          ? [colorfulPalette[2], [0.365, 0.325, 0.855], [0.486, 0.408, 0.929]]
+          : [colorfulPalette[4], [1.0, 0.731, 0.314], [0.929, 0.494, 0.286]];
+      const chosenColor = semanticPalette[Math.floor(Math.random() * semanticPalette.length)];
 
       customColors[i * 3 + 0] = chosenColor[0];
       customColors[i * 3 + 1] = chosenColor[1];
@@ -402,14 +384,17 @@ export const ParticleGlobe: React.FC<ParticleGlobeProps> = ({
 
       baseRadii[i] = r;
       phases[i] = Math.random();
-      layerBands[i] = normY < -0.15 ? -1.0 : normY < 0.32 ? 0.0 : 1.0;
+      layerBands[i] = normY < -0.18 ? -1.0 : normY < 0.32 ? 0.0 : 1.0;
 
       // Particle Size Distribution:
       // 5% prominent glowing hub nodes, 28% medium body particles, 67% fine ambient dust
       const randType = Math.random();
-      if (randType < 0.05) {
+      const keyNodeChance = normY < -0.18 ? 0.055 : normY < 0.32 ? 0.040 : 0.027;
+      if (randType < keyNodeChance) {
         isKeyNodes[i] = 1.0;
-        baseSizes[i] = 4.8 + Math.random() * 2.2;
+        baseSizes[i] = normY >= 0.32
+          ? 5.8 + Math.random() * 2.4
+          : 4.6 + Math.random() * 2.0;
         keyNodes.push({ pos: new THREE.Vector3(x, y, z), phase: phases[i], y });
       } else if (randType < 0.33) {
         isKeyNodes[i] = 0.0;
@@ -446,71 +431,123 @@ export const ParticleGlobe: React.FC<ParticleGlobeProps> = ({
     globeGroup.add(particleSystem);
 
     // -------------------------------------------------------------------------
-    // 5. Refined Top-Only Structured Synapse Connections
-    // - Preserves the elegant, subtle connection-line treatment at the TOP (Orange/Agents)
-    // - Bottom and middle areas remain clean, airy, and purely particle-dominant
-    // - No lines, dots, or extra connectors at the bottom
+    // 5. Sparse semantic support paths: MCP -> Skills -> Agent
+    // Short MCP links suggest a foundation; cross-layer links always travel upward.
     // -------------------------------------------------------------------------
     const linePositions: number[] = [];
     const lineColors: number[] = [];
     const lineAlphas: number[] = [];
     const linePhases: number[] = [];
+    const energyPaths: {
+      from: THREE.Vector3;
+      to: THREE.Vector3;
+      fromColor: THREE.Color;
+      toColor: THREE.Color;
+    }[] = [];
 
-    // Filter prominent hub nodes in the top region (normY >= 0.28): Orange/Agents
-    const topKeyNodes = keyNodes.filter((k) => k.y / sphereRadius >= 0.28);
+    const mcpBlue = new THREE.Color(0x2b6ff5);
+    const mcpCyan = new THREE.Color(0x2cc6e0);
+    const skillsPurple = new THREE.Color(0x6c5be6);
+    const agentOrange = new THREE.Color(0xf4a556);
+    const mcpNodes = keyNodes.filter((node) => node.y / sphereRadius < -0.18);
+    const skillsNodes = keyNodes.filter(
+      (node) => node.y / sphereRadius >= -0.18 && node.y / sphereRadius < 0.32
+    );
+    const agentNodes = keyNodes.filter((node) => node.y / sphereRadius >= 0.32);
 
-    // Build structured, refined connections between prominent hub nodes in the top
-    const connectRegionHubs = (
-      nodes: { pos: THREE.Vector3; phase: number; y: number }[]
+    const addLine = (
+      from: (typeof keyNodes)[number],
+      to: (typeof keyNodes)[number],
+      fromColor: THREE.Color,
+      toColor: THREE.Color,
+      alpha: number,
+      carriesEnergy = false
     ) => {
-      const minD = sphereRadius * 0.12;
-      const maxD = sphereRadius * 0.38;
-      const maxLinesForRegion = 18; // Clean, elegant, sparse ceiling
-      let lineCount = 0;
+      linePositions.push(from.pos.x, from.pos.y, from.pos.z, to.pos.x, to.pos.y, to.pos.z);
+      lineColors.push(fromColor.r, fromColor.g, fromColor.b, toColor.r, toColor.g, toColor.b);
+      lineAlphas.push(alpha, alpha);
+      const phase = (from.phase + to.phase) * 0.5;
+      linePhases.push(phase, phase);
+      if (carriesEnergy) {
+        energyPaths.push({
+          from: from.pos.clone(),
+          to: to.pos.clone(),
+          fromColor: fromColor.clone(),
+          toColor: toColor.clone(),
+        });
+      }
+    };
 
-      const connCountMap = new Map<number, number>();
+    // A few short, nearly horizontal links make MCP read as a stable foundation.
+    const usedFoundationNodes = new Set<number>();
+    let foundationLinks = 0;
+    for (let i = 0; i < mcpNodes.length && foundationLinks < 7; i++) {
+      if (usedFoundationNodes.has(i)) continue;
+      let nearestIndex = -1;
+      let nearestDistance = Infinity;
+      for (let j = i + 1; j < mcpNodes.length; j++) {
+        if (usedFoundationNodes.has(j)) continue;
+        const distance = mcpNodes[i].pos.distanceTo(mcpNodes[j].pos);
+        const isHorizontal = Math.abs(mcpNodes[i].y - mcpNodes[j].y) < sphereRadius * 0.075;
+        if (
+          isHorizontal &&
+          distance > sphereRadius * 0.12 &&
+          distance < sphereRadius * 0.34 &&
+          distance < nearestDistance
+        ) {
+          nearestDistance = distance;
+          nearestIndex = j;
+        }
+      }
+      if (nearestIndex >= 0) {
+        addLine(mcpNodes[i], mcpNodes[nearestIndex], mcpBlue, mcpCyan, 0.17);
+        usedFoundationNodes.add(i);
+        usedFoundationNodes.add(nearestIndex);
+        foundationLinks++;
+      }
+    }
 
-      for (let i = 0; i < nodes.length && lineCount < maxLinesForRegion; i++) {
-        const p1 = nodes[i].pos;
-        const c1 = connCountMap.get(i) || 0;
-        if (c1 >= 2) continue;
-
-        for (let j = i + 1; j < nodes.length && lineCount < maxLinesForRegion; j++) {
-          const c2 = connCountMap.get(j) || 0;
-          if (c2 >= 2) continue;
-
-          const p2 = nodes[j].pos;
-          const dist = p1.distanceTo(p2);
-
-          if (dist >= minD && dist <= maxD) {
-            linePositions.push(p1.x, p1.y, p1.z);
-            linePositions.push(p2.x, p2.y, p2.z);
-
-            // Soft pink/orange subtle line (#EF78A3 to #F4A556)
-            const r = 0.94;
-            const g = 0.47;
-            const b = 0.64;
-
-            lineColors.push(r, g, b, r, g, b);
-
-            // Thin, subtle, semi-transparent alpha
-            const distRatio = (dist - minD) / (maxD - minD);
-            const alpha = 0.32 * (1.0 - distRatio * 0.45);
-            lineAlphas.push(alpha, alpha);
-
-            const phase = (nodes[i].phase + nodes[j].phase) * 0.5;
-            linePhases.push(phase, phase);
-
-            connCountMap.set(i, c1 + 1);
-            connCountMap.set(j, c2 + 1);
-            lineCount++;
+    // Cross-layer links are sparse, directional, and matched by horizontal proximity.
+    const connectLayersUpward = (
+      sources: typeof keyNodes,
+      targets: typeof keyNodes,
+      maxLinks: number,
+      fromColor: THREE.Color,
+      toColor: THREE.Color
+    ) => {
+      if (!sources.length || !targets.length) return;
+      const usedTargets = new Set<number>();
+      const step = Math.max(1, Math.floor(sources.length / maxLinks));
+      let added = 0;
+      for (let sourceIndex = 0; sourceIndex < sources.length && added < maxLinks; sourceIndex += step) {
+        const source = sources[sourceIndex];
+        let bestIndex = -1;
+        let bestScore = Infinity;
+        for (let targetIndex = 0; targetIndex < targets.length; targetIndex++) {
+          if (usedTargets.has(targetIndex)) continue;
+          const target = targets[targetIndex];
+          const rise = target.y - source.y;
+          if (rise < sphereRadius * 0.22) continue;
+          const dx = target.pos.x - source.pos.x;
+          const dz = target.pos.z - source.pos.z;
+          const horizontalDistance = Math.sqrt(dx * dx + dz * dz);
+          const score = horizontalDistance + Math.abs(rise - sphereRadius * 0.48) * 0.32;
+          if (horizontalDistance < sphereRadius * 0.62 && score < bestScore) {
+            bestScore = score;
+            bestIndex = targetIndex;
           }
+        }
+        if (bestIndex >= 0) {
+          const target = targets[bestIndex];
+          addLine(source, target, fromColor, toColor, 0.26, true);
+          usedTargets.add(bestIndex);
+          added++;
         }
       }
     };
 
-    // Apply refined connections exclusively to Top (Agents)
-    connectRegionHubs(topKeyNodes);
+    connectLayersUpward(mcpNodes, skillsNodes, 7, mcpCyan, skillsPurple);
+    connectLayersUpward(skillsNodes, agentNodes, 6, skillsPurple, agentOrange);
 
     const lineGeometry = new THREE.BufferGeometry();
     lineGeometry.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
@@ -521,9 +558,7 @@ export const ParticleGlobe: React.FC<ParticleGlobeProps> = ({
     const lineMaterial = new THREE.ShaderMaterial({
       vertexShader: lineVertexShader,
       fragmentShader: lineFragmentShader,
-      uniforms: {
-        uTime: { value: 0 },
-      },
+      uniforms: { uTime: { value: 0 } },
       transparent: true,
       depthWrite: false,
       blending: THREE.NormalBlending,
@@ -533,6 +568,22 @@ export const ParticleGlobe: React.FC<ParticleGlobeProps> = ({
     const lineSegments = new THREE.LineSegments(lineGeometry, lineMaterial);
     globeGroup.add(lineSegments);
 
+    // One restrained moving point per upward path communicates capability transfer.
+    const energyPositions = new Float32Array(energyPaths.length * 3);
+    const energyColors = new Float32Array(energyPaths.length * 3);
+    const energyGeometry = new THREE.BufferGeometry();
+    energyGeometry.setAttribute('position', new THREE.BufferAttribute(energyPositions, 3));
+    energyGeometry.setAttribute('color', new THREE.BufferAttribute(energyColors, 3));
+    const energyMaterial = new THREE.PointsMaterial({
+      size: 4.2,
+      sizeAttenuation: true,
+      transparent: true,
+      opacity: 0.76,
+      vertexColors: true,
+      depthWrite: false,
+    });
+    const energyPoints = new THREE.Points(energyGeometry, energyMaterial);
+    globeGroup.add(energyPoints);
     // -------------------------------------------------------------------------
     // 6. Three Capability Landmarks (Organic Anchor Points)
     // 1. 盈米MCP (Bottom: Blue - AI可理解的金融数据)
@@ -586,6 +637,19 @@ export const ParticleGlobe: React.FC<ParticleGlobeProps> = ({
         lineMaterial.uniforms.uTime.value = elapsedTime;
       }
 
+      // Slow, always-upward energy transfer: MCP -> Skills -> Agent.
+      const energyPositionAttribute = energyGeometry.getAttribute('position') as THREE.BufferAttribute;
+      const energyColorAttribute = energyGeometry.getAttribute('color') as THREE.BufferAttribute;
+      energyPaths.forEach((path, index) => {
+        const progress = (elapsedTime * 0.055 + index / Math.max(1, energyPaths.length)) % 1;
+        const easedProgress = progress * progress * (3 - 2 * progress);
+        const position = new THREE.Vector3().lerpVectors(path.from, path.to, easedProgress);
+        const color = new THREE.Color().lerpColors(path.fromColor, path.toColor, easedProgress);
+        energyPositionAttribute.setXYZ(index, position.x, position.y, position.z);
+        energyColorAttribute.setXYZ(index, color.r, color.g, color.b);
+      });
+      energyPositionAttribute.needsUpdate = true;
+      energyColorAttribute.needsUpdate = true;
       // Smooth continuous rotation & target alignment on marker selection
       const rot = rotationState.current;
       if (!rot.isDragging) {
@@ -680,8 +744,10 @@ export const ParticleGlobe: React.FC<ParticleGlobeProps> = ({
       }
       geometry.dispose();
       lineGeometry.dispose();
+      energyGeometry.dispose();
       particleMaterial.dispose();
       lineMaterial.dispose();
+      energyMaterial.dispose();
       renderer.dispose();
     };
   }, []);
