@@ -1,273 +1,316 @@
-import React from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+const aliyunBailianLogo = new URL('../../assets/mcp-sections/aliyun-bailian.png', import.meta.url).href;
+const volcengineLogo = new URL('../../assets/mcp-sections/volcengine.png', import.meta.url).href;
+const baiduSearchLogo = new URL('../../assets/mcp-sections/baidu-search.png', import.meta.url).href;
+const baiduCloudLogo = new URL('../../assets/mcp-sections/baidu-cloud.png', import.meta.url).href;
+const tencentCloudLogo = new URL('../../assets/mcp-sections/tencent-cloud.png', import.meta.url).href;
+const qianwenNewsImage = new URL('../../assets/mcp-sections/news-qianwen.png', import.meta.url).href;
+const workbuddyNewsImage = new URL('../../assets/mcp-sections/news-workbuddy.png', import.meta.url).href;
 
-const partnerItems = [
-  { name: '阿里云百炼', icon: 'ailabs' },
-  { name: '火山引擎', icon: 'volcengine' },
-  { name: '百度搜索', icon: 'baidu' },
-  { name: '百度智能云', icon: 'bce' },
-  { name: '腾讯云', icon: 'tencent' },
+const partners = [
+  { name: '阿里云百炼', logo: aliyunBailianLogo },
+  { name: '火山引擎', logo: volcengineLogo },
+  { name: '百度搜索', logo: baiduSearchLogo },
+  { name: '百度智能云', logo: baiduCloudLogo },
+  { name: '腾讯云', logo: tencentCloudLogo },
 ] as const;
 
-const milestoneItems = [
-  {
-    date: '2023年初',
-    description: 'ChatGPT 兴起，盈米开始组建 AI 基础能力与数据标注团队，探索 AI 应用',
-  },
-  {
-    date: '2024年5月',
-    description: '盈米推出证券基金行业最早面向大众客户的 AI 应用，且慢 AI 小顾',
-  },
-  {
-    date: '2024年9月',
-    description: '盈米内容平台（盈米图书馆）系统引入 AI 内容生成能力',
-  },
-  {
-    date: '2024年第三季度',
-    description: '着手搭建企业 AI 应用平台，产品和研发团队全员使用 Github Copilot、Cursor、TRAE、Amazon Q 等 AI 编程工具',
-  },
-  {
-    date: '2025年2月',
-    description: '且慢 “AI小顾” 深度融合 DeepSeek-R1 深度推理模型',
-  },
-  {
-    date: '2025年3月',
-    description: '盈米开启全员拥抱 AI，各业务部门探索 AI 赋能业务流程优化，AI 能力纳入员工考核体系，同时启动 “盈米 AI 开放平台” 项目',
-  },
-  {
-    date: '2025年4月',
-    description: '盈米推出财富管理行业首个 MCP Server，盈米且慢 MCP，通过 MCP 对外输出核心投顾等五大专业能力，并陆续上架阿里云百炼、扣子、火山引擎等主流大平台',
-  },
-];
+const milestones = [
+  { date: '2023年初', description: 'ChatGPT 兴起，盈米开始组建 AI 基础能力与数据标注团队，探索 AI 应用' },
+  { date: '2024年5月', description: '盈米推出证券基金行业最早面向大众客户的 AI 应用，且慢 AI 小顾' },
+  { date: '2024年9月', description: '盈米在内容平台（盈米图书馆）系统引入 AI 内容生成能力' },
+  { date: '2024年第三季度', description: '着手搭建企业 AI 应用平台，产品和研发团队全员使用 Github Copilot、Cursor、TRAE、Amazon Q 等 AI 编程工具' },
+  { date: '2025年2月', description: '且慢“AI小顾”深度融合 DeepSeek-R1 深度推理模型' },
+  { date: '2025年3月', description: '盈米开启全员拥抱 AI，各业务部门探索 AI 赋能业务流程优化，AI 能力纳入员工考核体系，同时启动“盈米 AI 开放平台”项目' },
+  { date: '2025年4月', description: '盈米推出财富管理行业首个 MCP Server，盈米且慢 MCP，通过 MCP 对外输出核心投顾等五大专业能力，并陆续上架阿里云百炼、扣子、火山引擎等主流大平台' },
+  { date: '2025年6月', description: '盈米基金举办盈米且慢 MCP 大师赛，涌现 AI 先锋和优秀金融服务案例' },
+  { date: '2025年7月', description: '盈米基金与阿里云达成 AI 全栈战略合作' },
+  { date: '2025年9月', description: '盈米基金与阿里云联合发布行业首个理财智能体评测集和投顾智能体模型' },
+  { date: '2025年9月', description: '盈米且慢 MCP 荣登钛媒体 2025 创新场景“年度 AI 应用 TOP 榜”' },
+  { date: '2025年11月', description: '盈米 AI 开放生态平台“2025年度 AI 生态共建卓越贡献伙伴”和“AI 实践先锋”荣誉发布' },
+  { date: '2025年11月', description: '且慢 MCP 被权威媒体新华财经《中国基金投顾业务洞察报告（2025）》收录' },
+  { date: '2026年2月', description: '且慢 AI 小顾升级 2.0，搭载全新多元模型矩阵，接入且慢 MCP 与智能体生态，自此打破数据与决策的壁垒' },
+  { date: '2026年3月', description: '盈米基金且慢推出行业首个投顾龙虾，盈米基金内容合规审查 Skill 重磅全新上线' },
+  { date: '2026年4月', description: '盈米基金正式成为阿里云金融 AI 联盟合作伙伴' },
+  { date: '2026年4月', description: '盈米 MCP 服务入选工信部“AI产业创新场景应用案例”，为财富管理领域唯一入选的 AI 应用案例' },
+  { date: '2026年4月', description: '盈米 AI 公告实验室正式上线' },
+  { date: '2026年5月', description: '盈米基金联合阿里云发布“机构 AI 智能体解决方案”，“且慢 AI 小顾 3.0”能力升级，投顾 AI 智能体迈入“主动式服务”、“千人千面”的专业诊断与定制服务新阶段' },
+  { date: '2026年6月', description: '盈米基金登陆 2026 中国国际金融展，展示与阿里云联合开发的“机构 AI 智能体解决方案”和升级版“且慢 AI 小顾 3.0”，获行业好评' },
+  { date: '2026年7月', description: '盈米 MCP、Skill、Agent 陆续上线腾讯 WorkBuddy' },
+  { date: '2026年8月', description: '行业首家，盈米基金且慢小顾智能体接入千问开放平台' },
+] as const;
 
-const newsItems = [
+interface OfficialNewsItem {
+  title: string;
+  date: string;
+  href: string;
+  image?: string;
+  isNew?: boolean;
+}
+
+const newsItems: readonly OfficialNewsItem[] = [
   {
-    title: '行业首家，盈米基金 “且慢小顾” AI智能体接入千问',
+    title: '行业首家，盈米基金“且慢小顾”AI智能体接入千问',
     date: '2026-08-17',
+    image: qianwenNewsImage,
+    href: 'https://www.yingmi.cn/archives/889',
     isNew: true,
   },
   {
     title: '盈米 AI 联手腾讯 WorkBuddy，你的金融 AI 助手已上线',
     date: '2026-07-24',
+    image: workbuddyNewsImage,
+    href: 'https://www.yingmi.cn/archives/877',
   },
   {
-    title: '如何打造 “懂金融”“能执行”“能落地” 的金融AI智能体？盈米基金AI解决方案亮相2026中国国际金融展',
+    title: '如何打造“懂金融”“能执行”“能落地”的金融AI智能体？盈米基金AI解决方案亮相2026中国国际金融展',
     date: '2026-06-22',
+    href: 'https://www.yingmi.cn/archives/871',
   },
-];
+] as const;
 
-const PartnerIcon: React.FC<{ type: (typeof partnerItems)[number]['icon'] }> = ({ type }) => {
-  if (type === 'ailabs') {
-    return (
-      <svg viewBox="0 0 48 48" className="h-11 w-11" aria-hidden="true">
-        <defs>
-          <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
-            <stop offset="0%" stopColor="#7C61FF" />
-            <stop offset="100%" stopColor="#2ED6C8" />
-          </linearGradient>
-        </defs>
-        <path d="M10 16 24 8l14 8-14 8z" fill="url(#g1)" />
-        <path d="M10 16v16l14 8V24z" fill="#5D68F8" />
-        <path d="M38 16v16l-14 8V24z" fill="#1BBFC2" />
-      </svg>
-    );
-  }
-
-  if (type === 'volcengine') {
-    return (
-      <svg viewBox="0 0 48 48" className="h-11 w-11" aria-hidden="true">
-        <defs>
-          <linearGradient id="g2" x1="0" x2="0.9" y1="0" y2="1">
-            <stop offset="0%" stopColor="#1387FF" />
-            <stop offset="100%" stopColor="#2AD6B8" />
-          </linearGradient>
-        </defs>
-        <path d="M14 36 21 10l4 26z" fill="#1391FF" />
-        <path d="M23 36 29 6l6 30z" fill="url(#g2)" />
-      </svg>
-    );
-  }
-
-  if (type === 'baidu') {
-    return (
-      <svg viewBox="0 0 48 48" className="h-11 w-11" aria-hidden="true">
-        <path d="M12 12h13l11 11-11 11H12z" fill="#7B66FF" />
-        <path d="M21 17v12l10-6z" fill="#fff" />
-        <path d="M31 14h5v5h-5z" fill="#5DA9FF" />
-      </svg>
-    );
-  }
-
-  if (type === 'bce') {
-    return (
-      <svg viewBox="0 0 48 48" className="h-11 w-11" aria-hidden="true">
-        <path d="M24 8 36 15v14L24 40 12 33V19z" fill="none" stroke="#54C197" strokeWidth="5" />
-        <path d="M13 18 24 24v15l-11-6z" fill="#4577FF" />
-        <path d="M35 18 24 24v15l11-6z" fill="#F58A5A" />
-      </svg>
-    );
-  }
-
-  return (
-    <svg viewBox="0 0 48 48" className="h-11 w-11" aria-hidden="true">
-      <path d="M13 29a11 11 0 0 1 10-15c4 0 7 2 9 5a9 9 0 1 1 1 18H16a8 8 0 1 1-3-8Z" fill="none" stroke="#1FA4FF" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-};
-
-const QianwenPreview: React.FC = () => {
-  return (
-    <div className="relative h-[190px] overflow-hidden rounded-[8px] bg-[radial-gradient(circle_at_20%_30%,rgba(116,158,255,0.32),transparent_38%),radial-gradient(circle_at_88%_18%,rgba(255,255,255,0.9),transparent_20%),linear-gradient(110deg,#EEF4FF_0%,#F7FAFF_48%,#E9F0FF_100%)]">
-      <div className="absolute left-8 top-11">
-        <div className="text-[20px] font-semibold tracking-[-0.03em] text-[#2D63F6]">
-          登录千问APP · 一键唤起且慢小顾
-        </div>
-        <div className="mt-3 text-[17px] text-[#2A3550]">问基金 | 问市场 | 持仓诊断</div>
-        <div className="mt-6 flex h-9 w-[106px] items-center justify-center rounded-full bg-[linear-gradient(180deg,#5B89FF_0%,#3867F6_100%)] text-[14px] font-medium text-white shadow-[0_10px_24px_rgba(60,113,255,0.24)]">
-          重磅上线
-        </div>
-      </div>
-
-      <div className="absolute right-[112px] top-[18px] h-[154px] w-[78px] rounded-[18px] border border-white/70 bg-white/95 p-2 shadow-[0_12px_24px_rgba(74,110,180,0.14)]">
-        <div className="h-2 w-9 rounded-full bg-[#DDE7FA]" />
-        <div className="mt-3 space-y-2">
-          {Array.from({ length: 5 }).map((_, index) => (
-            <div key={index} className="flex items-center gap-2">
-              <div className={`h-5 w-5 rounded-full ${index % 2 === 0 ? 'bg-[#5B89FF]' : 'bg-[#7BC7FF]'}`} />
-              <div className="h-2 flex-1 rounded-full bg-[#E8EEF8]" />
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="absolute right-[34px] top-[10px] h-[172px] w-[90px] rounded-[20px] border border-white/70 bg-white p-2 shadow-[0_16px_32px_rgba(74,110,180,0.16)]">
-        <div className="mx-auto h-2 w-10 rounded-full bg-[#DBE5F7]" />
-        <div className="mt-3 space-y-2.5">
-          {Array.from({ length: 7 }).map((_, index) => (
-            <div key={index} className="flex items-center gap-2">
-              <div className={`h-5 w-5 rounded-full ${index % 3 === 0 ? 'bg-[#4F7FF9]' : index % 3 === 1 ? 'bg-[#FAAA73]' : 'bg-[#79D7D1]'}`} />
-              <div className="space-y-1.5">
-                <div className="h-1.5 w-10 rounded-full bg-[#D8E2F4]" />
-                <div className="h-1.5 w-7 rounded-full bg-[#E6EEF9]" />
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
+const openExternal = (href: string) => {
+  window.open(href, '_blank', 'noopener,noreferrer');
 };
 
 export const MilestonesSection: React.FC = () => {
+  const timelineRef = useRef<HTMLDivElement | null>(null);
+  const timelineContentRef = useRef<HTMLDivElement | null>(null);
+  const dragStartRef = useRef<{ x: number; slide: number } | null>(null);
+  const [timelineReady, setTimelineReady] = useState(false);
+  const [canScrollBack, setCanScrollBack] = useState(false);
+  const [canScrollForward, setCanScrollForward] = useState(true);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [carouselPaused, setCarouselPaused] = useState(false);
+
+  const updateTimelineControls = useCallback(() => {
+    const timeline = timelineRef.current;
+    if (!timeline) return;
+    setCanScrollBack(timeline.scrollLeft > 2);
+    setCanScrollForward(timeline.scrollLeft < timeline.scrollWidth - timeline.clientWidth - 2);
+  }, []);
+
+  useEffect(() => {
+    const content = timelineContentRef.current;
+    if (!content) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setTimelineReady(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setTimelineReady(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.18 },
+    );
+    observer.observe(content);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (carouselPaused) return;
+    const timer = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % 2);
+    }, 4000);
+    return () => window.clearInterval(timer);
+  }, [carouselPaused]);
+
+  const scrollTimeline = (direction: -1 | 1) => {
+    timelineRef.current?.scrollBy({ left: direction * 1056, behavior: 'smooth' });
+  };
+
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    dragStartRef.current = { x: event.clientX, slide: activeSlide };
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setCarouselPaused(true);
+  };
+
+  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    const dragStart = dragStartRef.current;
+    if (dragStart) {
+      const distance = event.clientX - dragStart.x;
+      if (Math.abs(distance) > 45) {
+        setActiveSlide(distance < 0 ? 1 : 0);
+      }
+    }
+    dragStartRef.current = null;
+    setCarouselPaused(false);
+  };
+
   return (
-    <section id="milestones-section" className="bg-white">
-      <section className="bg-[#F5F5F5] px-6 py-[48px] sm:px-8 md:py-[56px]">
-        <div className="mx-auto max-w-[1200px]">
-          <h2 className="text-center text-[32px] font-medium tracking-[-0.04em] text-[#1F2A44] sm:text-[40px]">
+    <section id="milestones-section" className="bg-white text-[#333]">
+      <section className="bg-[#f7f7f7] px-4 pb-[120px] pt-[84px] sm:px-6">
+        <div className="mx-auto w-full max-w-[800px]">
+          <h2 className="mb-7 text-center text-[36px] font-normal leading-[54px] text-[#333]">
             AI生态合作伙伴
           </h2>
-
-          <div className="mt-10 flex flex-wrap items-start justify-center gap-x-14 gap-y-8 sm:gap-x-16">
-            {partnerItems.map((partner) => (
-              <div key={partner.name} className="flex w-[84px] flex-col items-center text-center">
-                <div className="flex h-[58px] w-[58px] items-center justify-center rounded-[16px] bg-white shadow-[0_0_0_1px_rgba(14,32,79,0.04)]">
-                  <PartnerIcon type={partner.icon} />
-                </div>
-                <div className="mt-4 text-[14px] text-[#4B5567]">{partner.name}</div>
+          <div className="flex items-start justify-center gap-x-[72px]">
+            {partners.map((partner) => (
+              <div key={partner.name} className="flex w-[44px] shrink-0 flex-col items-center">
+                <img src={partner.logo} alt={partner.name} className="h-10 w-10 object-contain" />
+                <span className="mt-[18px] whitespace-nowrap text-center text-xs leading-[18px] text-[#666]">
+                  {partner.name}
+                </span>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="border-t border-[#F0F0F0] px-0 py-[58px]">
-        <div className="mx-auto max-w-[1200px]">
-          <h2 className="text-center text-[34px] font-medium tracking-[-0.04em] text-[#1F2A44] sm:text-[42px]">
-            关键里程碑
-          </h2>
-          <p className="mt-4 text-center text-[15px] text-[#8A93A3]">
-            每一步，都致力于让金融投资更简单
-          </p>
+      <section className="overflow-hidden bg-white pb-[108px] pt-[72px]">
+        <h2 className="mb-2 text-center text-[36px] font-normal leading-[54px] text-[#333]">
+          关键里程碑
+        </h2>
+        <p className="text-center text-sm leading-[21px] text-[#999]">
+          每一步，都致力于让金融投资更简单
+        </p>
 
-          <div className="mt-14 border-t border-[#DCE4EC] pt-8">
-            <div className="overflow-x-auto pb-4">
-              <div className="flex min-w-[1680px] gap-6 px-10">
-                {milestoneItems.map((item) => (
-                  <article key={item.date} className="relative w-[240px] shrink-0 rounded-[16px]">
-                    <div className="absolute -top-12 left-1/2 h-6 w-px -translate-x-1/2 bg-[#DCE4EC]" />
-                    <div className="absolute -top-[18px] left-1/2 h-[10px] w-[10px] -translate-x-1/2 rounded-full bg-[#66A9F7]" />
-                    <div className="absolute -top-2 left-1/2 h-0 w-0 -translate-x-1/2 border-l-[10px] border-r-[10px] border-t-0 border-b-[12px] border-l-transparent border-r-transparent border-b-[#CFE3FB]" />
-                    <div className="min-h-[192px] rounded-[16px] bg-[#CFE3FB] px-5 py-5">
-                      <h3 className="text-[16px] font-semibold text-[#1F2A44]">{item.date}</h3>
-                      <p className="mt-5 text-[15px] leading-8 text-[#22324D]">{item.description}</p>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-4 flex items-center justify-center gap-6 text-[#9AA4B4]">
-              <button
-                type="button"
-                aria-label="上一页"
-                className="flex h-9 w-9 items-center justify-center rounded-full transition hover:bg-[#F3F5F8] hover:text-[#4A5568]"
+        <div
+          ref={timelineRef}
+          onScroll={updateTimelineControls}
+          className="mt-[47px] overflow-x-auto overflow-y-hidden pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          <div
+            ref={timelineContentRef}
+            className={`relative flex w-max min-w-full gap-x-[60px] pl-[161px] pr-[18px] pt-[57px] transition-all duration-700 ease-out ${
+              timelineReady ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'
+            }`}
+          >
+            <div className="absolute left-0 right-0 top-[26px] h-px bg-[#e1e1e1]" />
+            {milestones.map((item, index) => (
+              <article
+                key={`${item.date}-${index}`}
+                className="group relative w-[204px] shrink-0 cursor-default"
               >
-                <ChevronLeft className="h-5 w-5" />
-              </button>
-              <button
-                type="button"
-                aria-label="下一页"
-                className="flex h-9 w-9 items-center justify-center rounded-full transition hover:bg-[#F3F5F8] hover:text-[#4A5568]"
-              >
-                <ChevronRight className="h-5 w-5" />
-              </button>
-            </div>
+                <div className="absolute -top-[57px] left-1/2 h-[31px] w-px -translate-x-1/2 bg-[#d9d9d9]" />
+                <div className="absolute -top-[36px] left-1/2 h-[10px] w-[10px] -translate-x-1/2 rounded-full border-2 border-white bg-[#b8b8b8] shadow-[0_0_0_1px_#b8b8b8] transition-colors duration-200 group-hover:bg-[#1b88ee] group-hover:shadow-[0_0_0_1px_#1b88ee]" />
+                <div className="text-[15px] font-semibold leading-[22.5px] text-[#333] transition-colors duration-200 group-hover:text-[#1b88ee]">
+                  {item.date}
+                </div>
+                <p className="mt-[11px] text-[13px] font-normal leading-[22.75px] text-[#333] transition-colors duration-200 group-hover:text-[#666]">
+                  {item.description}
+                </p>
+              </article>
+            ))}
           </div>
+        </div>
+
+        <div className="mt-[27px] flex items-center justify-center gap-2">
+          <button
+            type="button"
+            onClick={() => scrollTimeline(-1)}
+            disabled={!canScrollBack}
+            className="flex h-8 w-8 items-center justify-center border-0 bg-transparent text-[#999] transition-[border-color,color,background] duration-200 hover:text-[#1b88ee] disabled:cursor-default disabled:text-[#ccc]"
+            aria-label="上一页"
+          >
+            <ChevronLeft className="h-[18px] w-[18px]" strokeWidth={1.5} />
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollTimeline(1)}
+            disabled={!canScrollForward}
+            className="flex h-8 w-8 items-center justify-center border-0 bg-transparent text-[#999] transition-[border-color,color,background] duration-200 hover:text-[#1b88ee] disabled:cursor-default disabled:text-[#ccc]"
+            aria-label="下一页"
+          >
+            <ChevronRight className="h-[18px] w-[18px]" strokeWidth={1.5} />
+          </button>
         </div>
       </section>
 
-      <section className="bg-[#F5F5F5] px-6 py-[56px] sm:px-8 md:py-[64px]">
-        <div className="mx-auto max-w-[1200px]">
-          <h2 className="text-center text-[34px] font-medium tracking-[-0.04em] text-[#1F2A44] sm:text-[42px]">
+      <section className="bg-[#f7f7f7] px-10 pb-[83px] pt-[71px] max-sm:px-5">
+        <div className="mx-auto max-w-[1100px]">
+          <h2 className="mb-[32px] text-center text-[36px] font-normal leading-[54px] text-[#333]">
             盈米最新动态
           </h2>
 
-          <div className="mt-10 grid gap-12 lg:grid-cols-[1.02fr_1fr] lg:items-start">
-            <div className="rounded-[16px] bg-white p-4 shadow-[0_0_0_1px_rgba(15,23,42,0.02)]">
-              <QianwenPreview />
-              <div className="px-2 pb-2 pt-5">
-                <h3 className="text-[18px] leading-9 text-[#1F2A44]">
-                  行业首家，盈米基金“且慢小顾”AI智能体接入千问
-                </h3>
-                <div className="mt-2 text-[14px] text-[#9AA3AF]">2026-08-17</div>
+          <div className="grid grid-cols-1 gap-12 md:grid-cols-[526px_1fr] md:gap-12">
+            <div
+              className="min-w-0 select-none overflow-hidden"
+              onPointerDown={handlePointerDown}
+              onPointerUp={handlePointerUp}
+              onPointerCancel={() => {
+                dragStartRef.current = null;
+                setCarouselPaused(false);
+              }}
+              onMouseEnter={() => setCarouselPaused(true)}
+              onMouseLeave={() => setCarouselPaused(false)}
+            >
+              <div
+                className="flex cursor-grab transition-transform duration-500 ease-out active:cursor-grabbing"
+                style={{ transform: `translate3d(-${activeSlide * 100}%, 0, 0)` }}
+              >
+                {newsItems.slice(0, 2).map((item) => (
+                  <button
+                    key={item.href}
+                    type="button"
+                    onClick={() => openExternal(item.href)}
+                    className="w-full shrink-0 bg-transparent text-left"
+                  >
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      draggable={false}
+                      className="h-[160px] w-full object-cover"
+                    />
+                    <p className="mt-3 text-base font-normal leading-[25.6px] text-[#333]">
+                      {item.title}
+                    </p>
+                    <span className="mt-1 block text-xs leading-[18px] text-[#999]">
+                      {item.date}
+                    </span>
+                  </button>
+                ))}
               </div>
-              <div className="pb-2 pt-4">
-                <div className="mx-auto flex w-fit items-center gap-3">
-                  <span className="h-[4px] w-5 rounded-full bg-[#2F7CFF]" />
-                  <span className="h-[4px] w-5 rounded-full bg-[#CFD4DA]" />
-                </div>
+              <div className="mt-3 flex h-4 items-center justify-center gap-2">
+                {[0, 1].map((slide) => (
+                  <button
+                    key={slide}
+                    type="button"
+                    aria-label={`切换到第${slide + 1}条动态`}
+                    onClick={() => setActiveSlide(slide)}
+                    className={`h-1 rounded-full transition-all duration-300 ${
+                      activeSlide === slide ? 'w-5 bg-[#1b88ee]' : 'w-3 bg-[#d8d8d8]'
+                    }`}
+                  />
+                ))}
               </div>
             </div>
 
-            <div className="pt-2">
-              <div className="space-y-7">
-                {newsItems.map((item, index) => (
-                  <article key={item.title}>
-                    <div className="flex items-start gap-3">
-                      <h3 className="text-[18px] leading-9 text-[#1F2A44]">{item.title}</h3>
-                      {item.isNew ? (
-                        <span className="mt-[6px] text-[16px] text-[#FB7A29]">new</span>
-                      ) : null}
-                    </div>
-                    <div className="mt-1 text-[14px] text-[#9AA3AF]">{item.date}</div>
-                    {index < newsItems.length - 1 ? null : (
-                      <a href="#" className="mt-4 inline-block text-[18px] text-[#2F7CFF]">
-                        查看更多
-                      </a>
-                    )}
-                  </article>
+            <div className="min-w-0">
+              <ul>
+                {newsItems.map((item) => (
+                  <li key={item.href} className="mb-[22px]">
+                    <button
+                      type="button"
+                      onClick={() => openExternal(item.href)}
+                      className="group w-full cursor-pointer bg-transparent text-left"
+                    >
+                      <div className="flex items-start gap-2">
+                        <p className="text-base font-normal leading-6 text-[#333] transition-colors duration-200 group-hover:text-[#1b88ee]">
+                          {item.title}
+                        </p>
+                        {item.isNew ? (
+                          <span className="shrink-0 text-base leading-6 text-[#fa440c]">new</span>
+                        ) : null}
+                      </div>
+                      <span className="mt-1 block text-xs leading-[18px] text-[#999]">
+                        {item.date}
+                      </span>
+                    </button>
+                  </li>
                 ))}
-              </div>
+              </ul>
+              <button
+                type="button"
+                onClick={() => openExternal('https://www.yingmi.cn/channel/news')}
+                className="text-base leading-[22px] text-[#1b88ee] transition-transform duration-200 hover:translate-x-1"
+              >
+                查看更多
+              </button>
             </div>
           </div>
         </div>
@@ -275,3 +318,5 @@ export const MilestonesSection: React.FC = () => {
     </section>
   );
 };
+
+export default MilestonesSection;

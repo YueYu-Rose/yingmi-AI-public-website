@@ -23,19 +23,35 @@ export interface GlobeMarker {
 export interface EcosystemLayerItem {
   id: 'mcp' | 'skills' | 'lab' | 'agents' | 'xiaogu';
   name: string;
-  step: '01' | '02' | '03' | '04' | '05';
+  titleBadge?: string;
+  subtitle: string;
+  statusBadge?: string;
+  category: string;
+  stage: 1 | 2 | 3 | 4;
   description: string;
-  details?: string[];
-  accent: 'blue' | 'sky' | 'cyan' | 'indigo' | 'navy';
+  details?: {
+    overview?: string;
+    modes?: {
+      title: string;
+      desc: string;
+      target: string;
+    }[];
+    advantages?: string[];
+    scenarios?: string[];
+    features?: string[];
+    subCategories?: string[];
+    integrationMethods?: string[];
+  };
+  metrics?: { label: string; value: string }[];
 }
 
-export interface EcosystemFlowNode {
-  id: 'mcp' | 'skills' | 'lab' | 'agents' | 'xiaogu';
-  step: '01' | '02' | '03' | '04' | '05';
-  name: string;
-  caption: string;
-  size: 'hero' | 'wide' | 'half';
-  chips?: string[];
+export interface EcosystemStage {
+  stage: 1 | 2 | 3 | 4;
+  title: string;
+  subtitle: string;
+  description: string;
+  activeModules: ('mcp' | 'skills' | 'lab' | 'agents' | 'xiaogu')[];
+  keyHighlights: string[];
 }
 
 export interface NewsItem {
